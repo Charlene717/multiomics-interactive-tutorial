@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 3: Transcriptomics — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html" class="active">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 3 / 12</div>
+<h1 data-zh="轉錄體學 (Transcriptomics)" data-en="Transcriptomics">轉錄體學 (Transcriptomics)</h1>
+<p class="subtitle" data-lang="zh">捕捉「正在表達」的基因 — 從 bulk 到 single-cell 到 long-read isoform。</p>
+<p class="subtitle" data-lang="en">Capture genes that are "actively expressed" — from bulk to single-cell to long-read isoform analysis.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="轉錄體學的角色" data-en="Role of Transcriptomics">轉錄體學的角色</h2>
+<div data-lang="zh">
+<p><strong>轉錄體學</strong>量測細胞或組織中所有 RNA 分子的種類與豐度。在多體學金字塔裡，它是<strong>最常被測量的中間層</strong> — 因為技術成熟、成本可負擔、訊號豐富。</p>
+<p>RNA 對基因組變異 (eQTL)、表觀調控 (ATAC / methylation 可解釋 RNA 表達的 30~50%)、與蛋白質豐度 (r ~ 0.4~0.6) 都有可量化的橋接。整合 RNA 與其他層幾乎是所有多體學研究的核心。</p>
+</div>
+<div data-lang="en">
+<p><strong>Transcriptomics</strong> measures the identity and abundance of all RNA molecules. In the multi-omics pyramid, it's the <strong>most commonly measured middle layer</strong> — mature, affordable, and information-rich.</p>
+<p>RNA bridges quantitatively to genomic variation (eQTL), epigenetic regulation (ATAC / methylation explains 30–50% of RNA variance), and protein abundance (r ~ 0.4–0.6). Integrating RNA with other layers is central to nearly all multi-omics studies.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="技術譜系" data-en="TECHNOLOGIES">技術譜系</div>
+<h2 data-zh="一、RNA-seq 技術譜系" data-en="I. RNA-seq Technology Spectrum">一、RNA-seq 技術譜系</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">📊</div><h4>Bulk RNA-seq</h4>
+<div data-lang="zh"><p>從一整塊組織或細胞群萃取 RNA，量化「平均表達量」。成本低、深度高、適合大樣本（如 TCGA、GTEx）。<br><strong>典型輸出：</strong>每基因的 read count → DESeq2 / edgeR 差異表達。</p></div>
+<div data-lang="en"><p>Extract RNA from bulk tissue / cell population; measure "average expression". Cheap, deep, ideal for large cohorts (TCGA, GTEx).<br><strong>Output:</strong> read counts per gene → DESeq2 / edgeR for DE.</p></div>
+</div>
+<div class="card"><div class="card-icon">🔬</div><h4>scRNA-seq</h4>
+<div data-lang="zh"><p>單細胞解析度。10X Chromium、Smart-seq3、Parse、BD Rhapsody 是常用平台。能揭示細胞異質性、稀有亞群、軌跡。</p></div>
+<div data-lang="en"><p>Single-cell resolution. 10X Chromium, Smart-seq3, Parse, BD Rhapsody. Reveals heterogeneity, rare populations, trajectories.</p></div>
+</div>
+<div class="card"><div class="card-icon">📏</div><h4>Long-read RNA-seq</h4>
+<div data-lang="zh"><p>PacBio Iso-Seq、Oxford Nanopore 直接讀取全長 transcript。能解 isoform、fusion、APA (alternative polyadenylation)，是 short-read 看不見的。</p></div>
+<div data-lang="en"><p>PacBio Iso-Seq, Oxford Nanopore directly read full-length transcripts. Resolves isoforms, fusions, alternative polyadenylation invisible to short reads.</p></div>
+</div>
+<div class="card"><div class="card-icon">🗺️</div><h4>Spatial RNA-seq</h4>
+<div data-lang="zh"><p>Visium / Xenium / Stereo-seq 保留組織空間位置。詳見 Step 8。</p></div>
+<div data-lang="en"><p>Visium / Xenium / Stereo-seq preserve spatial location. See Step 8.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動模擬" data-en="INTERACTIVE">互動模擬</div>
+<h2 data-zh="差異表達分析模擬器" data-en="Differential Expression Simulator">差異表達分析模擬器</h2>
+<div data-lang="zh"><p>調整顯著性 (p-value) 與倍數變化 (log2FC) 閾值，觀察 volcano plot 上的差異基因數量變化。</p></div>
+<div data-lang="en"><p>Adjust significance (p-value) and fold-change (log2FC) thresholds; watch how the DEG count on the volcano plot changes.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="調整後 p 值閾值" data-en="Adjusted p-value cutoff">FDR p</span> <span id="valP">0.05</span></label><input type="range" id="sliderP" min="1" max="50" value="5" step="1"></div>
+<div class="slider-group"><label><span data-zh="log2 倍數變化閾值" data-en="log2 fold-change cutoff">|log2FC|</span> <span id="valFC">1.0</span></label><input type="range" id="sliderFC" min="0" max="40" value="10" step="1"></div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="statUp">Up: —</span>
+  <span class="sim-stat fail" id="statDown">Down: —</span>
+  <span class="sim-stat neutral" id="statNS">NS: —</span>
+</div>
+<div class="chart-container"><canvas id="volcanoChart"></canvas></div>
+</div>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>實務建議：</strong>過嚴的 log2FC 會丟掉「微小但生物學重要」的基因（如 transcription factor）。建議 p &lt; 0.05 + |log2FC| &gt; 0.585（即 1.5× change）為起點，再依生物學情境調整。</span>
+<span data-lang="en"><strong>Practical tip:</strong> Overly strict log2FC drops "small but biologically important" genes (e.g., transcription factors). Start with p &lt; 0.05 and |log2FC| &gt; 0.585 (1.5× change), then adjust to your biology.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="標準流程" data-en="PIPELINE">標準流程</div>
+<h2 data-zh="二、RNA-seq 分析三大典範" data-en="II. Three RNA-seq Analysis Paradigms">二、RNA-seq 分析三大典範</h2>
+<table class="comp-table">
+<thead><tr>
+<th data-zh="路徑" data-en="Path">路徑</th>
+<th data-zh="比對工具" data-en="Aligner">比對工具</th>
+<th data-zh="計數工具" data-en="Quantifier">計數工具</th>
+<th data-zh="差異表達" data-en="DE">差異表達</th>
+<th data-zh="適用情境" data-en="Use case">適用情境</th>
+</tr></thead>
+<tbody>
+<tr><td><strong>Alignment-based</strong></td><td>STAR / HISAT2</td><td>featureCounts / HTSeq</td><td>DESeq2 / edgeR</td><td data-lang="zh">需要 novel transcript discovery 或 SNP/variant</td><td data-lang="en">Need novel transcripts / SNPs</td></tr>
+<tr><td><strong>Pseudo-alignment</strong></td><td>—</td><td>Salmon / kallisto</td><td>DESeq2 (+ tximport)</td><td data-lang="zh">標準差異表達，速度快 10×</td><td data-lang="en">Standard DE, 10× faster</td></tr>
+<tr><td><strong>Long-read</strong></td><td>minimap2</td><td>FLAIR / TALON / IsoQuant</td><td>DRIMSeq / satuRn</td><td data-lang="zh">Isoform / fusion / APA</td><td data-lang="en">Isoforms / fusions / APA</td></tr>
+</tbody></table>
+
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>關鍵概念：</strong>Salmon / kallisto 使用「pseudo-alignment」直接量化 transcript，不產生 BAM，速度快 10 倍。但若需做 splice variant 或 variant calling，仍要傳統 STAR/HISAT2 路徑。</span>
+<span data-lang="en"><strong>Key concept:</strong> Salmon / kallisto use pseudo-alignment to quantify transcripts directly without producing BAM — 10× faster. But for splice variants or variant calling, traditional STAR/HISAT2 is still needed.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="多體學橋接" data-en="BRIDGE">多體學橋接</div>
+<h2 data-zh="三、轉錄體在多體學中的位置" data-en="III. Transcriptome's Place in Multi-omics">三、轉錄體在多體學中的位置</h2>
+<div class="card-grid cols-3">
+<div class="card"><h4>⬆️ <span data-zh="基因組 → 轉錄組" data-en="Genome → Transcriptome">基因組 → 轉錄組</span></h4>
+<div data-lang="zh"><p>cis-eQTL 解釋約 30~70% 的 RNA 表達變異 (組織依賴)。Allele-specific expression (ASE) 提供額外解析度。</p></div>
+<div data-lang="en"><p>cis-eQTLs explain ~30–70% of RNA variance (tissue-dependent). Allele-specific expression (ASE) adds another lens.</p></div>
+</div>
+<div class="card"><h4>⬆️ <span data-zh="表觀組 → 轉錄組" data-en="Epigenome → Transcriptome">表觀組 → 轉錄組</span></h4>
+<div data-lang="zh"><p>啟動子甲基化通常 ↓ RNA；H3K27ac / ATAC peak 強度與 RNA 高度正相關 (r ~ 0.4~0.6)。</p></div>
+<div data-lang="en"><p>Promoter methylation typically ↓ RNA; H3K27ac / ATAC peak strength positively correlates with RNA (r ~ 0.4–0.6).</p></div>
+</div>
+<div class="card"><h4>⬇️ <span data-zh="轉錄組 → 蛋白組" data-en="Transcriptome → Proteome">轉錄組 → 蛋白組</span></h4>
+<div data-lang="zh"><p>r ~ 0.4~0.6。差距由翻譯效率、半衰期、PTM 等補上。<strong>整合時不可假設 RNA = Protein</strong>。</p></div>
+<div data-lang="en"><p>r ~ 0.4–0.6. Gap filled by translation efficiency, half-life, PTMs. <strong>Don't assume RNA = Protein</strong>.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="標準差異表達分析" data-en="Standard DE Analysis">標準差異表達分析</h2>
+<div class="code-tabs"><div class="code-tab-btns"><button class="code-tab-btn active" onclick="switchTab(this,'r1')">R / DESeq2</button><button class="code-tab-btn" onclick="switchTab(this,'py1')">Python / PyDESeq2</button></div>
+<div class="code-tab-content active" id="r1"><pre><span class="comment"># 1) 從 Salmon quant 讀入 (tximport)</span>
+<span class="func">library</span>(tximport); <span class="func">library</span>(DESeq2)
+files <span class="kw">&lt;-</span> <span class="func">file.path</span>(<span class="str">"quants"</span>, samples$run, <span class="str">"quant.sf"</span>)
+txi <span class="kw">&lt;-</span> <span class="func">tximport</span>(files, type=<span class="str">"salmon"</span>, tx2gene=tx2gene)
+
+<span class="comment"># 2) DESeq2 差異表達</span>
+dds <span class="kw">&lt;-</span> <span class="func">DESeqDataSetFromTximport</span>(txi, colData=samples, design=~condition)
+dds <span class="kw">&lt;-</span> <span class="func">DESeq</span>(dds)
+res <span class="kw">&lt;-</span> <span class="func">results</span>(dds, contrast=<span class="func">c</span>(<span class="str">"condition"</span>, <span class="str">"treated"</span>, <span class="str">"control"</span>))
+
+<span class="comment"># 3) Shrinkage (推薦於 fold change ranking)</span>
+res <span class="kw">&lt;-</span> <span class="func">lfcShrink</span>(dds, coef=<span class="str">"condition_treated_vs_control"</span>, type=<span class="str">"apeglm"</span>)
+
+<span class="comment"># 4) 視覺化</span>
+<span class="func">plotMA</span>(res, ylim=<span class="func">c</span>(-<span class="num">3</span>,<span class="num">3</span>))</pre></div>
+<div class="code-tab-content" id="py1"><pre><span class="kw">from</span> pydeseq2.dds <span class="kw">import</span> DeseqDataSet
+<span class="kw">from</span> pydeseq2.ds  <span class="kw">import</span> DeseqStats
+
+<span class="comment"># counts: pandas DataFrame, samples × genes; meta: sample condition</span>
+dds = DeseqDataSet(counts=counts, metadata=meta, design_factors=<span class="str">"condition"</span>)
+dds.deseq2()
+stats = DeseqStats(dds, contrast=[<span class="str">"condition"</span>, <span class="str">"treated"</span>, <span class="str">"control"</span>])
+stats.summary()
+deg = stats.results_df.query(<span class="str">"padj &lt; 0.05 and abs(log2FoldChange) &gt; 1"</span>)
+<span class="func">print</span>(deg.head())</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3>📝 <span data-zh="自我檢測" data-en="Self-Check">自我檢測</span></h3>
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">1. 你想做大規模差異表達，且關心速度與簡潔性，最佳組合？</p>
+<p data-lang="en">1. Large-scale DE, prioritizing speed and simplicity — best combo?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. STAR + HTSeq + edgeR</span><span data-lang="en">A. STAR + HTSeq + edgeR</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. Salmon + tximport + DESeq2</span><span data-lang="en">B. Salmon + tximport + DESeq2</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. minimap2 + IsoQuant</span><span data-lang="en">C. minimap2 + IsoQuant</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. BWA + samtools mpileup</span><span data-lang="en">D. BWA + samtools mpileup</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">2. 為何 RNA 與蛋白質的相關性常常只有 r ≈ 0.5？</p>
+<p data-lang="en">2. Why is RNA-protein correlation often only r ≈ 0.5?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 一定是技術誤差</span><span data-lang="en">A. Pure technical error</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. RNA-seq 不準</span><span data-lang="en">B. RNA-seq is inaccurate</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 翻譯效率、蛋白半衰期、PTM 等差異</span><span data-lang="en">C. Translation efficiency, half-life, PTM differences</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 蛋白質不存在於某些細胞</span><span data-lang="en">D. Proteins don't exist in some cells</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="0">
+<p data-lang="zh">3. Long-read RNA-seq 最大的優勢是？</p>
+<p data-lang="en">3. The biggest advantage of long-read RNA-seq?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 解析 isoform、fusion、APA</span><span data-lang="en">A. Resolves isoforms, fusions, APA</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 鹼基錯誤率最低</span><span data-lang="en">B. Lowest per-base error</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 成本最低</span><span data-lang="en">C. Cheapest</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 通量最大</span><span data-lang="en">D. Highest throughput</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<nav class="page-nav">
+<a href="genomics.html"><span class="nav-dir" data-zh="← 上一步" data-en="← Prev">← 上一步</span><span class="nav-title" data-zh="Step 2: 基因體學 (Genomics)" data-en="Step 2: Genomics">Step 2: 基因體學 (Genomics)</span></a>
+<a href="epigenomics.html"><span class="nav-dir" data-zh="下一步 →" data-en="Next →">下一步 →</span><span class="nav-title" data-zh="Step 4: 表觀基因體學 (Epigenomics)" data-en="Step 4: Epigenomics">Step 4: 表觀基因體學 (Epigenomics)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+function switchTab(b,id){const p=b.closest('.code-tabs');p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+
+function randn(){let u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+const genes=[];
+for(let i=0;i<2000;i++){
+  const r=Math.random();let lfc,pv;
+  if(r<0.07){lfc=2.5+randn()*0.8;pv=Math.pow(10,-(8+randn()*5));} // up DEG
+  else if(r<0.14){lfc=-2.5+randn()*0.8;pv=Math.pow(10,-(8+randn()*5));}
+  else{lfc=randn()*0.7;pv=Math.pow(10,-(1+Math.abs(randn())*2));}
+  genes.push({lfc,pv});
+}
+const volcanoChart=new Chart(document.getElementById('volcanoChart'),{type:'scatter',data:{datasets:[
+  {label:'Up',data:[],backgroundColor:'rgba(26,107,90,0.6)'},
+  {label:'Down',data:[],backgroundColor:'rgba(192,57,43,0.6)'},
+  {label:'NS',data:[],backgroundColor:'rgba(150,150,150,0.35)'}
+]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{position:'top'}},scales:{x:{title:{display:true,text:'log2 Fold Change'},min:-6,max:6},y:{title:{display:true,text:'-log10(p)'},min:0,max:18}}}});
+
+function updateVolcano(){
+  const p=+document.getElementById('sliderP').value/100;
+  const fc=+document.getElementById('sliderFC').value/10;
+  document.getElementById('valP').textContent=p.toFixed(2);
+  document.getElementById('valFC').textContent=fc.toFixed(1);
+  const up=[],down=[],ns=[];
+  genes.forEach(g=>{const pt={x:g.lfc,y:-Math.log10(g.pv)};
+    if(g.pv<p && g.lfc>fc) up.push(pt);
+    else if(g.pv<p && g.lfc<-fc) down.push(pt);
+    else ns.push(pt);
+  });
+  document.getElementById('statUp').textContent='Up: '+up.length;
+  document.getElementById('statDown').textContent='Down: '+down.length;
+  document.getElementById('statNS').textContent='NS: '+ns.length;
+  volcanoChart.data.datasets[0].data=up;
+  volcanoChart.data.datasets[1].data=down;
+  volcanoChart.data.datasets[2].data=ns;
+  volcanoChart.update('none');
+}
+['sliderP','sliderFC'].forEach(id=>document.getElementById(id).addEventListener('input',updateVolcano));
+updateVolcano();
+
+const QF={
+  zh:{q1_y:'Salmon + tximport + DESeq2 是現在的主流組合，速度快且結果可靠。',q1_n:'正確答案已標示。',q2_y:'翻譯效率、半衰期與 PTM 等多重因素造成 RNA-Protein 關係不完美。',q2_n:'正確答案已標示。',q3_y:'長讀長最大優勢是 isoform / fusion / APA 等結構問題。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'Salmon + tximport + DESeq2 is the modern fast and reliable combo.',q1_n:'Correct answer is highlighted.',q2_y:'Translation efficiency, half-life, PTMs all decouple RNA from protein.',q2_n:'Correct answer is highlighted.',q3_y:'Long-read excels at isoforms / fusions / APA.',q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi+1)+'_'+(ok?'y':'n')]||'');});});});
+</script>
+</body></html>

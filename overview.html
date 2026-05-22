@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 1: Overview — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html" class="active">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 1 / 12</div>
+<h1 data-zh="多體學總覽 (Multi-Omics Overview)" data-en="Multi-Omics Overview">多體學總覽 (Multi-Omics Overview)</h1>
+<p class="subtitle" data-lang="zh">從中心法則出發，理解各組學層的角色與整合的科學動機。</p>
+<p class="subtitle" data-lang="en">Starting from the central dogma — understand each omics layer's role and the scientific motivation for integration.</p>
+</header>
+<main class="content-wrap">
+
+<!-- ===== Section 1: Why ===== -->
+<section class="section">
+<div class="section-label" data-zh="動機" data-en="MOTIVATION">動機</div>
+<h2 data-zh="為什麼需要多體學？" data-en="Why multi-omics?">為什麼需要多體學？</h2>
+<div data-lang="zh">
+<p>單一組學分析就像盲人摸象 — 你只看到了系統的一部分。<strong>基因組</strong>告訴你「可能會發生什麼」、<strong>轉錄組</strong>告訴你「正在發生什麼」、<strong>蛋白質組</strong>告訴你「實際做了什麼」、<strong>代謝組</strong>則最接近表型「結果如何」。</p>
+<p>但生物系統並非各層獨立運作。<strong>多體學 (Multi-omics)</strong> 是將多個分子層級（DNA、RNA、蛋白質、代謝物、表觀調控等）的資料整合分析，目的是揭示<strong>跨層級的因果鏈與調控網路</strong>，而不僅僅是相關性。</p>
+<p><strong>典型情境</strong>：某腫瘤患者基因組有 TP53 突變，但同一基因座的甲基化也異常，且 RNA 表達上調、對應蛋白質卻下降。只看其中一層都得到誤導的結論 — 整合後才看見「突變 → 表觀失調 → mRNA 升高但翻譯被抑制」的完整故事。</p>
+</div>
+<div data-lang="en">
+<p>Single-omics analysis is like the blind men and the elephant — you only see part of the system. The <strong>genome</strong> tells you "what could happen", the <strong>transcriptome</strong> shows "what is happening", the <strong>proteome</strong> shows "what is actually being done", and the <strong>metabolome</strong> is closest to phenotype — "what the outcome is".</p>
+<p>But biological systems don't operate as independent layers. <strong>Multi-omics</strong> integrates data from multiple molecular layers (DNA, RNA, protein, metabolites, epigenetic regulation, etc.) to reveal <strong>cross-layer causal chains and regulatory networks</strong>, not just correlations.</p>
+<p><strong>Typical scenario</strong>: A tumor patient has a TP53 mutation. The same locus is also abnormally methylated; mRNA is upregulated yet the corresponding protein is downregulated. Examining only one layer leads to misleading conclusions — only after integration can you see the full story: "mutation → epigenetic dysregulation → mRNA up but translation suppressed".</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心原則：</strong>多體學的價值不在「擁有更多資料」，而在「跨層級的關係能解釋單層無法解釋的現象」。整合分析的設計，必須事先想清楚要回答什麼生物學問題，而非先收資料再找意義。</span>
+<span data-lang="en"><strong>Core principle:</strong> The value of multi-omics is not "having more data" but "cross-layer relationships explain what single layers cannot". Integration analysis must be designed around a specific biological question — not "collect first, find meaning later".</span>
+</div></div>
+</section>
+
+<!-- ===== Section 2: Central Dogma ===== -->
+<section class="section">
+<div class="section-label" data-zh="生物學基礎" data-en="BIOLOGY">生物學基礎</div>
+<h2 data-zh="中心法則與組學層級" data-en="Central Dogma & Omics Layers">中心法則與組學層級</h2>
+<div data-lang="zh">
+<p>中心法則 (Central Dogma) 描述遺傳資訊的流向：DNA → RNA → 蛋白質 → 代謝產物 → 表型。每一層都對應一種或多種組學技術，且每一層都被前一層影響、同時受到反饋調控。</p>
+</div>
+<div data-lang="en">
+<p>The central dogma describes the flow of genetic information: DNA → RNA → protein → metabolites → phenotype. Each layer corresponds to one or more omics technologies, is shaped by the layer above, and is subject to feedback regulation.</p>
+</div>
+
+<div class="omics-stack">
+  <div class="layer" style="border-color:var(--c-omics-genome);"><span class="emoji">🧬</span><span class="lname">Genomics</span><span class="desc" data-lang="zh">WGS / WES / SNP array — 提供「不變的藍圖」</span><span class="desc" data-lang="en">WGS / WES / SNP arrays — provide the "fixed blueprint"</span></div>
+  <div class="layer" style="border-color:var(--c-omics-epigenome);"><span class="emoji">🎚️</span><span class="lname">Epigenomics</span><span class="desc" data-lang="zh">Methylation / ATAC / ChIP / Hi-C — 「藍圖如何被讀取」</span><span class="desc" data-lang="en">Methylation / ATAC / ChIP / Hi-C — "how the blueprint is read"</span></div>
+  <div class="layer" style="border-color:var(--c-omics-transcriptome);"><span class="emoji">📜</span><span class="lname">Transcriptomics</span><span class="desc" data-lang="zh">Bulk / single-cell / spatial RNA-seq — 「正在執行的指令」</span><span class="desc" data-lang="en">Bulk / single-cell / spatial RNA-seq — "instructions being executed"</span></div>
+  <div class="layer" style="border-color:var(--c-omics-proteome);"><span class="emoji">🧪</span><span class="lname">Proteomics</span><span class="desc" data-lang="zh">LC-MS/MS / TMT / antibody-based — 「實際完成的工作」</span><span class="desc" data-lang="en">LC-MS/MS / TMT / antibody-based — "work actually performed"</span></div>
+  <div class="layer" style="border-color:var(--c-omics-metabolome);"><span class="emoji">⚗️</span><span class="lname">Metabolomics</span><span class="desc" data-lang="zh">GC-MS / LC-MS / NMR — 「表型的最終讀數」</span><span class="desc" data-lang="en">GC-MS / LC-MS / NMR — "final readout of phenotype"</span></div>
+  <div class="layer" style="border-color:var(--c-omics-microbiome);"><span class="emoji">🦠</span><span class="lname">Microbiome</span><span class="desc" data-lang="zh">16S / shotgun — 「宿主以外的影響者」</span><span class="desc" data-lang="en">16S / shotgun — "influencers beyond the host"</span></div>
+  <div class="layer" style="border-color:var(--c-omics-spatial);"><span class="emoji">🗺️</span><span class="lname">Spatial Omics</span><span class="desc" data-lang="zh">Visium / Xenium / Stereo-seq — 「組織中的鄰里關係」</span><span class="desc" data-lang="en">Visium / Xenium / Stereo-seq — "tissue neighborhoods"</span></div>
+</div>
+
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>記住：mRNA ≠ Protein。</strong>RNA 與蛋白質的相關性僅約 r = 0.4 ~ 0.6（人類細胞），原因包括翻譯效率差異、蛋白質半衰期、後轉譯修飾 (PTM) 等。這正是多體學整合不可或缺的科學基礎。</span>
+<span data-lang="en"><strong>Remember: mRNA ≠ Protein.</strong> RNA-protein correlation is only ~r = 0.4–0.6 in human cells, due to differences in translation efficiency, protein half-life, post-translational modifications (PTMs), etc. This is the scientific foundation of multi-omics integration.</span>
+</div></div>
+</section>
+
+<!-- ===== Section 3: Interactive: layer correlation ===== -->
+<section class="section">
+<div class="section-label" data-zh="互動模擬" data-en="INTERACTIVE">互動模擬</div>
+<h2 data-zh="跨組學相關性模擬器" data-en="Cross-omics Correlation Simulator">跨組學相關性模擬器</h2>
+<div data-lang="zh"><p>調整下方滑桿，模擬不同組學層之間的相關強度。觀察「DNA → RNA → 蛋白質」這條因果鏈會如何衰減，以及為什麼僅看一層常常做出錯誤推論。</p></div>
+<div data-lang="en"><p>Adjust the sliders to simulate correlation strengths between omics layers. Observe how the "DNA → RNA → protein" causal chain decays, and why single-layer conclusions are often misleading.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="DNA → RNA 相關係數 (r)" data-en="DNA → RNA correlation (r)">DNA → RNA r</span> <span id="valR1">0.65</span></label><input type="range" id="sliderR1" min="0" max="100" value="65" step="1"></div>
+<div class="slider-group"><label><span data-zh="RNA → 蛋白質相關係數 (r)" data-en="RNA → Protein correlation (r)">RNA → Protein r</span> <span id="valR2">0.50</span></label><input type="range" id="sliderR2" min="0" max="100" value="50" step="1"></div>
+<div class="slider-group"><label><span data-zh="蛋白質 → 代謝物相關係數 (r)" data-en="Protein → Metabolite correlation (r)">Protein → Metabolite r</span> <span id="valR3">0.55</span></label><input type="range" id="sliderR3" min="0" max="100" value="55" step="1"></div>
+<div class="sim-stats">
+  <span class="sim-stat neutral" id="cumR">—</span>
+  <span class="sim-stat pass" id="layerN">—</span>
+</div>
+<div class="chart-container"><canvas id="corrChart"></canvas></div>
+<p style="font-size:.82rem;color:var(--c-ink-muted);text-align:center;" data-lang="zh">藍色：直接相關 (rN)　灰色：累積相關 (r1 × r2 × …)</p>
+<p style="font-size:.82rem;color:var(--c-ink-muted);text-align:center;" data-lang="en">Blue: direct correlation (rN)　Gray: cumulative correlation (r1 × r2 × …)</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>觀察重點：</strong>即使每一步驟的相關係數都不錯（如 0.65），跨多層後的累積相關會迅速衰減（0.65 × 0.50 × 0.55 ≈ 0.18）。這就是為什麼<strong>單一基因突變的「下游後果」常常很難用單一組學追蹤完整</strong>。</span>
+<span data-lang="en"><strong>Key insight:</strong> Even with decent step-wise correlations (e.g., 0.65), cumulative correlation across layers decays rapidly (0.65 × 0.50 × 0.55 ≈ 0.18). This is why <strong>"downstream consequences" of a single mutation are hard to trace through any single omics layer alone</strong>.</span>
+</div></div>
+</section>
+
+<!-- ===== Section 4: Study designs ===== -->
+<section class="section">
+<div class="section-label" data-zh="研究設計" data-en="STUDY DESIGN">研究設計</div>
+<h2 data-zh="多體學研究的三種設計範式" data-en="Three Multi-omics Study Designs">多體學研究的三種設計範式</h2>
+<div class="card-grid cols-3">
+<div class="card"><div class="card-icon">🎯</div><h4 data-zh="假設驅動 (Hypothesis-driven)" data-en="Hypothesis-driven">假設驅動</h4>
+<div data-lang="zh"><p>已有候選分子或通路，用多體學「補完證據鏈」。<br><strong>例如：</strong>已知某 KRAS 突變致癌，研究 RNA/蛋白/代謝下游變化。</p></div>
+<div data-lang="en"><p>Start with candidate molecules or pathways; use multi-omics to "fill in the evidence chain".<br><strong>Example:</strong> Known KRAS oncogenic mutation → study downstream RNA / protein / metabolite changes.</p></div>
+</div>
+<div class="card"><div class="card-icon">🔭</div><h4 data-zh="發現驅動 (Discovery)" data-en="Discovery-driven">發現驅動</h4>
+<div data-lang="zh"><p>無預設假設，用整合方法找出「跨組學共變的因子」。<br><strong>例如：</strong>用 MOFA+ 在多個組學中尋找 latent factors，再回頭解讀。</p></div>
+<div data-lang="en"><p>No prior hypothesis; use integrative methods to discover "co-varying cross-omics factors".<br><strong>Example:</strong> Use MOFA+ to find latent factors across omics, then interpret biologically.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧷</div><h4 data-zh="預測導向 (Predictive)" data-en="Predictive">預測導向</h4>
+<div data-lang="zh"><p>整合多組學作為預測模型輸入，提升疾病分類、藥物反應預測準確度。<br><strong>例如：</strong>DIABLO 用 mRNA + miRNA + 蛋白整合分群乳癌亞型。</p></div>
+<div data-lang="en"><p>Integrate multi-omics as inputs to predictive models, improving disease classification or drug response prediction.<br><strong>Example:</strong> DIABLO uses mRNA + miRNA + protein integration to classify breast cancer subtypes.</p></div>
+</div>
+</div>
+</section>
+
+<!-- ===== Section 5: Decision Tree ===== -->
+<section class="section">
+<div class="section-label" data-zh="決策引導" data-en="DECISION GUIDE">決策引導</div>
+<h2 data-zh="該不該做多體學？" data-en="Should I do multi-omics?">該不該做多體學？</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="多體學投入決策流程" data-en="Multi-omics Decision Tree">多體學投入決策流程</span></h4>
+<div data-lang="zh">
+<div class="dt-node"><span class="dt-q">Q1:</span><div>研究問題能否用單一組學解答？<span class="dt-arrow">→ 能 →</span> <strong>不要</strong>為了多體學而多體學，成本與分析複雜度遠超預期。</div></div>
+<div class="dt-node"><span class="dt-q">Q2:</span><div>多個組學是否來自<strong>同樣本</strong>？<span class="dt-arrow">→ 否 →</span> 考慮「配對 (paired) vs 未配對 (unpaired)」整合，後者通常更難（需用 GLUE / scVI 等 anchor 方法）。</div></div>
+<div class="dt-node"><span class="dt-q">Q3:</span><div>樣本數是否足夠（建議 ≥ 50/組）？<span class="dt-arrow">→ 否 →</span> 小樣本多體學的 statistical power 通常太低，先做大樣本單組學或 pilot。</div></div>
+<div class="dt-node"><span class="dt-q">Q4:</span><div>你預期看到「跨層級的交互」嗎？<span class="dt-arrow">→ 是 →</span> 多體學是對的，但要選擇 <strong>能建模交互作用的方法</strong>（MOFA+、GLUE 而非簡單 concat）。</div></div>
+</div>
+<div data-lang="en">
+<div class="dt-node"><span class="dt-q">Q1:</span><div>Can your question be answered with a single omics? <span class="dt-arrow">→ Yes →</span> <strong>Don't</strong> do multi-omics for its own sake — cost and complexity exceed expectations.</div></div>
+<div class="dt-node"><span class="dt-q">Q2:</span><div>Do all omics come from the <strong>same samples</strong>? <span class="dt-arrow">→ No →</span> Consider "paired vs unpaired" integration; the latter is harder (requires anchor-based methods like GLUE / scVI).</div></div>
+<div class="dt-node"><span class="dt-q">Q3:</span><div>Is sample size adequate (≥ 50/group recommended)? <span class="dt-arrow">→ No →</span> Statistical power for small multi-omics is usually too low — do larger single-omics first or a pilot.</div></div>
+<div class="dt-node"><span class="dt-q">Q4:</span><div>Do you expect "cross-layer interactions"? <span class="dt-arrow">→ Yes →</span> Multi-omics is right — but pick methods that <strong>model interactions</strong> (MOFA+, GLUE rather than simple concatenation).</div></div>
+</div>
+</div>
+
+<table class="comp-table">
+<thead><tr>
+<th data-zh="研究情境" data-en="Scenario">研究情境</th>
+<th data-zh="建議組學組合" data-en="Suggested Omics Combo">建議組學組合</th>
+<th data-zh="整合工具" data-en="Tool">整合工具</th>
+</tr></thead>
+<tbody>
+<tr><td data-lang="zh">癌症亞型分群（已有大量樣本）</td><td data-lang="zh">DNA-seq + RNA-seq + Methylation + Protein</td><td data-lang="zh">MOFA+ / iCluster / DIABLO</td><td data-lang="en">Cancer subtyping (large cohort)</td><td data-lang="en">DNA-seq + RNA-seq + Methylation + Protein</td><td data-lang="en">MOFA+ / iCluster / DIABLO</td></tr>
+<tr><td data-lang="zh">單細胞細胞類型 + 蛋白標記</td><td data-lang="zh">CITE-seq (RNA + ADT)</td><td data-lang="zh">Seurat WNN / totalVI</td><td data-lang="en">Single-cell + protein markers</td><td data-lang="en">CITE-seq (RNA + ADT)</td><td data-lang="en">Seurat WNN / totalVI</td></tr>
+<tr><td data-lang="zh">基因調控網路推論</td><td data-lang="zh">scRNA-seq + scATAC-seq</td><td data-lang="zh">Signac / MultiVI / GLUE</td><td data-lang="en">Regulatory network inference</td><td data-lang="en">scRNA-seq + scATAC-seq</td><td data-lang="en">Signac / MultiVI / GLUE</td></tr>
+<tr><td data-lang="zh">微生物-宿主交互作用</td><td data-lang="zh">16S / shotgun + 宿主 RNA-seq + 代謝體</td><td data-lang="zh">MMVEC / DIABLO / MOFA+</td><td data-lang="en">Microbe-host interaction</td><td data-lang="en">16S / shotgun + host RNA-seq + metabolomics</td><td data-lang="en">MMVEC / DIABLO / MOFA+</td></tr>
+</tbody></table>
+</section>
+
+<!-- ===== Section 6: Code ===== -->
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="多體學專案目錄結構範例" data-en="Multi-omics Project Structure Example">多體學專案目錄結構範例</h2>
+<div class="code-tabs"><div class="code-tab-btns"><button class="code-tab-btn active" onclick="switchTab(this,'r1')">R / Bioconductor</button><button class="code-tab-btn" onclick="switchTab(this,'py1')">Python / Scverse</button></div>
+<div class="code-tab-content active" id="r1"><pre><span class="comment"># MultiAssayExperiment：Bioconductor 標準多體學容器</span>
+<span class="func">library</span>(MultiAssayExperiment)
+<span class="func">library</span>(SummarizedExperiment)
+
+<span class="comment"># 假設每個組學都有 SummarizedExperiment</span>
+rna   <span class="kw">&lt;-</span> <span class="func">SummarizedExperiment</span>(assays=<span class="func">list</span>(counts=rna_mat),  colData=meta)
+prot  <span class="kw">&lt;-</span> <span class="func">SummarizedExperiment</span>(assays=<span class="func">list</span>(intensity=prot_mat), colData=meta)
+methy <span class="kw">&lt;-</span> <span class="func">SummarizedExperiment</span>(assays=<span class="func">list</span>(beta=methy_mat),  colData=meta)
+
+mae <span class="kw">&lt;-</span> <span class="func">MultiAssayExperiment</span>(
+  experiments = <span class="func">list</span>(RNA=rna, Protein=prot, Methylation=methy),
+  colData     = sample_meta
+)
+
+<span class="comment"># 取出某樣本在所有組學的測量</span>
+<span class="func">sampleMap</span>(mae)
+mae[, <span class="str">"sample01"</span>, ]</pre></div>
+<div class="code-tab-content" id="py1"><pre><span class="comment"># MuData：Scverse 標準多模態容器（類似 AnnData 但支援多 layer）</span>
+<span class="kw">import</span> mudata <span class="kw">as</span> mu
+<span class="kw">import</span> anndata <span class="kw">as</span> ad
+
+<span class="comment"># 各組學分別為 AnnData，共享 obs (細胞/樣本)</span>
+rna   = ad.read_h5ad(<span class="str">"rna.h5ad"</span>)
+prot  = ad.read_h5ad(<span class="str">"adt.h5ad"</span>)        <span class="comment"># CITE-seq protein</span>
+atac  = ad.read_h5ad(<span class="str">"atac.h5ad"</span>)       <span class="comment"># 10X Multiome</span>
+
+mdata = mu.MuData({<span class="str">"rna"</span>: rna, <span class="str">"prot"</span>: prot, <span class="str">"atac"</span>: atac})
+
+<span class="comment"># 共同樣本/細胞自動對齊</span>
+<span class="func">print</span>(mdata.shape)         <span class="comment"># (n_obs, n_var)</span>
+mdata.write(<span class="str">"experiment.h5mu"</span>)</pre></div>
+</div>
+</section>
+
+<!-- ===== Section 7: Quiz ===== -->
+<section class="quiz-section">
+<h3>📝 <span data-zh="自我檢測" data-en="Self-Check">自我檢測</span></h3>
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">1. 下列哪個敘述最能說明做多體學整合的科學動機？</p>
+<p data-lang="en">1. Which best describes the scientific motivation for multi-omics integration?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 資料越多越好，分析會更可靠</span><span data-lang="en">A. More data is always more reliable</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. RNA 與蛋白質的相關性 ≈ 1，重複測量可降低誤差</span><span data-lang="en">B. RNA-protein correlation ≈ 1; redundancy lowers error</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 各組學層之間相關性不完全，整合才能揭示跨層調控</span><span data-lang="en">C. Layers correlate imperfectly; integration reveals cross-layer regulation</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 多體學成本低於單體學</span><span data-lang="en">D. Multi-omics is cheaper than single-omics</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">2. 假設你有 10 個樣本，想同時做 WGS + RNA-seq + Proteomics + Methylation，下一步建議？</p>
+<p data-lang="en">2. You have 10 samples and want WGS + RNA-seq + Proteomics + Methylation. Next step?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 直接送樣，全部做完</span><span data-lang="en">A. Submit and run everything</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 樣本太少，先做 pilot 或先增加樣本數</span><span data-lang="en">B. Too few samples; do a pilot or increase n first</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 只做最便宜的兩個就好</span><span data-lang="en">C. Just pick the two cheapest</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 不需考慮樣本數，多體學主要靠 feature 數</span><span data-lang="en">D. Sample size doesn't matter; multi-omics depends on feature count</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="0">
+<p data-lang="zh">3. 在 Bioconductor 中，整合多個組學樣本的標準容器是？</p>
+<p data-lang="en">3. The standard Bioconductor container for multi-assay samples is?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. MultiAssayExperiment</span><span data-lang="en">A. MultiAssayExperiment</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. data.frame</span><span data-lang="en">B. data.frame</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. matrix</span><span data-lang="en">C. matrix</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. list of CSVs</span><span data-lang="en">D. list of CSVs</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<nav class="page-nav"><div class="placeholder"></div>
+<a href="genomics.html"><span class="nav-dir" data-zh="下一步 →" data-en="Next →">下一步 →</span><span class="nav-title" data-zh="Step 2: 基因體學 (Genomics)" data-en="Step 2: Genomics">Step 2: 基因體學 (Genomics)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+function switchTab(b,id){const p=b.closest('.code-tabs');p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+
+// Correlation chart
+const labels=['DNA','RNA','Protein','Metabolite'];
+const corrChart=new Chart(document.getElementById('corrChart'),{
+  type:'bar',
+  data:{labels:['DNA→RNA','RNA→Protein','Protein→Metab','DNA→Metab (cum.)'],
+    datasets:[
+      {label:'Step r',data:[0.65,0.50,0.55,0],backgroundColor:'rgba(74,59,139,0.7)',borderColor:'rgba(74,59,139,1)',borderWidth:1},
+      {label:'Cumulative r',data:[0.65,0.65*0.50,0.65*0.50*0.55,0.65*0.50*0.55],backgroundColor:'rgba(120,120,120,0.45)',borderColor:'rgba(120,120,120,0.8)',borderWidth:1}
+    ]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,scales:{y:{min:0,max:1,title:{display:true,text:'Correlation r'}}},plugins:{legend:{position:'top'}}}
+});
+
+function updateCorr(){
+  const r1=+document.getElementById('sliderR1').value/100;
+  const r2=+document.getElementById('sliderR2').value/100;
+  const r3=+document.getElementById('sliderR3').value/100;
+  document.getElementById('valR1').textContent=r1.toFixed(2);
+  document.getElementById('valR2').textContent=r2.toFixed(2);
+  document.getElementById('valR3').textContent=r3.toFixed(2);
+  const cum=r1*r2*r3;
+  const L=I18n.get();
+  document.getElementById('cumR').textContent=(L==='zh'?'累積 DNA→Metab r：':'Cumulative DNA→Metab r: ')+cum.toFixed(3);
+  document.getElementById('layerN').textContent=(L==='zh'?'步驟數：':'Steps: ')+'3';
+  corrChart.data.datasets[0].data=[r1,r2,r3,0];
+  corrChart.data.datasets[1].data=[r1,r1*r2,cum,cum];
+  corrChart.update('none');
+}
+['sliderR1','sliderR2','sliderR3'].forEach(id=>document.getElementById(id).addEventListener('input',updateCorr));
+document.addEventListener('langchange',updateCorr);
+updateCorr();
+
+// Quiz
+const QF={
+  zh:{q1_y:'各層相關性不完全（如 RNA-蛋白 r≈0.5），因此整合才能補足跨層調控資訊。',q1_n:'正確答案已標示。',q2_y:'n=10 對多體學的統計檢力太弱，先做 pilot 或增加樣本。',q2_n:'正確答案已標示。',q3_y:'MultiAssayExperiment 是 Bioconductor 的標準多組學容器。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'Layer-to-layer correlations are imperfect (e.g., RNA-protein r≈0.5); integration adds the cross-layer signal.',q1_n:'Correct answer is highlighted.',q2_y:'n=10 has too little power for multi-omics — start with a pilot or larger n.',q2_n:'Correct answer is highlighted.',q3_y:'MultiAssayExperiment is the standard Bioconductor container.',q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi+1)+'_'+(ok?'y':'n')]||'');});});});
+</script>
+</body></html>

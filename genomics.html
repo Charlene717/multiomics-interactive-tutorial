@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 2: Genomics — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html" class="active">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 2 / 12</div>
+<h1 data-zh="基因體學 (Genomics)" data-en="Genomics">基因體學 (Genomics)</h1>
+<p class="subtitle" data-lang="zh">解讀 DNA 序列中的變異與結構，建立多體學分析的「藍圖」基線。</p>
+<p class="subtitle" data-lang="en">Decode DNA variation and structure to establish the "blueprint" baseline for multi-omics analysis.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="基因體學的角色" data-en="Role of Genomics">基因體學的角色</h2>
+<div data-lang="zh">
+<p><strong>基因體學 (Genomics)</strong> 研究生物體 DNA 的完整序列與變異。在多體學分析中，它是「最穩定的一層」— 大多數細胞共享同一份基因組（除了體細胞突變、嵌合體與染色體不穩定的腫瘤）。</p>
+<p>基因組層的訊號是<strong>原因 (cause)</strong>，而 RNA / 蛋白 / 代謝物是<strong>結果 (consequence)</strong>。整合多體學時，基因組通常被當作「驅動變數」用來解釋下游變化。</p>
+</div>
+<div data-lang="en">
+<p><strong>Genomics</strong> studies the complete DNA sequence and variation of an organism. In multi-omics, it is the "most stable layer" — most cells share the same genome (except for somatic mutations, mosaicism, and chromosomally unstable tumors).</p>
+<p>The genomic layer is the <strong>cause</strong>; RNA / protein / metabolites are the <strong>consequence</strong>. In integration, the genome is typically treated as the "driver variable" explaining downstream change.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="核心類型" data-en="VARIANT TYPES">核心類型</div>
+<h2 data-zh="一、四大變異類型" data-en="I. Four Major Variant Types">一、四大變異類型</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🔤</div><h4>SNV / SNP <span data-lang="zh">(單核苷酸變異)</span><span data-lang="en">(single nucleotide)</span></h4>
+<div data-lang="zh"><p>單一鹼基的取代，如 A→G。最常見的變異 (~3M / 人類基因組)。SNP 是族群中 MAF &gt; 1% 的 SNV，常見於 GWAS。</p></div>
+<div data-lang="en"><p>Single-base substitutions (e.g., A→G). The most common variant type (~3M per human genome). SNPs are SNVs with MAF &gt; 1% in a population, commonly used in GWAS.</p></div>
+</div>
+<div class="card"><div class="card-icon">➕</div><h4>Indel <span data-lang="zh">(短插入/刪除)</span><span data-lang="en">(short insertion/deletion)</span></h4>
+<div data-lang="zh"><p>1~50 bp 的插入或刪除。Indel 在 coding region 容易造成 frameshift，影響更顯著。短 reads 對 indel 偵測較困難，需要 split-read 或 local re-assembly。</p></div>
+<div data-lang="en"><p>1–50 bp insertions or deletions. Coding-region indels often cause frameshifts, with major impact. Short reads struggle with indels; split-read or local re-assembly is needed.</p></div>
+</div>
+<div class="card"><div class="card-icon">📊</div><h4>CNV <span data-lang="zh">(拷貝數變異)</span><span data-lang="en">(copy number)</span></h4>
+<div data-lang="zh"><p>&gt; 1 kb 的拷貝數增減，常見於癌症（基因擴增/缺失）。可由 read depth、SNP array、long-read SV caller 偵測。</p></div>
+<div data-lang="en"><p>Copy number gains/losses &gt; 1 kb, common in cancer (gene amplification/deletion). Detected via read depth, SNP arrays, or long-read SV callers.</p></div>
+</div>
+<div class="card"><div class="card-icon">🔀</div><h4>SV <span data-lang="zh">(結構變異)</span><span data-lang="en">(structural variant)</span></h4>
+<div data-lang="zh"><p>大片段重排：translocation、inversion、duplication。需 paired-end / split-read / long-read 才能準確偵測。BWA + Manta / Delly 是常見組合。</p></div>
+<div data-lang="en"><p>Large-scale rearrangements: translocations, inversions, duplications. Requires paired-end / split-read / long-read for accurate detection. BWA + Manta / Delly is a common combo.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="技術比較" data-en="TECHNOLOGIES">技術比較</div>
+<h2 data-zh="二、WGS vs WES vs Targeted Panel" data-en="II. WGS vs WES vs Targeted Panel">二、WGS vs WES vs Targeted Panel</h2>
+<table class="comp-table">
+<thead><tr>
+<th data-zh="技術" data-en="Tech">技術</th>
+<th data-zh="覆蓋範圍" data-en="Coverage">覆蓋範圍</th>
+<th data-zh="典型深度" data-en="Depth">典型深度</th>
+<th data-zh="優勢" data-en="Strengths">優勢</th>
+<th data-zh="侷限" data-en="Limitations">侷限</th>
+</tr></thead>
+<tbody>
+<tr><td><strong>WGS</strong></td><td data-lang="zh">全基因組 (~3 Gb)</td><td>30× ~ 60×</td><td data-lang="zh">無偏抓取 SNV/SV/CNV，調控區也涵蓋</td><td data-lang="zh">成本最高、儲存大、稀有變異召力受限</td><td data-lang="en">Whole genome (~3 Gb)</td><td data-lang="en">Unbiased capture of SNV/SV/CNV, includes regulatory regions</td><td data-lang="en">High cost, large storage, limited rare-variant power</td></tr>
+<tr><td><strong>WES</strong></td><td data-lang="zh">外顯子 (~1–2%)</td><td>100× ~ 200×</td><td data-lang="zh">成本中等、深度高、適合罕見病診斷</td><td data-lang="zh">看不到 intron / regulatory region、CNV 較難</td><td data-lang="en">Exons (~1–2%)</td><td data-lang="en">Moderate cost, deep coverage, ideal for rare-disease diagnostics</td><td data-lang="en">Misses introns/regulatory regions, CNV harder</td></tr>
+<tr><td><strong>Targeted Panel</strong></td><td data-lang="zh">數十至數千基因</td><td>500× ~ 5000×</td><td data-lang="zh">深度極高、臨床快速報告、低 VAF 變異</td><td data-lang="zh">事先設計、無法發現意料外突變</td><td data-lang="en">Tens to thousands of genes</td><td data-lang="en">Very deep, fast clinical reports, low-VAF variants</td><td data-lang="en">Pre-defined, can't find unexpected mutations</td></tr>
+<tr><td><strong>Long-read</strong></td><td data-lang="zh">全基因組</td><td>10× ~ 30×</td><td data-lang="zh">SV 偵測、phasing、低複雜度區域</td><td data-lang="zh">每鹼基錯誤率較高（雖在改進中）</td><td data-lang="en">Whole genome</td><td data-lang="en">SV detection, phasing, low-complexity regions</td><td data-lang="en">Higher per-base error (improving)</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動模擬" data-en="INTERACTIVE">互動模擬</div>
+<h2 data-zh="變異召回率模擬器" data-en="Variant Recall Simulator">變異召回率模擬器</h2>
+<div data-lang="zh"><p>不同定序深度 (coverage depth) 對不同類型變異召回率 (recall) 的影響非常大。拖動下方滑桿觀察。</p></div>
+<div data-lang="en"><p>Sequencing depth dramatically affects recall for different variant types. Drag the slider to see how.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="定序深度 (Coverage)" data-en="Coverage (×)">定序深度 (×)</span> <span id="valDepth">30</span>×</label><input type="range" id="sliderDepth" min="5" max="100" value="30" step="1"></div>
+<div class="slider-group"><label><span data-zh="腫瘤純度 (Purity) — 影響 somatic call" data-en="Tumor purity — affects somatic calls">腫瘤純度</span> <span id="valPurity">70</span>%</label><input type="range" id="sliderPurity" min="10" max="100" value="70" step="5"></div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="recSNV">—</span>
+  <span class="sim-stat pass" id="recIndel">—</span>
+  <span class="sim-stat pass" id="recCNV">—</span>
+  <span class="sim-stat pass" id="recSV">—</span>
+</div>
+<div class="chart-container"><canvas id="depthChart"></canvas></div>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>觀察重點：</strong>SNV 在 30× 已接近飽和（&gt; 95%），但 SV / CNV 即使 50× 仍只有 ~80%。腫瘤體細胞 (somatic) 變異需更深的深度 (60×+ 腫瘤 / 30× 正常)，因為純度與克隆性會降低 VAF。</span>
+<span data-lang="en"><strong>Key insight:</strong> SNV recall plateaus near 30× (&gt; 95%), but SV / CNV recall is only ~80% even at 50×. Somatic (tumor) variants need much deeper coverage (60×+ tumor / 30× normal) because purity and clonality lower VAF.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="分析流程" data-en="PIPELINE">分析流程</div>
+<h2 data-zh="三、標準變異分析流程 (GATK Best Practices)" data-en="III. Standard Variant Pipeline (GATK Best Practices)">三、標準變異分析流程 (GATK Best Practices)</h2>
+<div class="workflow">
+<div class="workflow-step" data-step="1">
+<h4 data-zh="QC 與修剪 (FastQC / Trimmomatic)" data-en="QC & trimming (FastQC / Trimmomatic)">QC 與修剪</h4>
+<p data-lang="zh">檢查 read 品質、adapter contamination、過度重複序列；修剪低品質尾端。</p>
+<p data-lang="en">Inspect read quality, adapter contamination, over-represented sequences; trim low-quality tails.</p>
+</div>
+<div class="workflow-step" data-step="2">
+<h4 data-zh="比對 (BWA-MEM / minimap2)" data-en="Alignment (BWA-MEM / minimap2)">比對</h4>
+<p data-lang="zh">將 reads 對齊到參考基因組。Short reads 用 BWA-MEM；long reads 用 minimap2。輸出 BAM。</p>
+<p data-lang="en">Align reads to reference. Short reads: BWA-MEM; long reads: minimap2. Output BAM.</p>
+</div>
+<div class="workflow-step" data-step="3">
+<h4 data-zh="後處理 (MarkDuplicates / BQSR)" data-en="Post-processing (MarkDuplicates / BQSR)">後處理</h4>
+<p data-lang="zh">移除 PCR duplicate、重新校準鹼基品質分數 (Base Quality Score Recalibration)。</p>
+<p data-lang="en">Mark PCR duplicates, recalibrate base quality scores (BQSR).</p>
+</div>
+<div class="workflow-step" data-step="4">
+<h4 data-zh="變異呼叫 (HaplotypeCaller / DeepVariant / Mutect2)" data-en="Variant calling (HaplotypeCaller / DeepVariant / Mutect2)">變異呼叫</h4>
+<p data-lang="zh">germline 用 HaplotypeCaller / DeepVariant；somatic 用 Mutect2 (tumor-normal pair)；SV 用 Manta / Delly。</p>
+<p data-lang="en">Germline: HaplotypeCaller / DeepVariant; somatic: Mutect2 (tumor-normal pair); SV: Manta / Delly.</p>
+</div>
+<div class="workflow-step" data-step="5">
+<h4 data-zh="過濾與註釋 (VQSR / VEP / ANNOVAR)" data-en="Filter & annotate (VQSR / VEP / ANNOVAR)">過濾與註釋</h4>
+<p data-lang="zh">VQSR 機器學習過濾、VEP / ANNOVAR 加上基因註釋與族群頻率 (gnomAD)。</p>
+<p data-lang="en">VQSR ML-based filtering; VEP / ANNOVAR for gene annotation and population frequency (gnomAD).</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="多體學橋接" data-en="BRIDGE TO OMICS">多體學橋接</div>
+<h2 data-zh="四、基因組如何與其他組學整合？" data-en="IV. How does the genome integrate with other omics?">四、基因組如何與其他組學整合？</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🔗 <span data-zh="eQTL — 基因組 × 轉錄組" data-en="eQTL — Genome × Transcriptome">eQTL</span></h4>
+<div data-lang="zh"><p>SNP 影響基因表達量 (Expression QTL)。GTEx 提供跨組織 eQTL 資料。整合分析能告訴你「哪些 SNP 是 cis-acting 調控者」。</p></div>
+<div data-lang="en"><p>SNPs that influence gene expression (Expression QTL). GTEx provides cross-tissue eQTLs. Tells you "which SNPs are cis-acting regulators".</p></div>
+</div>
+<div class="card"><h4>🧬 <span data-zh="mQTL / pQTL — 基因組 × 表觀/蛋白" data-en="mQTL / pQTL — Genome × Epigenome / Proteome">mQTL / pQTL</span></h4>
+<div data-lang="zh"><p>SNP 影響甲基化 (mQTL) 或蛋白質豐度 (pQTL)。UK Biobank 與 deCODE 發表了大量 pQTL，可作為「中介變數」分析。</p></div>
+<div data-lang="en"><p>SNPs influencing methylation (mQTL) or protein abundance (pQTL). UK Biobank and deCODE published massive pQTL maps — can serve as "mediator" variables.</p></div>
+</div>
+<div class="card"><h4>🧪 <span data-zh="GWAS + 多體學 = 因果推論" data-en="GWAS + multi-omics = causal inference">GWAS + Mendelian Randomization</span></h4>
+<div data-lang="zh"><p>用 SNP 當工具變數 (instrumental variable)，結合 RNA / 蛋白 / 代謝 / 表型，推論「分子 A → 表型 B」的因果方向，而非單純相關。</p></div>
+<div data-lang="en"><p>Use SNPs as instrumental variables, combined with RNA / protein / metabolites / phenotype, to infer "molecule A → phenotype B" causality — not just correlation.</p></div>
+</div>
+<div class="card"><h4>🦠 <span data-zh="腫瘤體細胞變異 → 下游影響" data-en="Tumor somatic variants → downstream">腫瘤多體學</span></h4>
+<div data-lang="zh"><p>TP53 / KRAS / BRAF 等驅動突變直接影響 transcriptome、proteome、methylome。TCGA 已建立 33 種癌症的多體學圖譜。</p></div>
+<div data-lang="en"><p>Driver mutations (TP53 / KRAS / BRAF) directly shape transcriptome, proteome, methylome. TCGA has built multi-omics atlases of 33 cancer types.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="變異召喚範例" data-en="Variant Calling Example">變異召喚範例</h2>
+<div class="code-tabs"><div class="code-tab-btns"><button class="code-tab-btn active" onclick="switchTab(this,'sh1')">Bash / GATK</button><button class="code-tab-btn" onclick="switchTab(this,'py2')">Python / pysam</button></div>
+<div class="code-tab-content active" id="sh1"><pre><span class="comment"># 1) 比對 reads</span>
+bwa mem -t 8 -R <span class="str">"@RG\tID:S1\tSM:S1\tPL:ILLUMINA"</span> ref.fa R1.fq R2.fq \
+  | samtools sort -@8 -o S1.bam -
+samtools index S1.bam
+
+<span class="comment"># 2) 標記重複</span>
+gatk MarkDuplicates -I S1.bam -O S1.dedup.bam -M metrics.txt
+
+<span class="comment"># 3) BQSR (Base Quality Score Recalibration)</span>
+gatk BaseRecalibrator -I S1.dedup.bam -R ref.fa \
+  --known-sites known.vcf -O recal.table
+gatk ApplyBQSR -I S1.dedup.bam -R ref.fa --bqsr-recal-file recal.table -O S1.recal.bam
+
+<span class="comment"># 4) Germline variant calling</span>
+gatk HaplotypeCaller -I S1.recal.bam -R ref.fa -O S1.vcf.gz
+
+<span class="comment"># 5) Annotation</span>
+vep --input_file S1.vcf.gz --output_file S1.annot.vcf --species homo_sapiens --cache</pre></div>
+<div class="code-tab-content" id="py2"><pre><span class="kw">import</span> pysam
+<span class="kw">from</span> pyvcf3 <span class="kw">import</span> Reader
+
+<span class="comment"># 讀 VCF、過濾高品質變異</span>
+vcf = Reader(<span class="func">open</span>(<span class="str">"S1.vcf.gz"</span>, <span class="str">"rb"</span>))
+<span class="kw">for</span> rec <span class="kw">in</span> vcf:
+    <span class="kw">if</span> rec.QUAL &gt; <span class="num">30</span> <span class="kw">and</span> rec.INFO.get(<span class="str">"DP"</span>, <span class="num">0</span>) &gt; <span class="num">10</span>:
+        <span class="func">print</span>(rec.CHROM, rec.POS, rec.REF, rec.ALT, rec.QUAL)
+
+<span class="comment"># 從 BAM 計算 VAF (Variant Allele Frequency)</span>
+bam = pysam.AlignmentFile(<span class="str">"S1.recal.bam"</span>, <span class="str">"rb"</span>)
+<span class="kw">for</span> col <span class="kw">in</span> bam.pileup(<span class="str">"chr17"</span>, <span class="num">7676153</span>, <span class="num">7676154</span>):
+    bases = [r.alignment.query_sequence[r.query_position]
+             <span class="kw">for</span> r <span class="kw">in</span> col.pileups <span class="kw">if</span> <span class="kw">not</span> r.is_del]
+    vaf = bases.count(<span class="str">"T"</span>) / <span class="func">len</span>(bases)
+    <span class="func">print</span>(<span class="str">f"VAF = {vaf:.3f}"</span>)</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3>📝 <span data-zh="自我檢測" data-en="Self-Check">自我檢測</span></h3>
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">1. 你想找一個罕見病患者的致病變異，且預算有限，最適合的策略是？</p>
+<p data-lang="en">1. You want to find pathogenic variants in a rare-disease patient with limited budget. Best strategy?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. SNP array</span><span data-lang="en">A. SNP array</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. WGS 100× + Long-read</span><span data-lang="en">B. WGS 100× + Long-read</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. WES 100×</span><span data-lang="en">C. WES 100×</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. RNA-seq</span><span data-lang="en">D. RNA-seq</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">2. 關於體細胞 (somatic) 突變呼叫，下列何者正確？</p>
+<p data-lang="en">2. Which statement about somatic variant calling is correct?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 用 HaplotypeCaller 即可</span><span data-lang="en">A. Just use HaplotypeCaller</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 通常需要 tumor-normal pair 與更深的腫瘤覆蓋率 (60×+)</span><span data-lang="en">B. Usually needs tumor-normal pair and deeper tumor coverage (60×+)</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 不需考慮腫瘤純度</span><span data-lang="en">C. Tumor purity doesn't matter</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. SNV 與 SV 用同一工具即可</span><span data-lang="en">D. Same tool for SNV and SV</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="0">
+<p data-lang="zh">3. eQTL 分析的核心目的是？</p>
+<p data-lang="en">3. The core purpose of eQTL analysis?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 找出影響基因表達的基因組變異</span><span data-lang="en">A. Identify genomic variants influencing gene expression</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 偵測蛋白質後轉譯修飾</span><span data-lang="en">B. Detect post-translational modifications</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 估計腫瘤純度</span><span data-lang="en">C. Estimate tumor purity</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 校正 batch effect</span><span data-lang="en">D. Correct batch effects</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<nav class="page-nav">
+<a href="overview.html"><span class="nav-dir" data-zh="← 上一步" data-en="← Prev">← 上一步</span><span class="nav-title" data-zh="Step 1: 多體學總覽 (Multi-Omics Overview)" data-en="Step 1: Multi-Omics Overview">Step 1: 多體學總覽 (Multi-Omics Overview)</span></a>
+<a href="transcriptomics.html"><span class="nav-dir" data-zh="下一步 →" data-en="Next →">下一步 →</span><span class="nav-title" data-zh="Step 3: 轉錄體學 (Transcriptomics)" data-en="Step 3: Transcriptomics">Step 3: 轉錄體學 (Transcriptomics)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+function switchTab(b,id){const p=b.closest('.code-tabs');p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+
+// Recall vs depth chart
+function recallSNV(d){return 1/(1+Math.exp(-(d-8)/3));}
+function recallIndel(d){return 1/(1+Math.exp(-(d-15)/5));}
+function recallCNV(d,p){return Math.max(0,(1/(1+Math.exp(-(d-20)/8)))*(0.3+0.7*p/100));}
+function recallSV(d,p){return Math.max(0,(1/(1+Math.exp(-(d-25)/10)))*(0.25+0.75*p/100));}
+
+const depths=Array.from({length:20},(_,i)=>5+i*5);
+const ch=new Chart(document.getElementById('depthChart'),{type:'line',data:{labels:depths,datasets:[
+  {label:'SNV',data:depths.map(d=>recallSNV(d)),borderColor:'#1a6b5a',backgroundColor:'rgba(26,107,90,.1)',tension:.3},
+  {label:'Indel',data:depths.map(d=>recallIndel(d)),borderColor:'#d35400',backgroundColor:'rgba(211,84,0,.1)',tension:.3},
+  {label:'CNV',data:depths.map(d=>recallCNV(d,70)),borderColor:'#8e44ad',backgroundColor:'rgba(142,68,173,.1)',tension:.3},
+  {label:'SV',data:depths.map(d=>recallSV(d,70)),borderColor:'#c0392b',backgroundColor:'rgba(192,57,43,.1)',tension:.3},
+  {label:'Current depth',data:Array(depths.length).fill(null),borderColor:'#4a3b8b',backgroundColor:'#4a3b8b',pointRadius:0,borderWidth:0}
+]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{position:'top'}},scales:{y:{min:0,max:1,title:{display:true,text:'Recall'}},x:{title:{display:true,text:'Coverage (×)'}}}}});
+
+function updateDepth(){
+  const d=+document.getElementById('sliderDepth').value;
+  const p=+document.getElementById('sliderPurity').value;
+  document.getElementById('valDepth').textContent=d;
+  document.getElementById('valPurity').textContent=p;
+  const L=I18n.get();
+  document.getElementById('recSNV').textContent='SNV: '+(recallSNV(d)*100).toFixed(0)+'%';
+  document.getElementById('recIndel').textContent='Indel: '+(recallIndel(d)*100).toFixed(0)+'%';
+  document.getElementById('recCNV').textContent='CNV: '+(recallCNV(d,p)*100).toFixed(0)+'%';
+  document.getElementById('recSV').textContent='SV: '+(recallSV(d,p)*100).toFixed(0)+'%';
+  ch.data.datasets[2].data=depths.map(x=>recallCNV(x,p));
+  ch.data.datasets[3].data=depths.map(x=>recallSV(x,p));
+  // current depth vertical line via dataset annotation
+  ch.data.datasets[4].data=depths.map(x=>x===d||(Math.abs(x-d)<2.5)?1:null);
+  ch.data.datasets[4].pointRadius=depths.map(x=>Math.abs(x-d)<2.5?6:0);
+  ch.update('none');
+}
+['sliderDepth','sliderPurity'].forEach(id=>document.getElementById(id).addEventListener('input',updateDepth));
+document.addEventListener('langchange',updateDepth);
+updateDepth();
+
+const QF={
+  zh:{q1_y:'WES 高深度且成本中等，是罕見病臨床診斷的首選。',q1_n:'正確答案已標示。',q2_y:'somatic 變異 VAF 低，需要 tumor-normal pair 與更深的腫瘤覆蓋率。',q2_n:'正確答案已標示。',q3_y:'eQTL 將 SNP 連結到基因表達差異。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'WES is the standard for rare-disease diagnostics — deep coverage at moderate cost.',q1_n:'Correct answer is highlighted.',q2_y:'Somatic variants have low VAF and require tumor-normal pairs with deeper tumor coverage.',q2_n:'Correct answer is highlighted.',q3_y:'eQTL links SNPs to expression differences.',q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi+1)+'_'+(ok?'y':'n')]||'');});});});
+</script>
+</body></html>

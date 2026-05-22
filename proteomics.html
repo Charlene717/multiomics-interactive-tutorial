@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 5: Proteomics — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html" class="active">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 5 / 12</div>
+<h1 data-zh="蛋白質體學 (Proteomics)" data-en="Proteomics">蛋白質體學 (Proteomics)</h1>
+<p class="subtitle" data-lang="zh">細胞功能的「執行層」 — 質譜、抗體陣列、Olink 與 PTM 分析。</p>
+<p class="subtitle" data-lang="en">The "executor layer" — mass spectrometry, antibody arrays, Olink, and PTM analysis.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="蛋白質體學的角色" data-en="Role of Proteomics">蛋白質體學的角色</h2>
+<div data-lang="zh">
+<p><strong>蛋白質體學</strong>量測樣本中所有蛋白質的種類、豐度與修飾狀態。蛋白質是<strong>細胞工作的真正執行者</strong>，因此通常比 RNA 更接近表型。但蛋白質體技術尚未達到 RNA 的覆蓋深度（典型 7,000~10,000 個蛋白 vs RNA-seq 全轉錄組）。</p>
+<p>多體學整合中，<strong>蛋白組常常修正 RNA 的假象</strong>：當 mRNA 升高但蛋白下降時，提示後轉錄/翻譯後調控（如 miRNA、ubiquitination）。</p>
+</div>
+<div data-lang="en">
+<p><strong>Proteomics</strong> measures the identity, abundance, and modification states of all proteins. Proteins are the <strong>actual executors of cellular work</strong>, often closer to phenotype than RNA. But proteomics still trails RNA in coverage (typically 7,000–10,000 proteins vs whole-transcriptome RNA-seq).</p>
+<p>In multi-omics, <strong>proteomics often corrects RNA artifacts</strong>: when mRNA is up but protein is down, this suggests post-transcriptional / translational regulation (miRNA, ubiquitination, etc.).</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="核心技術" data-en="TECHNOLOGIES">核心技術</div>
+<h2 data-zh="一、四大蛋白質體學技術" data-en="I. Four Proteomics Technologies">一、四大蛋白質體學技術</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🌀</div><h4>LC-MS/MS (Bottom-up)</h4>
+<div data-lang="zh"><p>主流方法。先用胰蛋白酶將蛋白切成 peptide，LC 分離，MS/MS 偵測。<br><strong>定量模式：</strong>Label-free (LFQ)、TMT/iTRAQ (isobaric tags)、SILAC (代謝標記)、DIA (data-independent acquisition)。<br><strong>工具：</strong>MaxQuant、FragPipe、DIA-NN、Spectronaut。</p></div>
+<div data-lang="en"><p>Mainstream. Trypsin digests proteins into peptides; LC separates, MS/MS detects.<br><strong>Quant modes:</strong> Label-free (LFQ), TMT/iTRAQ (isobaric tags), SILAC (metabolic labeling), DIA (data-independent acquisition).<br><strong>Tools:</strong> MaxQuant, FragPipe, DIA-NN, Spectronaut.</p></div>
+</div>
+<div class="card"><div class="card-icon">⬆️</div><h4>Top-down MS</h4>
+<div data-lang="zh"><p>直接分析完整蛋白（不切 peptide），保留 PTM 完整資訊與 proteoform 異質性。但通量低，仍是專家領域。</p></div>
+<div data-lang="en"><p>Analyzes intact proteins (no digestion), preserving PTMs and proteoform heterogeneity. Lower throughput; still expert territory.</p></div>
+</div>
+<div class="card"><div class="card-icon">📋</div><h4>Antibody-based (RPPA / Olink)</h4>
+<div data-lang="zh"><p>不需 MS，使用配對抗體探針。<br><strong>RPPA</strong>：反相蛋白陣列，TCGA 用於 ~300 蛋白。<br><strong>Olink</strong>：PEA (Proximity Extension Assay)，可達 3000+ 蛋白於 1 μL 血漿，大規模生物標記研究熱門。</p></div>
+<div data-lang="en"><p>Antibody-based, no MS. <strong>RPPA</strong>: reverse-phase protein array, ~300 proteins (used in TCGA). <strong>Olink</strong>: PEA (Proximity Extension Assay), up to 3000+ proteins from 1 μL plasma — popular for biomarker discovery.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧫</div><h4>Single-cell Proteomics</h4>
+<div data-lang="zh"><p>CITE-seq / REAP-seq 用抗體 oligonucleotide tag 量測 ~100 個表面蛋白（與 scRNA 同時做）。SCoPE-MS / SCP 用質譜做真正的單細胞全蛋白組（仍在進展中）。</p></div>
+<div data-lang="en"><p>CITE-seq / REAP-seq use antibody-oligo tags to measure ~100 surface proteins alongside scRNA. SCoPE-MS / SCP use MS for true single-cell proteomics (rapidly improving).</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動模擬" data-en="INTERACTIVE">互動模擬</div>
+<h2 data-zh="RNA vs 蛋白相關性模擬器" data-en="RNA vs Protein Correlation Simulator">RNA vs 蛋白相關性模擬器</h2>
+<div data-lang="zh"><p>調整滑桿，模擬不同生物學情境下的 RNA-Protein 相關性。觀察為何「只看 RNA 推斷蛋白功能」常出錯。</p></div>
+<div data-lang="en"><p>Simulate RNA-Protein correlation under different biological scenarios. See why "inferring protein from RNA alone" often fails.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="翻譯效率穩定性" data-en="Translation efficiency stability">Translation stability</span> <span id="valTr">0.7</span></label><input type="range" id="sliderTr" min="0" max="100" value="70" step="1"></div>
+<div class="slider-group"><label><span data-zh="蛋白半衰期變異" data-en="Protein half-life variability">Half-life variability</span> <span id="valHL">0.3</span></label><input type="range" id="sliderHL" min="0" max="100" value="30" step="1"></div>
+<div class="sim-stats">
+  <span class="sim-stat neutral" id="statRP">—</span>
+  <span class="sim-stat pass" id="statN">n=500</span>
+</div>
+<div class="chart-container"><canvas id="rpChart"></canvas></div>
+<p style="font-size:.82rem;color:var(--c-ink-muted);text-align:center;">X: log RNA · Y: log Protein</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="PTM" data-en="PTM">PTM</div>
+<h2 data-zh="二、後轉譯修飾 (PTM) 分析" data-en="II. Post-Translational Modifications (PTM)">二、後轉譯修飾 (PTM) 分析</h2>
+<div data-lang="zh">
+<p>蛋白質的功能往往不只取決於豐度，更受 PTM 調控。多體學中 PTM 提供「RNA / 蛋白豐度看不見的調控層」。</p>
+</div>
+<div data-lang="en">
+<p>Protein function depends not only on abundance but on PTM regulation. PTMs reveal a regulatory layer invisible to RNA / total protein abundance.</p>
+</div>
+<table class="comp-table">
+<thead><tr><th data-zh="PTM 類型" data-en="PTM">PTM</th><th data-zh="生物意義" data-en="Function">生物意義</th><th data-zh="富集策略" data-en="Enrichment">富集策略</th></tr></thead>
+<tbody>
+<tr><td><strong>Phosphorylation</strong></td><td data-lang="zh">訊號傳遞、kinase cascade</td><td>TiO₂ / IMAC</td><td data-lang="en">Signaling, kinase cascades</td><td data-lang="en">TiO₂ / IMAC</td></tr>
+<tr><td><strong>Ubiquitination</strong></td><td data-lang="zh">蛋白降解、訊號標記</td><td>K-GG remnant antibody</td><td data-lang="en">Protein degradation, signaling tag</td><td data-lang="en">K-GG remnant antibody</td></tr>
+<tr><td><strong>Acetylation</strong></td><td data-lang="zh">轉錄調控、組蛋白</td><td>K-Ac antibody</td><td data-lang="en">Transcriptional regulation, histones</td><td data-lang="en">K-Ac antibody</td></tr>
+<tr><td><strong>Glycosylation</strong></td><td data-lang="zh">細胞表面辨識、分泌蛋白</td><td>Lectin / HILIC</td><td data-lang="en">Cell-surface recognition, secreted proteins</td><td data-lang="en">Lectin / HILIC</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="多體學橋接" data-en="BRIDGE">多體學橋接</div>
+<h2 data-zh="三、蛋白組在多體學中的橋接" data-en="III. Proteomics in Multi-omics">三、橋接其他組學</h2>
+<div class="card-grid cols-3">
+<div class="card"><h4>📜 <span data-zh="RNA ↔ 蛋白" data-en="RNA ↔ Protein">RNA ↔ 蛋白</span></h4>
+<div data-lang="zh"><p>r ~ 0.4~0.6。整合可發現「翻譯效率異常基因」或「miRNA 介導下調」候選。</p></div>
+<div data-lang="en"><p>r ~ 0.4–0.6. Integration identifies "translation-anomaly genes" or miRNA-mediated repression candidates.</p></div>
+</div>
+<div class="card"><h4>🧬 <span data-zh="基因組 ↔ 蛋白 (pQTL)" data-en="Genome ↔ Protein (pQTL)">pQTL</span></h4>
+<div data-lang="zh"><p>SNP 影響蛋白豐度。UK Biobank 釋出 ~2900 蛋白的 pQTL，是大規模因果推論 (Mendelian Randomization) 的關鍵資源。</p></div>
+<div data-lang="en"><p>SNPs influencing protein abundance. UK Biobank released pQTLs for ~2,900 proteins — a key resource for large-scale causal inference (Mendelian Randomization).</p></div>
+</div>
+<div class="card"><h4>⚗️ <span data-zh="蛋白 ↔ 代謝物" data-en="Protein ↔ Metabolite">代謝</span></h4>
+<div data-lang="zh"><p>酶蛋白豐度與其催化的代謝物濃度直接相關。整合可建構代謝通量推論。</p></div>
+<div data-lang="en"><p>Enzyme abundance directly relates to the concentrations of its catalyzed metabolites. Enables metabolic flux inference.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="蛋白組差異分析範例" data-en="Proteomics DE Example">差異豐度分析</h2>
+<div class="code-tabs"><div class="code-tab-btns"><button class="code-tab-btn active" onclick="switchTab(this,'r1')">R / limma</button><button class="code-tab-btn" onclick="switchTab(this,'py1')">Python</button></div>
+<div class="code-tab-content active" id="r1"><pre><span class="comment"># Label-free quantification → limma</span>
+<span class="func">library</span>(limma); <span class="func">library</span>(DEP)
+
+<span class="comment"># MaxQuant proteinGroups.txt → SummarizedExperiment</span>
+data &lt;- <span class="func">read.table</span>(<span class="str">"proteinGroups.txt"</span>, sep=<span class="str">"\t"</span>, header=<span class="kw">TRUE</span>)
+se   &lt;- <span class="func">make_se_parse</span>(data, columns=<span class="func">grep</span>(<span class="str">"LFQ"</span>, <span class="func">colnames</span>(data)))
+se   &lt;- <span class="func">normalize_vsn</span>(se)
+se   &lt;- <span class="func">impute</span>(se, fun=<span class="str">"MinProb"</span>)         <span class="comment"># MNAR imputation</span>
+
+<span class="comment"># 差異豐度</span>
+res  &lt;- <span class="func">test_diff</span>(se, type=<span class="str">"control"</span>, control=<span class="str">"WT"</span>)
+sig  &lt;- <span class="func">add_rejections</span>(res, alpha=<span class="num">0.05</span>, lfc=<span class="num">1</span>)
+<span class="func">plot_volcano</span>(sig, contrast=<span class="str">"KO_vs_WT"</span>)</pre></div>
+<div class="code-tab-content" id="py1"><pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> scipy <span class="kw">import</span> stats
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="comment"># 讀取 LFQ intensity 矩陣</span>
+df = pd.read_csv(<span class="str">"proteinGroups.csv"</span>, index_col=<span class="str">"protein"</span>)
+
+<span class="comment"># Log transform + median normalize</span>
+m   = np.log2(df + <span class="num">1</span>)
+m  -= m.median(axis=<span class="num">0</span>)
+
+<span class="comment"># t-test per protein</span>
+results = []
+<span class="kw">for</span> p <span class="kw">in</span> m.index:
+    t, pv = stats.ttest_ind(m.loc[p, KO_cols], m.loc[p, WT_cols])
+    results.append({<span class="str">"protein"</span>: p, <span class="str">"t"</span>: t, <span class="str">"p"</span>: pv,
+                    <span class="str">"log2FC"</span>: m.loc[p, KO_cols].mean() - m.loc[p, WT_cols].mean()})
+res = pd.DataFrame(results)</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3>📝 <span data-zh="自我檢測" data-en="Self-Check">自我檢測</span></h3>
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">1. 你的樣本只有 1 μL 血漿，想做大規模蛋白生物標記，最佳技術？</p>
+<p data-lang="en">1. Only 1 μL plasma; want broad protein biomarker screening. Best tech?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. LC-MS/MS (TMT)</span><span data-lang="en">A. LC-MS/MS (TMT)</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. Olink (PEA)</span><span data-lang="en">B. Olink (PEA)</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. Top-down MS</span><span data-lang="en">C. Top-down MS</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. ChIP-seq</span><span data-lang="en">D. ChIP-seq</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">2. RNA-Protein 相關性僅 r ≈ 0.5 的主要原因不包括？</p>
+<p data-lang="en">2. Which is NOT a main reason RNA-protein correlation is only r ≈ 0.5?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 翻譯效率差異</span><span data-lang="en">A. Translation efficiency variation</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 蛋白半衰期變異</span><span data-lang="en">B. Protein half-life variation</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. DNA 突變</span><span data-lang="en">C. DNA mutations</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 後轉譯修飾</span><span data-lang="en">D. Post-translational modifications</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="0">
+<p data-lang="zh">3. 想富集磷酸化 peptide，最常用的方法？</p>
+<p data-lang="en">3. Most common method to enrich phosphopeptides?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. TiO₂ / IMAC</span><span data-lang="en">A. TiO₂ / IMAC</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. K-GG 抗體</span><span data-lang="en">B. K-GG antibody</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. Lectin</span><span data-lang="en">C. Lectin</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. Trypsin</span><span data-lang="en">D. Trypsin</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<nav class="page-nav">
+<a href="epigenomics.html"><span class="nav-dir" data-zh="← 上一步" data-en="← Prev">← 上一步</span><span class="nav-title" data-zh="Step 4: 表觀基因體學 (Epigenomics)" data-en="Step 4: Epigenomics">Step 4: 表觀基因體學 (Epigenomics)</span></a>
+<a href="metabolomics.html"><span class="nav-dir" data-zh="下一步 →" data-en="Next →">下一步 →</span><span class="nav-title" data-zh="Step 6: 代謝體學 (Metabolomics)" data-en="Step 6: Metabolomics">Step 6: 代謝體學 (Metabolomics)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+function switchTab(b,id){const p=b.closest('.code-tabs');p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+function randn(){let u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+
+const rpChart=new Chart(document.getElementById('rpChart'),{type:'scatter',data:{datasets:[
+  {label:'genes',data:[],backgroundColor:'rgba(41,128,185,0.55)',borderColor:'rgba(41,128,185,0.8)',borderWidth:1}
+]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'log RNA'},min:-3,max:5},y:{title:{display:true,text:'log Protein'},min:-3,max:5}}}});
+
+function updateRP(){
+  const tr=+document.getElementById('sliderTr').value/100;
+  const hl=+document.getElementById('sliderHL').value/100;
+  const r= Math.max(0.05,tr*0.85 - hl*0.4);
+  document.getElementById('valTr').textContent=tr.toFixed(2);
+  document.getElementById('valHL').textContent=hl.toFixed(2);
+  const pts=[];
+  for(let i=0;i<500;i++){
+    const x=randn();
+    const y=r*x+randn()*Math.sqrt(1-r*r)+hl*randn()*0.6;
+    pts.push({x:x,y:y});
+  }
+  let mx=0,my=0;pts.forEach(p=>{mx+=p.x;my+=p.y;});mx/=pts.length;my/=pts.length;
+  let num=0,dx=0,dy=0;pts.forEach(p=>{num+=(p.x-mx)*(p.y-my);dx+=(p.x-mx)**2;dy+=(p.y-my)**2;});
+  const observedR=num/Math.sqrt(dx*dy);
+  const L=I18n.get();
+  document.getElementById('statRP').textContent=(L==='zh'?'觀察相關 r ≈ ':'Observed r ≈ ')+observedR.toFixed(2);
+  rpChart.data.datasets[0].data=pts;
+  rpChart.update('none');
+}
+['sliderTr','sliderHL'].forEach(id=>document.getElementById(id).addEventListener('input',updateRP));
+document.addEventListener('langchange',updateRP);
+updateRP();
+
+const QF={
+  zh:{q1_y:'Olink PEA 對微量血漿極友善，是大規模蛋白標記研究的首選。',q1_n:'正確答案已標示。',q2_y:'DNA 突變影響的是基因組，與 RNA-Protein 一致性無關。',q2_n:'正確答案已標示。',q3_y:'TiO₂ 與 IMAC 是磷酸化富集的標準。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'Olink PEA is ideal for low-volume plasma biomarker discovery.',q1_n:'Correct answer is highlighted.',q2_y:'DNA mutations affect the genome, not RNA-protein concordance directly.',q2_n:'Correct answer is highlighted.',q3_y:'TiO₂ and IMAC are standard phosphopeptide enrichment.',q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi+1)+'_'+(ok?'y':'n')]||'');});});});
+</script>
+</body></html>

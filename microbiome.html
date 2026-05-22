@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 7: Microbiome — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html" class="active">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 7 / 12</div>
+<h1 data-zh="微生物體學 (Microbiome)" data-en="Microbiome">微生物體學 (Microbiome)</h1>
+<p class="subtitle" data-lang="zh">外源組學 — 細菌、古菌、真菌、病毒等共生群落，深刻影響宿主代謝與免疫。</p>
+<p class="subtitle" data-lang="en">An external omics — bacterial, archaeal, fungal, viral communities that deeply shape host metabolism and immunity.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="微生物體學的角色" data-en="Role of Microbiome">微生物體學的角色</h2>
+<div data-lang="zh">
+<p><strong>微生物體學</strong>研究某環境（人體腸道、皮膚、土壤、海洋等）中所有微生物的群落組成、功能與互動。它是<strong>唯一「外源於宿主」的組學層</strong>，但與宿主生理高度耦合 — 腸道菌的代謝產物 (SCFA、TMAO、膽酸) 直接進入血液影響神經、免疫、代謝系統。</p>
+<p>多體學整合的特殊挑戰：微生物資料是<strong>稀疏、組成性 (compositional)、零膨脹 (zero-inflated)</strong>，不能直接用 PCA 或 Pearson correlation。必須用 CLR transformation 等專門方法。</p>
+</div>
+<div data-lang="en">
+<p><strong>Microbiome</strong> studies all microbial communities (bacteria, archaea, fungi, viruses) in an environment (gut, skin, soil, ocean). It's the <strong>only "external" omics layer</strong>, yet tightly coupled to host physiology — gut metabolites (SCFAs, TMAO, bile acids) enter the bloodstream and shape neural, immune, and metabolic systems.</p>
+<p>Integration challenge: microbiome data is <strong>sparse, compositional, zero-inflated</strong> — naive PCA / Pearson correlation fails. CLR transformation and similar methods are required.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="技術譜系" data-en="TECHNOLOGIES">技術譜系</div>
+<h2 data-zh="一、16S vs Shotgun vs Meta-transcriptomics" data-en="I. 16S vs Shotgun vs Meta-transcriptomics">一、技術譜系</h2>
+<div class="card-grid cols-3">
+<div class="card"><div class="card-icon">🔍</div><h4>16S rRNA</h4>
+<div data-lang="zh"><p>定序 16S 基因的高變區 (V1~V9)，<strong>分類學鑑定</strong>到屬/種層級。便宜（每樣本 $20–50）、適合大樣本，但<strong>不能解功能基因</strong>。<br><strong>工具：</strong>QIIME2、DADA2、phyloseq。</p></div>
+<div data-lang="en"><p>Sequences hypervariable regions (V1–V9) of 16S rRNA for <strong>taxonomic ID</strong> to genus/species. Cheap ($20–50/sample), great for large cohorts, but <strong>can't resolve functional genes</strong>.<br><strong>Tools:</strong> QIIME2, DADA2, phyloseq.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧩</div><h4>Shotgun Metagenomics</h4>
+<div data-lang="zh"><p>定序所有微生物 DNA，能解<strong>分類 + 功能基因 (KEGG / CAZymes)</strong> + 抗生素抗性。但成本高 (~$150–300)、分析複雜。<br><strong>工具：</strong>Kraken2、MetaPhlAn、HUMAnN、bbtools。</p></div>
+<div data-lang="en"><p>Sequences all microbial DNA — resolves <strong>taxa + functional genes (KEGG, CAZymes)</strong> + AMR. More expensive ($150–300), complex analysis.<br><strong>Tools:</strong> Kraken2, MetaPhlAn, HUMAnN, bbtools.</p></div>
+</div>
+<div class="card"><div class="card-icon">📜</div><h4>Meta-transcriptomics</h4>
+<div data-lang="zh"><p>定序微生物 RNA，看「實際活躍的功能」。比 metagenomics 更貼近表型，但 RNA 不穩定、樣本前處理嚴格。</p></div>
+<div data-lang="en"><p>Sequences microbial RNA — measures "actively expressed function". Closer to phenotype than metagenomics, but RNA is unstable; strict sample handling needed.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="核心指標" data-en="CORE METRICS">核心指標</div>
+<h2 data-zh="二、Alpha / Beta diversity 與 compositional 問題" data-en="II. Alpha / Beta Diversity & Compositional Issues">二、生態學指標與組成性挑戰</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>📊 <span data-zh="Alpha diversity (組內多樣性)" data-en="Alpha diversity (within-sample)">Alpha diversity</span></h4>
+<div data-lang="zh"><p>單一樣本內的物種豐富度與均勻度。<br>• <strong>Shannon</strong>：物種數 + 比例。<br>• <strong>Simpson</strong>：均勻度。<br>• <strong>Observed OTUs/ASVs</strong>：純物種數。<br>低 alpha diversity 常見於 IBD、抗生素使用後。</p></div>
+<div data-lang="en"><p>Within-sample richness and evenness.<br>• <strong>Shannon</strong>: count + proportions.<br>• <strong>Simpson</strong>: evenness.<br>• <strong>Observed OTUs/ASVs</strong>: pure count.<br>Low alpha diversity is common in IBD, post-antibiotics.</p></div>
+</div>
+<div class="card"><h4>🔄 <span data-zh="Beta diversity (組間相異性)" data-en="Beta diversity (between-sample)">Beta diversity</span></h4>
+<div data-lang="zh"><p>不同樣本間的微生物群落差異。<br>• <strong>Bray-Curtis</strong>：豐度差異。<br>• <strong>UniFrac (weighted/unweighted)</strong>：包含演化距離。<br>常用 PERMANOVA 檢定組間是否顯著。</p></div>
+<div data-lang="en"><p>Between-sample community dissimilarity.<br>• <strong>Bray-Curtis</strong>: abundance differences.<br>• <strong>UniFrac (weighted/unweighted)</strong>: includes phylogeny.<br>PERMANOVA tests group significance.</p></div>
+</div>
+</div>
+
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>Compositional data warning：</strong>微生物豐度資料是 compositional — 總和被歸一化（如相對豐度），導致 spurious correlations。<strong>必做：</strong>CLR (centered log-ratio) 轉換、ALDEx2 / ANCOM-BC 等專門統計工具，不要直接套用 Pearson correlation 或 t-test。</span>
+<span data-lang="en"><strong>Compositional data warning:</strong> Microbiome abundance is compositional — totals are normalized (e.g., relative abundance), creating spurious correlations. <strong>Always use:</strong> CLR (centered log-ratio) transformation, ALDEx2 / ANCOM-BC, not naive Pearson or t-test.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動模擬" data-en="INTERACTIVE">互動模擬</div>
+<h2 data-zh="Alpha 多樣性模擬器" data-en="Alpha Diversity Simulator">Alpha 多樣性模擬器</h2>
+<div data-lang="zh"><p>調整物種數與優勢菌的相對比例，觀察 Shannon 與 Simpson 指數如何變化。注意：豐富度高但分佈極不均衡時，Shannon 可能比預期低。</p></div>
+<div data-lang="en"><p>Adjust species count and dominant taxon proportion. Watch Shannon and Simpson indices change. Note: high richness with very uneven distribution can yield lower-than-expected Shannon.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="物種數 (Richness)" data-en="Species count (Richness)">Species</span> <span id="valS">30</span></label><input type="range" id="sliderS" min="5" max="80" value="30" step="1"></div>
+<div class="slider-group"><label><span data-zh="優勢菌比例 (Dominance)" data-en="Dominant taxon proportion">Dominance</span> <span id="valD">0.30</span></label><input type="range" id="sliderD" min="5" max="90" value="30" step="1"></div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="statShan">Shannon: —</span>
+  <span class="sim-stat pass" id="statSimp">Simpson: —</span>
+  <span class="sim-stat neutral" id="statEven">Evenness: —</span>
+</div>
+<div class="chart-container"><canvas id="divChart"></canvas></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="多體學橋接" data-en="BRIDGE">多體學橋接</div>
+<h2 data-zh="三、微生物-宿主多體學整合" data-en="III. Microbiome-Host Multi-omics">三、微生物-宿主軸</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>⚗️ <span data-zh="腸道菌 → 代謝體" data-en="Gut microbiome → Metabolome">腸 → 代謝</span></h4>
+<div data-lang="zh"><p>SCFA (butyrate, acetate, propionate)、次級膽酸、TMAO、indole 衍生物。整合 16S/shotgun + 血漿代謝體可追蹤「哪些菌產哪些代謝物」。<br><strong>方法：</strong>MMVEC (深度學習配對推論)、HALLA、MOFA+。</p></div>
+<div data-lang="en"><p>SCFAs (butyrate, acetate, propionate), secondary bile acids, TMAO, indole derivatives. Integrating 16S/shotgun + plasma metabolome traces "which microbes make which metabolites".<br><strong>Methods:</strong> MMVEC (deep learning paired inference), HALLA, MOFA+.</p></div>
+</div>
+<div class="card"><h4>🛡️ <span data-zh="微生物 → 宿主免疫/轉錄組" data-en="Microbiome → host immunity/transcriptome">微生物 → 免疫</span></h4>
+<div data-lang="zh"><p>菌相影響宿主腸黏膜免疫基因、Th17/Treg 平衡。HMP2 (IBDMDB) 結合 16S + RNA-seq + 代謝 + 蛋白 + 血清學，是經典範例。</p></div>
+<div data-lang="en"><p>Microbial composition shapes mucosal immune gene expression, Th17/Treg balance. HMP2 (IBDMDB) combined 16S + RNA-seq + metabolomics + proteomics + serology — a classic example.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="QIIME2 / phyloseq 範例" data-en="QIIME2 / phyloseq Example">分析範例</h2>
+<div class="code-tabs"><div class="code-tab-btns"><button class="code-tab-btn active" onclick="switchTab(this,'sh1')">QIIME2 CLI</button><button class="code-tab-btn" onclick="switchTab(this,'r1')">R / phyloseq</button></div>
+<div class="code-tab-content active" id="sh1"><pre><span class="comment"># 1) Import 16S reads</span>
+qiime tools import --type <span class="str">'SampleData[PairedEndSequencesWithQuality]'</span> \
+  --input-path manifest.csv --output-path demux.qza \
+  --input-format PairedEndFastqManifestPhred33V2
+
+<span class="comment"># 2) DADA2 去噪 → ASV</span>
+qiime dada2 denoise-paired --i-demultiplexed-seqs demux.qza \
+  --p-trim-left-f 0 --p-trim-left-r 0 \
+  --p-trunc-len-f 240 --p-trunc-len-r 200 \
+  --o-table table.qza --o-representative-sequences rep-seqs.qza \
+  --o-denoising-stats stats.qza
+
+<span class="comment"># 3) 物種註釋 (SILVA 或 GTDB)</span>
+qiime feature-classifier classify-sklearn \
+  --i-classifier silva-138-classifier.qza \
+  --i-reads rep-seqs.qza --o-classification taxonomy.qza
+
+<span class="comment"># 4) Alpha / Beta diversity</span>
+qiime diversity core-metrics-phylogenetic \
+  --i-phylogeny rooted-tree.qza --i-table table.qza \
+  --p-sampling-depth 10000 --m-metadata-file meta.tsv \
+  --output-dir core-metrics</pre></div>
+<div class="code-tab-content" id="r1"><pre><span class="func">library</span>(phyloseq); <span class="func">library</span>(ALDEx2); <span class="func">library</span>(microbiome)
+
+ps &lt;- <span class="func">import_biom</span>(<span class="str">"table.biom"</span>)
+
+<span class="comment"># Alpha diversity</span>
+alpha &lt;- <span class="func">estimate_richness</span>(ps, measures=<span class="func">c</span>(<span class="str">"Shannon"</span>,<span class="str">"Simpson"</span>,<span class="str">"Observed"</span>))
+
+<span class="comment"># Beta diversity (Bray-Curtis + PERMANOVA)</span>
+dist &lt;- <span class="func">distance</span>(ps, method=<span class="str">"bray"</span>)
+<span class="func">adonis2</span>(dist ~ Group, data=<span class="func">as</span>(<span class="func">sample_data</span>(ps), <span class="str">"data.frame"</span>))
+
+<span class="comment"># Compositional data - CLR + ALDEx2 differential abundance</span>
+ald &lt;- <span class="func">aldex</span>(<span class="func">otu_table</span>(ps)@.Data, <span class="func">sample_data</span>(ps)$Group, mc.samples=<span class="num">128</span>)
+sig &lt;- ald[ald$wi.eBH &lt; <span class="num">0.05</span>, ]</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3>📝 <span data-zh="自我檢測" data-en="Self-Check">自我檢測</span></h3>
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">1. 你想知道腸道菌「實際在執行哪些功能」（而非僅鑑定物種），最佳技術？</p>
+<p data-lang="en">1. To find out which functions the gut microbiome is "actively performing" (not just taxa). Best tech?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 16S rRNA</span><span data-lang="en">A. 16S rRNA</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. Shotgun metagenomics 或 meta-transcriptomics</span><span data-lang="en">B. Shotgun metagenomics or meta-transcriptomics</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. ChIP-seq</span><span data-lang="en">C. ChIP-seq</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. WES</span><span data-lang="en">D. WES</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">2. 微生物豐度資料分析時為何不能直接套用 Pearson correlation？</p>
+<p data-lang="en">2. Why can't you apply naive Pearson correlation to microbiome abundance data?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 樣本數太少</span><span data-lang="en">A. Too few samples</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 微生物無法存活</span><span data-lang="en">B. Microbes don't survive</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 資料是組成性 (compositional)，會產生 spurious 相關</span><span data-lang="en">C. Data is compositional, causing spurious correlations</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. RNA 不穩定</span><span data-lang="en">D. RNA is unstable</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="0">
+<p data-lang="zh">3. MMVEC 主要解決什麼問題？</p>
+<p data-lang="en">3. What problem does MMVEC primarily solve?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 配對微生物與代謝物的關聯</span><span data-lang="en">A. Pair microbes with their metabolites</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. SNP 註釋</span><span data-lang="en">B. SNP annotation</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 蛋白質結構預測</span><span data-lang="en">C. Protein structure prediction</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. Doublet 偵測</span><span data-lang="en">D. Doublet detection</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<nav class="page-nav">
+<a href="metabolomics.html"><span class="nav-dir" data-zh="← 上一步" data-en="← Prev">← 上一步</span><span class="nav-title" data-zh="Step 6: 代謝體學 (Metabolomics)" data-en="Step 6: Metabolomics">Step 6: 代謝體學 (Metabolomics)</span></a>
+<a href="spatial.html"><span class="nav-dir" data-zh="下一步 →" data-en="Next →">下一步 →</span><span class="nav-title" data-zh="Step 8: 空間多體學 (Spatial Omics)" data-en="Step 8: Spatial Omics">Step 8: 空間多體學 (Spatial Omics)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+function switchTab(b,id){const p=b.closest('.code-tabs');p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+
+const divChart=new Chart(document.getElementById('divChart'),{type:'bar',data:{labels:[],datasets:[
+  {label:'Relative abundance',data:[],backgroundColor:'rgba(22,160,133,0.65)',borderColor:'rgba(22,160,133,0.85)',borderWidth:1}
+]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'Relative abundance'},min:0,max:1}}}});
+
+function update(){
+  const s=+document.getElementById('sliderS').value;
+  const d=+document.getElementById('sliderD').value/100;
+  document.getElementById('valS').textContent=s;
+  document.getElementById('valD').textContent=d.toFixed(2);
+  const rest=(1-d)/(s-1);
+  const arr=[d, ...Array(s-1).fill(rest)];
+  // shuffle minor with small noise
+  const noisy=arr.slice(1).map(x=>x*(1+(Math.random()-0.5)*0.4));
+  const sumNoisy=noisy.reduce((a,b)=>a+b,0);
+  const normalized=[d, ...noisy.map(x=>x*(1-d)/sumNoisy)];
+  let shannon=0,simpson=0;
+  normalized.forEach(p=>{if(p>0){shannon-=p*Math.log(p);simpson+=p*p;}});
+  const evenness=shannon/Math.log(s);
+  document.getElementById('statShan').textContent='Shannon: '+shannon.toFixed(2);
+  document.getElementById('statSimp').textContent='Simpson (1-D): '+(1-simpson).toFixed(3);
+  document.getElementById('statEven').textContent='Evenness: '+evenness.toFixed(2);
+  divChart.data.labels=Array.from({length:s},(_,i)=>'sp'+(i+1));
+  divChart.data.datasets[0].data=normalized;
+  divChart.update('none');
+}
+['sliderS','sliderD'].forEach(id=>document.getElementById(id).addEventListener('input',update));
+update();
+
+const QF={
+  zh:{q1_y:'Shotgun 與 meta-transcriptomics 才能解功能基因與表達。',q1_n:'正確答案已標示。',q2_y:'Compositional data 是微生物體分析的核心統計挑戰。',q2_n:'正確答案已標示。',q3_y:'MMVEC 用深度學習配對微生物與代謝物。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'Shotgun and meta-transcriptomics resolve functional genes/expression.',q1_n:'Correct answer is highlighted.',q2_y:'Compositional data is the core statistical pitfall.',q2_n:'Correct answer is highlighted.',q3_y:'MMVEC uses deep learning to pair microbes with metabolites.',q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi+1)+'_'+(ok?'y':'n')]||'');});});});
+</script>
+</body></html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 8: Spatial Omics — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html" class="active">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 8 / 12</div>
+<h1 data-zh="空間多體學 (Spatial Omics)" data-en="Spatial Omics">空間多體學 (Spatial Omics)</h1>
+<p class="subtitle" data-lang="zh">把組學量測「鎖回」組織原位 — 從 Visium 到 Stereo-seq、Xenium、CosMx。</p>
+<p class="subtitle" data-lang="en">Pinning omics back to tissue location — from Visium to Stereo-seq, Xenium, CosMx.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="為什麼空間維度重要？" data-en="Why does spatial information matter?">為什麼空間維度重要？</h2>
+<div data-lang="zh">
+<p>傳統 scRNA-seq 必須先<strong>解離 (dissociate)</strong> 組織，分析時失去了「細胞的鄰居是誰、所在的微環境如何」這些核心資訊。但腫瘤、發育、神經系統、免疫等領域，<strong>細胞功能高度依賴位置</strong>。</p>
+<p><strong>空間多體學</strong>保留組織切片的空間座標，讓你能在「腫瘤邊界」、「T 細胞-腫瘤接觸區」、「發育梯度」等情境中分析基因表達。它本質上是多體學整合：<strong>表達資料 + 空間結構 + 形態學影像</strong>，是當前最熱的單細胞前沿。</p>
+</div>
+<div data-lang="en">
+<p>Traditional scRNA-seq requires <strong>dissociation</strong> — losing "who are my neighbors, what's my microenvironment" information. But in tumors, development, neural systems, and immunity, <strong>cell function is highly location-dependent</strong>.</p>
+<p><strong>Spatial omics</strong> preserves coordinates from tissue sections, enabling expression analysis at "tumor boundaries", "T-cell–tumor contact zones", "developmental gradients". It's intrinsically multi-omics: <strong>expression + spatial structure + morphology imaging</strong> — the hottest frontier in single-cell biology.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="兩大典範" data-en="TWO PARADIGMS">兩大典範</div>
+<h2 data-zh="一、Sequencing-based vs Imaging-based" data-en="I. Sequencing-based vs Imaging-based">一、兩大技術路線</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🧬</div><h4 data-zh="Sequencing-based (next-gen barcoded)" data-en="Sequencing-based (barcoded arrays)">Sequencing-based</h4>
+<div data-lang="zh"><p>組織切片放在「條碼陣列」上，每個 spot 捕獲 mRNA 後加上位置標籤再 NGS 定序。<br><strong>覆蓋全轉錄組</strong>（無偏發現），但<strong>空間解析度有限</strong>。</p>
+<p><strong>代表平台：</strong>10X Visium (55 μm)、Visium HD (2 μm)、BGI Stereo-seq (0.22 μm)、Slide-seq V2、DBiT-seq。</p></div>
+<div data-lang="en"><p>Tissue is placed on a "barcoded array"; mRNA at each spot gets a position tag before NGS sequencing.<br><strong>Whole-transcriptome</strong> (unbiased discovery), but <strong>limited spatial resolution</strong>.</p>
+<p><strong>Platforms:</strong> 10X Visium (55 μm), Visium HD (2 μm), BGI Stereo-seq (0.22 μm), Slide-seq V2, DBiT-seq.</p></div>
+</div>
+<div class="card"><div class="card-icon">🔬</div><h4 data-zh="Imaging-based (in situ hybridization)" data-en="Imaging-based (in situ hybridization)">Imaging-based</h4>
+<div data-lang="zh"><p>使用螢光探針對選定基因 panel 進行多輪雜交與成像，鑑別<strong>單分子層級的轉錄本</strong>。<br><strong>單細胞甚至次細胞解析度</strong>，但只覆蓋預設 panel (~ 100~6000 基因)。</p>
+<p><strong>代表平台：</strong>10X Xenium (~5000 基因)、Vizgen MERSCOPE (MERFISH, ~500~1000)、NanoString CosMx (~6000)、seqFISH+。</p></div>
+<div data-lang="en"><p>Fluorescent probes target a defined gene panel through cycles of hybridization and imaging — single-molecule transcripts.<br><strong>Single-cell or subcellular resolution</strong>, but limited to predefined panels (~100–6,000 genes).</p>
+<p><strong>Platforms:</strong> 10X Xenium (~5,000 genes), Vizgen MERSCOPE (MERFISH, ~500–1,000), NanoString CosMx (~6,000), seqFISH+.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="平台比較" data-en="PLATFORMS">平台比較</div>
+<h2 data-zh="二、主流平台深度比較" data-en="II. Detailed Platform Comparison">二、主流平台比較</h2>
+<table class="comp-table">
+<thead><tr>
+<th data-zh="平台" data-en="Platform">平台</th>
+<th data-zh="類型" data-en="Type">類型</th>
+<th data-zh="解析度" data-en="Resolution">解析度</th>
+<th data-zh="基因覆蓋" data-en="Gene coverage">基因覆蓋</th>
+<th data-zh="優勢" data-en="Strengths">優勢</th>
+</tr></thead>
+<tbody>
+<tr><td><strong>Visium</strong></td><td>Seq</td><td>55 μm spot</td><td data-lang="zh">全轉錄組</td><td data-lang="zh">最普及、生態最成熟</td><td data-lang="en">Whole-transcriptome</td><td data-lang="en">Most widely used, mature ecosystem</td></tr>
+<tr><td><strong>Visium HD</strong></td><td>Seq</td><td>2 μm bin</td><td data-lang="zh">全轉錄組</td><td data-lang="zh">類單細胞解析度 + 全轉錄組</td><td data-lang="en">Whole-transcriptome</td><td data-lang="en">Near-single-cell resolution + whole-transcriptome</td></tr>
+<tr><td><strong>Stereo-seq</strong></td><td>Seq</td><td>0.22 μm</td><td data-lang="zh">全轉錄組</td><td data-lang="zh">超大組織 + 次細胞解析</td><td data-lang="en">Whole-transcriptome</td><td data-lang="en">Huge tissue area + subcellular</td></tr>
+<tr><td><strong>Xenium</strong></td><td>Imaging</td><td data-lang="zh">次細胞</td><td>5,000 基因</td><td data-lang="zh">FFPE 友善、單分子精度</td><td data-lang="en">Subcellular</td><td data-lang="en">FFPE-friendly, single-molecule precision</td></tr>
+<tr><td><strong>MERSCOPE</strong> (MERFISH)</td><td>Imaging</td><td data-lang="zh">次細胞</td><td>500-1000 基因</td><td data-lang="zh">學術界發展最久</td><td data-lang="en">Subcellular</td><td data-lang="en">Most mature academically</td></tr>
+<tr><td><strong>CosMx</strong></td><td>Imaging</td><td data-lang="zh">次細胞</td><td>6,000 基因 + 64 蛋白</td><td data-lang="zh">RNA + 蛋白同檢</td><td data-lang="en">Subcellular</td><td data-lang="en">RNA + protein co-detection</td></tr>
+</tbody></table>
+
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>選擇邏輯：</strong>探索未知 → 用 sequencing-based (Visium HD / Stereo-seq) 全轉錄組；驗證假設或需要單細胞精度 → 用 imaging-based (Xenium / MERSCOPE / CosMx) 並設計適合的 panel。要做 RNA + 蛋白同檢？CosMx 6K 是少數選擇。</span>
+<span data-lang="en"><strong>Decision logic:</strong> Exploring novel biology → sequencing-based (Visium HD / Stereo-seq) for whole-transcriptome; testing hypotheses or needing single-cell precision → imaging-based (Xenium / MERSCOPE / CosMx) with custom panels. Need RNA + protein co-detection? CosMx 6K is one of the few options.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動模擬" data-en="INTERACTIVE">互動模擬</div>
+<h2 data-zh="解析度 vs 基因覆蓋取捨模擬器" data-en="Resolution × Gene Coverage Trade-off">解析度 × 基因覆蓋取捨</h2>
+<div data-lang="zh"><p>調整解析度與基因覆蓋，觀察不同平台的位置。注意：當前無單一平台可同時做到「次細胞解析 + 全轉錄組」，這是空間多體學的核心張力。</p></div>
+<div data-lang="en"><p>Adjust resolution and gene coverage to see where platforms sit. Note: no single platform yet offers "subcellular + whole-transcriptome" — that's the core tension in spatial omics.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="所需空間解析度 (μm)" data-en="Required resolution (μm)">Resolution (μm)</span> <span id="valRes">10</span></label><input type="range" id="sliderRes" min="0.2" max="60" value="10" step="0.5"></div>
+<div class="slider-group"><label><span data-zh="所需基因數" data-en="Required genes">Genes</span> <span id="valGn">5000</span></label><input type="range" id="sliderGn" min="100" max="22000" value="5000" step="100"></div>
+<div class="sim-stats">
+  <span class="sim-stat neutral" id="recPlat">—</span>
+</div>
+<div class="chart-container"><canvas id="platChart"></canvas></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="分析重點" data-en="ANALYSIS">分析重點</div>
+<h2 data-zh="三、空間分析的獨特任務" data-en="III. Unique Spatial Analysis Tasks">三、空間分析任務</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🗺️ <span data-zh="空間域偵測 (Spatial domain)" data-en="Spatial domain detection">空間域偵測</span></h4>
+<div data-lang="zh"><p>把組織分成「轉錄共特徵的區域」（如腫瘤核心 vs 邊界 vs 基質）。<br><strong>工具：</strong>BayesSpace、stLearn、SpaGCN、STAGATE。</p></div>
+<div data-lang="en"><p>Segment tissue into "transcriptionally coherent zones" (e.g., tumor core vs edge vs stroma).<br><strong>Tools:</strong> BayesSpace, stLearn, SpaGCN, STAGATE.</p></div>
+</div>
+<div class="card"><h4>🧩 <span data-zh="空間反卷積 (Deconvolution)" data-en="Spatial deconvolution">細胞反卷積</span></h4>
+<div data-lang="zh"><p>Visium 每個 spot 包含 1~10 個細胞，需要用 scRNA reference 反推每 spot 的細胞類型比例。<br><strong>工具：</strong>cell2location、RCTD、SPOTlight、Tangram。</p></div>
+<div data-lang="en"><p>Each Visium spot contains 1–10 cells; use scRNA reference to infer cell-type proportions per spot.<br><strong>Tools:</strong> cell2location, RCTD, SPOTlight, Tangram.</p></div>
+</div>
+<div class="card"><h4>🔗 <span data-zh="細胞-細胞通訊 (空間版)" data-en="Spatial cell-cell communication">空間細胞通訊</span></h4>
+<div data-lang="zh"><p>傳統 CellChat 不考慮鄰居關係。空間版本（如 NICHES、stLearn CCI、COMMOT）只看「實際空間鄰居」推 ligand-receptor 互動，準確性大幅提升。</p></div>
+<div data-lang="en"><p>Traditional CellChat ignores neighborhood. Spatial versions (NICHES, stLearn CCI, COMMOT) only consider actual spatial neighbors for ligand-receptor inference — much more accurate.</p></div>
+</div>
+<div class="card"><h4>📍 <span data-zh="空間變異基因 (SVG)" data-en="Spatially variable genes (SVG)">SVG</span></h4>
+<div data-lang="zh"><p>找「表達在空間上有結構」的基因（不只 cluster 標記）。SpatialDE、SPARK、Hotspot、Moran's I 是常用方法。</p></div>
+<div data-lang="en"><p>Find genes "with spatial structure" (beyond cluster markers). SpatialDE, SPARK, Hotspot, Moran's I are common.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="Visium 分析範例 (Seurat / Scanpy)" data-en="Visium Analysis (Seurat / Scanpy)">Visium 範例</h2>
+<div class="code-tabs"><div class="code-tab-btns"><button class="code-tab-btn active" onclick="switchTab(this,'r1')">R / Seurat</button><button class="code-tab-btn" onclick="switchTab(this,'py1')">Python / Scanpy + Squidpy</button></div>
+<div class="code-tab-content active" id="r1"><pre><span class="func">library</span>(Seurat)
+brain <span class="kw">&lt;-</span> <span class="func">Load10X_Spatial</span>(data.dir=<span class="str">"spatial/"</span>)
+brain <span class="kw">&lt;-</span> <span class="func">SCTransform</span>(brain, assay=<span class="str">"Spatial"</span>)
+brain <span class="kw">&lt;-</span> <span class="func">RunPCA</span>(brain) %&gt;% <span class="func">FindNeighbors</span>(dims=<span class="num">1</span>:<span class="num">30</span>) %&gt;%
+         <span class="func">FindClusters</span>() %&gt;% <span class="func">RunUMAP</span>(dims=<span class="num">1</span>:<span class="num">30</span>)
+<span class="func">SpatialDimPlot</span>(brain)
+<span class="func">SpatialFeaturePlot</span>(brain, features=<span class="func">c</span>(<span class="str">"Hpca"</span>,<span class="str">"Ttr"</span>))
+
+<span class="comment"># Find spatially variable features</span>
+brain <span class="kw">&lt;-</span> <span class="func">FindSpatiallyVariableFeatures</span>(brain, assay=<span class="str">"SCT"</span>,
+            features=<span class="func">VariableFeatures</span>(brain)[<span class="num">1</span>:<span class="num">1000</span>],
+            selection.method=<span class="str">"moransi"</span>)</pre></div>
+<div class="code-tab-content" id="py1"><pre><span class="kw">import</span> scanpy <span class="kw">as</span> sc
+<span class="kw">import</span> squidpy <span class="kw">as</span> sq
+
+adata = sc.read_visium(<span class="str">"path/to/spaceranger/output"</span>)
+adata.var[<span class="str">"mt"</span>] = adata.var_names.str.startswith(<span class="str">"MT-"</span>)
+sc.pp.calculate_qc_metrics(adata, qc_vars=[<span class="str">"mt"</span>], inplace=<span class="kw">True</span>)
+
+sc.pp.normalize_total(adata); sc.pp.log1p(adata)
+sc.pp.highly_variable_genes(adata, flavor=<span class="str">"seurat"</span>, n_top_genes=<span class="num">2000</span>)
+sc.pp.pca(adata); sc.pp.neighbors(adata); sc.tl.umap(adata); sc.tl.leiden(adata)
+
+<span class="comment"># Squidpy spatial neighbors and Moran's I</span>
+sq.gr.spatial_neighbors(adata, coord_type=<span class="str">"generic"</span>)
+sq.gr.spatial_autocorr(adata, mode=<span class="str">"moran"</span>)
+sq.pl.spatial_scatter(adata, color=<span class="str">"leiden"</span>)</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3>📝 <span data-zh="自我檢測" data-en="Self-Check">自我檢測</span></h3>
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">1. Visium (55 μm) 一個 spot 通常包含？</p>
+<p data-lang="en">1. A Visium (55 μm) spot typically contains?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 1 個細胞</span><span data-lang="en">A. 1 cell</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 100+ 個細胞</span><span data-lang="en">B. 100+ cells</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 1~10 個細胞 → 需要 deconvolution</span><span data-lang="en">C. 1–10 cells → deconvolution needed</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 1 個分子</span><span data-lang="en">D. 1 molecule</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">2. 想做 FFPE 樣本的單細胞解析空間轉錄組，最適合的平台？</p>
+<p data-lang="en">2. FFPE sample, single-cell resolution spatial transcriptomics — best platform?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. Slide-seq V2</span><span data-lang="en">A. Slide-seq V2</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 10X Xenium</span><span data-lang="en">B. 10X Xenium</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. Visium 55 μm</span><span data-lang="en">C. Visium 55 μm</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 16S rRNA</span><span data-lang="en">D. 16S rRNA</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="0">
+<p data-lang="zh">3. 空間細胞通訊分析比一般 CellChat 更準確的原因？</p>
+<p data-lang="en">3. Why is spatial cell-cell communication more accurate than ordinary CellChat?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 只考慮實際空間鄰居，避免不可能接觸的細胞配對</span><span data-lang="en">A. Considers only actual spatial neighbors</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 用了更大的資料庫</span><span data-lang="en">B. Uses larger databases</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 速度更快</span><span data-lang="en">C. Faster</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 偵測 SNP 更準</span><span data-lang="en">D. Better SNP detection</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<nav class="page-nav">
+<a href="microbiome.html"><span class="nav-dir" data-zh="← 上一步" data-en="← Prev">← 上一步</span><span class="nav-title" data-zh="Step 7: 微生物體學 (Microbiome)" data-en="Step 7: Microbiome">Step 7: 微生物體學 (Microbiome)</span></a>
+<a href="sc-multiomics.html"><span class="nav-dir" data-zh="下一步 →" data-en="Next →">下一步 →</span><span class="nav-title" data-zh="Step 9: 單細胞多體學 (Single-cell Multi-omics)" data-en="Step 9: Single-cell Multi-omics">Step 9: 單細胞多體學 (Single-cell Multi-omics)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+function switchTab(b,id){const p=b.closest('.code-tabs');p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+
+const platforms=[
+  {n:'Visium',x:55,y:22000,c:'#1a6b5a'},
+  {n:'Visium HD',x:2,y:22000,c:'#e67e22'},
+  {n:'Stereo-seq',x:0.22,y:22000,c:'#c0392b'},
+  {n:'Slide-seq V2',x:10,y:22000,c:'#16a085'},
+  {n:'Xenium 5K',x:0.3,y:5000,c:'#4a3b8b'},
+  {n:'MERSCOPE',x:0.3,y:1000,c:'#8e44ad'},
+  {n:'CosMx 6K',x:0.3,y:6000,c:'#2980b9'},
+  {n:'seqFISH+',x:0.3,y:10000,c:'#d35400'}
+];
+const platChart=new Chart(document.getElementById('platChart'),{type:'scatter',data:{datasets:[
+  {label:'Sequencing-based',data:platforms.filter(p=>p.y>=10000).map(p=>({x:p.x,y:p.y,n:p.n})),backgroundColor:'rgba(26,107,90,0.7)',pointRadius:9},
+  {label:'Imaging-based',data:platforms.filter(p=>p.y<10000).map(p=>({x:p.x,y:p.y,n:p.n})),backgroundColor:'rgba(74,59,139,0.7)',pointRadius:9},
+  {label:'Your target',data:[{x:10,y:5000}],backgroundColor:'rgba(192,57,43,1)',borderColor:'#000',borderWidth:2,pointRadius:12,pointStyle:'crossRot'}
+]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{position:'top'},tooltip:{callbacks:{label:(c)=>c.dataset.data[c.dataIndex].n||'target'}}},scales:{x:{type:'logarithmic',title:{display:true,text:'Resolution (μm, log)'}},y:{type:'logarithmic',title:{display:true,text:'Gene coverage (log)'}}}}});
+
+function updatePlat(){
+  const r=+document.getElementById('sliderRes').value;
+  const g=+document.getElementById('sliderGn').value;
+  document.getElementById('valRes').textContent=r.toFixed(1);
+  document.getElementById('valGn').textContent=g;
+  platChart.data.datasets[2].data=[{x:r,y:g}];
+  // recommend nearest platform
+  let best=null,bestD=Infinity;
+  platforms.forEach(p=>{const d=Math.abs(Math.log(p.x/r))+Math.abs(Math.log(p.y/g));if(d<bestD){bestD=d;best=p;}});
+  const L=I18n.get();
+  document.getElementById('recPlat').textContent=(L==='zh'?'最接近平台：':'Closest platform: ')+best.n;
+  platChart.update('none');
+}
+['sliderRes','sliderGn'].forEach(id=>document.getElementById(id).addEventListener('input',updatePlat));
+document.addEventListener('langchange',updatePlat);
+updatePlat();
+
+const QF={
+  zh:{q1_y:'Visium 55 μm 通常含 1~10 個細胞，下游需 deconvolution。',q1_n:'正確答案已標示。',q2_y:'Xenium 對 FFPE 友善且具次細胞解析度。',q2_n:'正確答案已標示。',q3_y:'空間 CCI 只用實際鄰居，避免幽靈配對。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'Visium 55 μm contains 1–10 cells; deconvolution is required.',q1_n:'Correct answer is highlighted.',q2_y:'Xenium is FFPE-friendly and subcellular.',q2_n:'Correct answer is highlighted.',q3_y:'Spatial CCI considers only actual neighbors.',q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi+1)+'_'+(ok?'y':'n')]||'');});});});
+</script>
+</body></html>

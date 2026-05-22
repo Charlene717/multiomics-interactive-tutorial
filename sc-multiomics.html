@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 9: Single-cell Multi-omics — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html" class="active">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 9 / 12</div>
+<h1 data-zh="單細胞多體學 (Single-cell Multi-omics)" data-en="Single-cell Multi-omics">單細胞多體學 (Single-cell Multi-omics)</h1>
+<p class="subtitle" data-lang="zh">在同一顆細胞中同時量測兩個或更多組學層 — 多體學的單細胞前沿。</p>
+<p class="subtitle" data-lang="en">Measuring two or more omics layers in the same cell — the single-cell frontier of multi-omics.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="為何要在「同一顆細胞」做多體學？" data-en="Why measure multi-omics in the same cell?">為何要在「同一顆細胞」做多體學？</h2>
+<div data-lang="zh">
+<p>分開做 scRNA + scATAC，下游只能<strong>用 anchor / 配對</strong>(Seurat WNN, scGLUE) 推論「哪顆 RNA 細胞對應哪顆 ATAC 細胞」— 這是一種估計，可能誤配。</p>
+<p>單細胞多體學則<strong>在同一顆細胞</strong>同時取得多層資料，<strong>不需推論配對</strong>。這讓「TF binding → chromatin open → gene expression」這條因果鏈第一次能在單細胞層級被直接觀察。</p>
+</div>
+<div data-lang="en">
+<p>Separate scRNA + scATAC requires downstream <strong>anchor / pairing</strong> (Seurat WNN, scGLUE) to infer "which RNA cell maps to which ATAC cell" — an estimate that can mismatch.</p>
+<p>Single-cell multi-omics measures <strong>multiple layers in the same cell</strong>, requiring <strong>no pairing inference</strong>. For the first time, "TF binding → chromatin open → gene expression" can be observed at single-cell resolution.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="主流技術" data-en="TECHNOLOGIES">主流技術</div>
+<h2 data-zh="一、四大同細胞多體學技術" data-en="I. Four Major Same-Cell Multi-omics Technologies">一、四大主流技術</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">📜🧪</div><h4>CITE-seq / REAP-seq (RNA + 蛋白)</h4>
+<div data-lang="zh"><p>每個抗體標記一個 oligonucleotide barcode（ADT），與 mRNA 同時被 10X 捕獲、放大、定序。可同時量測 ~50~300 個表面蛋白與全轉錄組。<br><strong>分析工具：</strong>Seurat WNN、totalVI、CiteFuse。</p></div>
+<div data-lang="en"><p>Each antibody carries an oligo barcode (ADT), captured / amplified / sequenced alongside mRNA on 10X. Measures ~50–300 surface proteins + whole transcriptome.<br><strong>Tools:</strong> Seurat WNN, totalVI, CiteFuse.</p></div>
+</div>
+<div class="card"><div class="card-icon">📜🎚️</div><h4>10X Multiome (RNA + ATAC)</h4>
+<div data-lang="zh"><p>從同一顆細胞核同時取得 RNA 與染色質可及性。需 Cell Ranger ARC 處理，能在單細胞層級推論 TF 調控網路。<br><strong>分析工具：</strong>Signac、ArchR、MultiVI、SCENIC+、Pando。</p></div>
+<div data-lang="en"><p>From the same nucleus: RNA + chromatin accessibility. Processed by Cell Ranger ARC; enables single-cell TF regulatory network inference.<br><strong>Tools:</strong> Signac, ArchR, MultiVI, SCENIC+, Pando.</p></div>
+</div>
+<div class="card"><div class="card-icon">🎯🧬</div><h4>scNMT-seq (DNA methylation + ATAC + RNA)</h4>
+<div data-lang="zh"><p>同細胞「三組學」：DNA 甲基化 + 染色質可及性 + 轉錄組。是表觀調控的完整解析，但通量低 (~100~1000 細胞)，仍偏研究用。</p></div>
+<div data-lang="en"><p>Tri-omics from the same cell: DNA methylation + chromatin accessibility + transcriptome. The most complete epigenetic-transcriptional view, but throughput is low (~100–1,000 cells); still research-grade.</p></div>
+</div>
+<div class="card"><div class="card-icon">🌐</div><h4>Spatial Multi-omics</h4>
+<div data-lang="zh"><p>SPOTS / DBiT-seq / spatial CITE-seq：在空間中同時捕獲 RNA + 蛋白 / RNA + ATAC。CosMx 6K + 64 蛋白屬此類。是未來發展熱點。</p></div>
+<div data-lang="en"><p>SPOTS / DBiT-seq / spatial CITE-seq: capture RNA + protein / RNA + ATAC in space. CosMx 6K + 64 proteins is in this category. A hot frontier.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="WNN 互動" data-en="WNN INTERACTIVE">WNN 互動</div>
+<h2 data-zh="二、Seurat WNN 模態權重模擬器" data-en="II. Seurat WNN Modality Weight Simulator">二、WNN 模態權重模擬</h2>
+<div data-lang="zh"><p><strong>Weighted Nearest Neighbor (WNN)</strong>是 Seurat v4 的核心演算法 — 為每顆細胞學習「RNA 與蛋白哪一個更具資訊量」，再以加權的鄰居圖整合。下面模擬不同細胞類型的模態權重分配。</p></div>
+<div data-lang="en"><p><strong>Weighted Nearest Neighbor (WNN)</strong> is Seurat v4's core algorithm — for each cell, it learns "RNA or protein, which is more informative?", then integrates via a weighted neighbor graph. The simulator below models per-cell modality weights.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="RNA 資訊量" data-en="RNA informativeness">RNA</span> <span id="valRna">0.7</span></label><input type="range" id="sliderRna" min="0" max="100" value="70" step="1"></div>
+<div class="slider-group"><label><span data-zh="蛋白 (ADT) 資訊量" data-en="Protein (ADT) informativeness">Protein</span> <span id="valAdt">0.5</span></label><input type="range" id="sliderAdt" min="0" max="100" value="50" step="1"></div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="wRna">RNA weight: —</span>
+  <span class="sim-stat pass" id="wAdt">Protein weight: —</span>
+</div>
+<div class="chart-container"><canvas id="wnnChart"></canvas></div>
+<p style="font-size:.82rem;color:var(--c-ink-muted);text-align:center;" data-lang="zh">藍：RNA 權重　橙：蛋白權重。不同細胞類型有不同最佳模態，這是 WNN 的關鍵設計。</p>
+<p style="font-size:.82rem;color:var(--c-ink-muted);text-align:center;" data-lang="en">Blue: RNA weight · Orange: protein weight. Different cell types favor different modalities — WNN's key design insight.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="工具比較" data-en="TOOLS">工具比較</div>
+<h2 data-zh="三、單細胞多體學整合工具" data-en="III. Single-cell Multi-omics Tools">三、整合工具</h2>
+<table class="comp-table">
+<thead><tr>
+<th data-zh="工具" data-en="Tool">工具</th>
+<th data-zh="模態" data-en="Modalities">模態</th>
+<th data-zh="原理" data-en="Principle">原理</th>
+<th data-zh="是否需配對" data-en="Paired?">需配對？</th>
+<th data-zh="優勢" data-en="Strengths">優勢</th>
+</tr></thead>
+<tbody>
+<tr><td><strong>Seurat WNN</strong></td><td>RNA+ADT、RNA+ATAC</td><td data-lang="zh">加權鄰居圖</td><td data-lang="zh">是（同細胞）</td><td data-lang="zh">最普及、R 生態</td><td data-lang="en">Weighted neighbor graph</td><td data-lang="en">Yes (same cell)</td><td data-lang="en">Most adopted, R ecosystem</td></tr>
+<tr><td><strong>totalVI</strong></td><td>RNA + ADT</td><td data-lang="zh">深度生成模型 (VAE)</td><td data-lang="zh">是</td><td data-lang="zh">同時校正背景、批次、稀疏</td><td data-lang="en">Deep generative (VAE)</td><td data-lang="en">Yes</td><td data-lang="en">Corrects background / batch / sparsity</td></tr>
+<tr><td><strong>MultiVI</strong></td><td>RNA + ATAC</td><td data-lang="zh">scVI 延伸的 VAE</td><td data-lang="zh">是或否（可拼接 unpaired）</td><td data-lang="zh">能整合 paired + unpaired</td><td data-lang="en">VAE extension of scVI</td><td data-lang="en">Yes or no (handles unpaired)</td><td data-lang="en">Integrates paired + unpaired</td></tr>
+<tr><td><strong>scGLUE</strong></td><td>RNA + ATAC + Methylation</td><td data-lang="zh">圖神經網路 (GNN)</td><td data-lang="zh">否（unpaired anchor）</td><td data-lang="zh">處理 unpaired，可推 regulatory graph</td><td data-lang="en">Graph neural network</td><td data-lang="en">No (unpaired anchors)</td><td data-lang="en">Handles unpaired, infers regulatory graphs</td></tr>
+<tr><td><strong>SCENIC+</strong></td><td>RNA + ATAC</td><td data-lang="zh">TF-target enhancer 推論</td><td data-lang="zh">是</td><td data-lang="zh">直接輸出 GRN</td><td data-lang="en">TF-target enhancer inference</td><td data-lang="en">Yes</td><td data-lang="en">Direct GRN output</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION GUIDE">決策樹</div>
+<h2 data-zh="四、選擇單細胞多體學技術" data-en="IV. Choosing a Single-cell Multi-omics Technology">四、技術選擇決策</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="同細胞多體學決策樹" data-en="Same-Cell Multi-omics Decision Tree">同細胞多體學決策樹</span></h4>
+<div data-lang="zh">
+<div class="dt-node"><span class="dt-q">Q1:</span><div>需要看細胞表面蛋白標記嗎？<span class="dt-arrow">→ 是 →</span> <strong>CITE-seq</strong>（最普及）。需要更高蛋白覆蓋 → Olink-style multiplexing or InCITE-seq。</div></div>
+<div class="dt-node"><span class="dt-q">Q2:</span><div>關注基因調控網路（哪個 TF 開哪個基因）？<span class="dt-arrow">→ 是 →</span> <strong>10X Multiome (RNA + ATAC)</strong> + SCENIC+ / Pando 分析。</div></div>
+<div class="dt-node"><span class="dt-q">Q3:</span><div>研究發育 / 命運決定（甲基化重編程）？<span class="dt-arrow">→ 是 →</span> <strong>scNMT-seq</strong> 或 sci-MET。</div></div>
+<div class="dt-node"><span class="dt-q">Q4:</span><div>已有 unpaired RNA + ATAC 資料？<span class="dt-arrow">→ 是 →</span> 用 <strong>scGLUE 或 MultiVI</strong> 整合，先建立 anchor 再做下游。</div></div>
+</div>
+<div data-lang="en">
+<div class="dt-node"><span class="dt-q">Q1:</span><div>Need surface protein markers? <span class="dt-arrow">→ Yes →</span> <strong>CITE-seq</strong> (most adopted). Higher protein coverage → Olink-style multiplexing or InCITE-seq.</div></div>
+<div class="dt-node"><span class="dt-q">Q2:</span><div>Care about regulatory networks (which TF activates which gene)? <span class="dt-arrow">→ Yes →</span> <strong>10X Multiome (RNA + ATAC)</strong> + SCENIC+ / Pando.</div></div>
+<div class="dt-node"><span class="dt-q">Q3:</span><div>Studying development / fate (methylation reprogramming)? <span class="dt-arrow">→ Yes →</span> <strong>scNMT-seq</strong> or sci-MET.</div></div>
+<div class="dt-node"><span class="dt-q">Q4:</span><div>Have unpaired RNA + ATAC data? <span class="dt-arrow">→ Yes →</span> <strong>scGLUE or MultiVI</strong> to build anchors then downstream.</div></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="CITE-seq WNN 整合範例" data-en="CITE-seq WNN Example">CITE-seq WNN 範例</h2>
+<div class="code-tabs"><div class="code-tab-btns"><button class="code-tab-btn active" onclick="switchTab(this,'r1')">R / Seurat WNN</button><button class="code-tab-btn" onclick="switchTab(this,'py1')">Python / Muon + scvi-tools</button></div>
+<div class="code-tab-content active" id="r1"><pre><span class="func">library</span>(Seurat)
+
+<span class="comment"># 讀入 RNA 與 ADT</span>
+data &lt;- <span class="func">Read10X</span>(data.dir=<span class="str">"filtered_feature_bc_matrix/"</span>)
+pbmc &lt;- <span class="func">CreateSeuratObject</span>(counts=data$<span class="str">"Gene Expression"</span>)
+pbmc[[<span class="str">"ADT"</span>]] &lt;- <span class="func">CreateAssayObject</span>(counts=data$<span class="str">"Antibody Capture"</span>)
+
+<span class="comment"># 各 modality 標準化</span>
+<span class="func">DefaultAssay</span>(pbmc) &lt;- <span class="str">"RNA"</span>
+pbmc &lt;- <span class="func">SCTransform</span>(pbmc) %&gt;% <span class="func">RunPCA</span>(reduction.name=<span class="str">"pca"</span>)
+<span class="func">DefaultAssay</span>(pbmc) &lt;- <span class="str">"ADT"</span>
+<span class="func">VariableFeatures</span>(pbmc) &lt;- <span class="func">rownames</span>(pbmc[[<span class="str">"ADT"</span>]])
+pbmc &lt;- <span class="func">NormalizeData</span>(pbmc, normalization.method=<span class="str">"CLR"</span>, margin=<span class="num">2</span>) %&gt;%
+  <span class="func">ScaleData</span>() %&gt;% <span class="func">RunPCA</span>(reduction.name=<span class="str">"apca"</span>)
+
+<span class="comment"># WNN — 學習每細胞的模態權重</span>
+pbmc &lt;- <span class="func">FindMultiModalNeighbors</span>(pbmc, reduction.list=<span class="func">list</span>(<span class="str">"pca"</span>,<span class="str">"apca"</span>),
+                                dims.list=<span class="func">list</span>(<span class="num">1</span>:<span class="num">30</span>, <span class="num">1</span>:<span class="num">18</span>),
+                                modality.weight.name=<span class="str">"RNA.weight"</span>)
+pbmc &lt;- <span class="func">RunUMAP</span>(pbmc, nn.name=<span class="str">"weighted.nn"</span>, reduction.name=<span class="str">"wnn.umap"</span>)
+pbmc &lt;- <span class="func">FindClusters</span>(pbmc, graph.name=<span class="str">"wsnn"</span>)</pre></div>
+<div class="code-tab-content" id="py1"><pre><span class="kw">import</span> muon <span class="kw">as</span> mu
+<span class="kw">import</span> scvi
+<span class="kw">import</span> scanpy <span class="kw">as</span> sc
+
+mdata = mu.read_10x_h5(<span class="str">"raw_feature_bc_matrix.h5"</span>)
+rna = mdata[<span class="str">"rna"</span>]; adt = mdata[<span class="str">"prot"</span>]
+
+<span class="comment"># totalVI 同時建模 RNA + ADT + 背景</span>
+scvi.model.TOTALVI.setup_anndata(rna, protein_expression_obsm_key=<span class="str">"adt"</span>)
+model = scvi.model.TOTALVI(rna)
+model.train(max_epochs=<span class="num">400</span>)
+
+rna.obsm[<span class="str">"X_totalvi"</span>] = model.get_latent_representation()
+sc.pp.neighbors(rna, use_rep=<span class="str">"X_totalvi"</span>); sc.tl.umap(rna); sc.tl.leiden(rna)</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3>📝 <span data-zh="自我檢測" data-en="Self-Check">自我檢測</span></h3>
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">1. CITE-seq 的 ADT 是什麼？</p>
+<p data-lang="en">1. What is ADT in CITE-seq?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. DNA 變異</span><span data-lang="en">A. DNA variant</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 細菌 16S 探針</span><span data-lang="en">B. Bacterial 16S probe</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. Antibody-derived tag — 抗體標記的 oligonucleotide barcode</span><span data-lang="en">C. Antibody-derived tag — oligo barcode on antibody</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. Spatial coordinate</span><span data-lang="en">D. Spatial coordinate</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">2. 為什麼 10X Multiome 比分開做 scRNA + scATAC 更好？</p>
+<p data-lang="en">2. Why is 10X Multiome better than separate scRNA + scATAC?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 成本較低</span><span data-lang="en">A. Cheaper</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 同一細胞的兩個模態無需推論配對</span><span data-lang="en">B. Two modalities from same cell — no pairing inference</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 不需要 QC</span><span data-lang="en">C. No QC needed</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. UMAP 結果一定更漂亮</span><span data-lang="en">D. UMAP looks prettier</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="3">
+<p data-lang="zh">3. 處理「unpaired」scRNA + scATAC 整合，最適合的工具？</p>
+<p data-lang="en">3. Best tool for unpaired scRNA + scATAC integration?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. DESeq2</span><span data-lang="en">A. DESeq2</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. Seurat WNN (要求 paired)</span><span data-lang="en">B. Seurat WNN (requires paired)</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. ChIPseeker</span><span data-lang="en">C. ChIPseeker</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. scGLUE / MultiVI</span><span data-lang="en">D. scGLUE / MultiVI</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<nav class="page-nav">
+<a href="spatial.html"><span class="nav-dir" data-zh="← 上一步" data-en="← Prev">← 上一步</span><span class="nav-title" data-zh="Step 8: 空間多體學 (Spatial Omics)" data-en="Step 8: Spatial Omics">Step 8: 空間多體學 (Spatial Omics)</span></a>
+<a href="integration.html"><span class="nav-dir" data-zh="下一步 →" data-en="Next →">下一步 →</span><span class="nav-title" data-zh="Step 10: 整合方法 (Integration Methods)" data-en="Step 10: Integration Methods">Step 10: 整合方法 (Integration Methods)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+function switchTab(b,id){const p=b.closest('.code-tabs');p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+
+const cellTypes=['B cell','T cell (naive)','T cell (memory)','Monocyte','NK','DC','Platelet','Erythrocyte'];
+const wnnChart=new Chart(document.getElementById('wnnChart'),{type:'bar',data:{labels:cellTypes,datasets:[
+  {label:'RNA weight',data:[],backgroundColor:'rgba(26,107,90,0.7)'},
+  {label:'Protein weight',data:[],backgroundColor:'rgba(230,126,34,0.7)'}
+]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{position:'top'}},scales:{x:{stacked:true},y:{stacked:true,min:0,max:1,title:{display:true,text:'Modality weight'}}}}});
+
+function updateWNN(){
+  const r=+document.getElementById('sliderRna').value/100;
+  const a=+document.getElementById('sliderAdt').value/100;
+  document.getElementById('valRna').textContent=r.toFixed(2);
+  document.getElementById('valAdt').textContent=a.toFixed(2);
+  // simulate per-celltype variation
+  const seeds=[0.1,0.2,-0.05,0.0,-0.1,0.05,-0.2,0.15];
+  const rWeights=seeds.map((s,i)=>{const x=r+s*r;return Math.max(0.05,Math.min(0.95,x/(x+a-s*0.5)));});
+  const aWeights=rWeights.map(w=>1-w);
+  wnnChart.data.datasets[0].data=rWeights;
+  wnnChart.data.datasets[1].data=aWeights;
+  const meanR=rWeights.reduce((a,b)=>a+b,0)/rWeights.length;
+  document.getElementById('wRna').textContent='RNA mean: '+meanR.toFixed(2);
+  document.getElementById('wAdt').textContent='Protein mean: '+(1-meanR).toFixed(2);
+  wnnChart.update('none');
+}
+['sliderRna','sliderAdt'].forEach(id=>document.getElementById(id).addEventListener('input',updateWNN));
+updateWNN();
+
+const QF={
+  zh:{q1_y:'ADT = Antibody-Derived Tag，是 CITE-seq 量蛋白的關鍵設計。',q1_n:'正確答案已標示。',q2_y:'同細胞多體無需推論配對，因果鏈可直接觀察。',q2_n:'正確答案已標示。',q3_y:'scGLUE / MultiVI 是 unpaired 整合的代表工具。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'ADT = Antibody-Derived Tag, the core CITE-seq design.',q1_n:'Correct answer is highlighted.',q2_y:'Same-cell multi-omics avoids pairing inference.',q2_n:'Correct answer is highlighted.',q3_y:'scGLUE / MultiVI are the canonical unpaired tools.',q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi+1)+'_'+(ok?'y':'n')]||'');});});});
+</script>
+</body></html>

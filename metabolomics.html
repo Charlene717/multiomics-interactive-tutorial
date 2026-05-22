@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 6: Metabolomics — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html" class="active">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 6 / 12</div>
+<h1 data-zh="代謝體學 (Metabolomics)" data-en="Metabolomics">代謝體學 (Metabolomics)</h1>
+<p class="subtitle" data-lang="zh">最接近表型的組學 — 小分子化合物的全景式分析。</p>
+<p class="subtitle" data-lang="en">Closest to phenotype — a panoramic view of small-molecule chemistry.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="代謝體學的角色" data-en="Role of Metabolomics">代謝體學的角色</h2>
+<div data-lang="zh">
+<p><strong>代謝體學</strong>量測樣本中的小分子代謝物 (&lt; 1500 Da)：氨基酸、有機酸、脂質、糖類、核苷酸、神經傳導物等。它是<strong>最接近表型的組學</strong>，反映「基因組、轉錄組、蛋白組的最終結果」。</p>
+<p>在多體學中，代謝物是<strong>整合系統狀態的最佳讀數</strong>。例如：基因突變 → 酶活性改變 → 代謝物異常累積或消耗，這條路徑只有同時測量才看得到。</p>
+</div>
+<div data-lang="en">
+<p><strong>Metabolomics</strong> measures small molecules (&lt; 1500 Da) in a sample: amino acids, organic acids, lipids, sugars, nucleotides, neurotransmitters. It's the <strong>omics closest to phenotype</strong>, reflecting the integrated output of genome, transcriptome, and proteome.</p>
+<p>In multi-omics, metabolites are the <strong>best readout of system state</strong>. A mutation → enzyme activity change → metabolite accumulation/depletion is visible only with combined measurements.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="兩大範式" data-en="TWO PARADIGMS">兩大範式</div>
+<h2 data-zh="一、Targeted vs Untargeted" data-en="I. Targeted vs Untargeted">一、Targeted vs Untargeted</h2>
+<table class="comp-table">
+<thead><tr><th>—</th><th>Targeted</th><th>Untargeted</th></tr></thead>
+<tbody>
+<tr><td><strong data-zh="目的" data-en="Goal">目的</strong></td><td data-lang="zh">量化已知特定代謝物（5~500 個）</td><td data-lang="zh">發掘所有可偵測代謝物（&gt; 5000）</td><td data-lang="en">Quantify known specific metabolites (5–500)</td><td data-lang="en">Discover all detectable metabolites (&gt; 5000)</td></tr>
+<tr><td><strong data-zh="量化" data-en="Quantitation">量化</strong></td><td data-lang="zh">絕對濃度（μM、ng/mL）</td><td data-lang="zh">相對豐度</td><td data-lang="en">Absolute (μM, ng/mL)</td><td data-lang="en">Relative abundance</td></tr>
+<tr><td><strong data-zh="儀器" data-en="Instrument">儀器</strong></td><td data-lang="zh">Triple Quadrupole MS (MRM)</td><td data-lang="zh">QTOF / Orbitrap (high-res)</td><td data-lang="en">Triple Quadrupole MS (MRM)</td><td data-lang="en">QTOF / Orbitrap (high-res)</td></tr>
+<tr><td><strong data-zh="鑑定" data-en="Identification">鑑定</strong></td><td data-lang="zh">已知 → 標準品比對</td><td data-lang="zh">特徵 (m/z, RT) → 譜庫比對 → 不確定</td><td data-lang="en">Standards-based</td><td data-lang="en">Features (m/z, RT) → library match → uncertain IDs</td></tr>
+<tr><td><strong data-zh="應用" data-en="Application">應用</strong></td><td data-lang="zh">臨床診斷、藥物代謝動力學</td><td data-lang="zh">探索性研究、生物標記發現</td><td data-lang="en">Clinical diagnostics, pharmacokinetics</td><td data-lang="en">Exploratory, biomarker discovery</td></tr>
+</tbody></table>
+
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>核心痛點：</strong>Untargeted metabolomics 偵測到的特徵中，往往只有 10~30% 能被確認鑑定 (Level 1-2)。剩下的 70% 是 "unknowns"。這是代謝體學最大的瓶頸，也是 MS₂ 譜庫比對 (GNPS, MoNA) 與 deep learning (DeepCCS, MS2DeepScore) 的關鍵戰場。</span>
+<span data-lang="en"><strong>Key challenge:</strong> In untargeted metabolomics, typically only 10–30% of detected features can be confidently identified (Level 1-2). The rest are "unknowns" — the biggest bottleneck. MS₂ libraries (GNPS, MoNA) and deep learning (DeepCCS, MS2DeepScore) are the battlegrounds.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="技術選擇" data-en="TECHNOLOGIES">技術選擇</div>
+<h2 data-zh="二、平台選擇：LC-MS、GC-MS、NMR" data-en="II. Platform Choice: LC-MS, GC-MS, NMR">二、平台選擇</h2>
+<div class="card-grid cols-3">
+<div class="card"><div class="card-icon">💧</div><h4>LC-MS</h4>
+<div data-lang="zh"><p>最通用，覆蓋極性 ~ 中等非極性分子。脂質體學常用 RP-LC，極性代謝物用 HILIC。靈敏度高（ppb 級）、可同時定量數千分子。</p></div>
+<div data-lang="en"><p>Most versatile, covers polar to mid-polar molecules. RP-LC for lipidomics, HILIC for polar metabolites. ppb-level sensitivity, quantifies thousands at once.</p></div>
+</div>
+<div class="card"><div class="card-icon">🔥</div><h4>GC-MS</h4>
+<div data-lang="zh"><p>適合揮發性或可衍生化的代謝物（短鏈脂肪酸、糖、氨基酸）。需要 derivatization (e.g. TMS)。譜庫成熟 (NIST, Fiehn)，鑑定率高。</p></div>
+<div data-lang="en"><p>Best for volatile or derivatizable metabolites (short-chain fatty acids, sugars, amino acids). Requires derivatization (e.g., TMS). Mature libraries (NIST, Fiehn), high ID rates.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧲</div><h4>NMR</h4>
+<div data-lang="zh"><p>不需破壞樣本，高重複性，絕對定量容易。靈敏度低（~ μM），覆蓋 ~ 50~150 個豐度高的代謝物。常用於血液、尿液生物標記研究。</p></div>
+<div data-lang="en"><p>Non-destructive, highly reproducible, easy absolute quantitation. Low sensitivity (~ μM), covers ~50–150 abundant metabolites. Common in blood/urine biomarker studies.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動模擬" data-en="INTERACTIVE">互動模擬</div>
+<h2 data-zh="代謝體 PCA 樣本分群模擬器" data-en="Metabolomics PCA Group-Separation Simulator">代謝體 PCA 模擬器</h2>
+<div data-lang="zh"><p>調整「組間效應強度」與「批次效應」，觀察 PCA 是否能分開實驗組。代謝體學中 batch effect 通常極強，未校正會主導 PC1。</p></div>
+<div data-lang="en"><p>Adjust "group effect strength" and "batch effect" to see whether PCA separates groups. Batch effects are notoriously strong in metabolomics and will dominate PC1 if not corrected.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="組間效應強度" data-en="Group effect strength">Group effect</span> <span id="valG">2.0</span></label><input type="range" id="sliderG" min="0" max="50" value="20" step="1"></div>
+<div class="slider-group"><label><span data-zh="批次效應強度" data-en="Batch effect strength">Batch effect</span> <span id="valB">1.0</span></label><input type="range" id="sliderB" min="0" max="50" value="10" step="1"></div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="statSep">—</span>
+</div>
+<div class="chart-container"><canvas id="pcaChart"></canvas></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="通路分析" data-en="PATHWAY">通路分析</div>
+<h2 data-zh="三、代謝通路富集分析" data-en="III. Metabolite Pathway Enrichment">三、通路分析</h2>
+<div data-lang="zh">
+<p>找到差異代謝物後，常用 <strong>MetaboAnalyst</strong>、<strong>MetPA</strong>、<strong>mummichog</strong> 進行通路富集。多體學整合下游可用：</p>
+<ul>
+<li><strong>Joint pathway analysis</strong>：同時納入轉錄組與代謝體，找「整個通路上下游都異常」的證據。</li>
+<li><strong>MetExplore / MEMOTE</strong>：基於 genome-scale metabolic model (GSMM)，預測代謝通量改變。</li>
+<li><strong>整合 KEGG / HMDB / Reactome</strong>：化合物-基因-蛋白的多層通路。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p>Once differential metabolites are identified, common tools include <strong>MetaboAnalyst</strong>, <strong>MetPA</strong>, <strong>mummichog</strong>. Multi-omics extensions:</p>
+<ul>
+<li><strong>Joint pathway analysis</strong>: combine transcriptome + metabolome — find pathways where upstream and downstream are both perturbed.</li>
+<li><strong>MetExplore / MEMOTE</strong>: genome-scale metabolic models (GSMM) to predict flux changes.</li>
+<li><strong>KEGG / HMDB / Reactome integration</strong>: cross-layer compound-gene-protein pathways.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="多體學橋接" data-en="BRIDGE">多體學橋接</div>
+<h2 data-zh="四、與其他組學的橋接" data-en="IV. Bridges to Other Omics">四、與其他組學的橋接</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🧪 <span data-zh="蛋白 ↔ 代謝" data-en="Protein ↔ Metabolite">蛋白 ↔ 代謝</span></h4>
+<div data-lang="zh"><p>酶蛋白 → 代謝物：酶蛋白豐度與其 K<sub>m</sub>、k<sub>cat</sub> 共同決定通量。整合可建構 enzymatic regulation map。</p></div>
+<div data-lang="en"><p>Enzymes → metabolites: enzyme abundance + K<sub>m</sub>, k<sub>cat</sub> determine flux. Integration produces enzymatic regulation maps.</p></div>
+</div>
+<div class="card"><h4>🦠 <span data-zh="微生物 ↔ 代謝" data-en="Microbiome ↔ Metabolite">微生物 ↔ 代謝</span></h4>
+<div data-lang="zh"><p>腸道菌產生 SCFA、膽酸、TMAO 等代謝物影響宿主健康。整合 16S/shotgun + 血漿代謝體是 IBD、心血管研究熱門組合。</p></div>
+<div data-lang="en"><p>Gut microbes produce SCFAs, bile acids, TMAO that affect host health. 16S/shotgun + plasma metabolomics is hot in IBD and cardiovascular research.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="代謝體預處理與差異分析" data-en="Metabolomics Preprocessing & DE">分析範例</h2>
+<div class="code-tabs"><div class="code-tab-btns"><button class="code-tab-btn active" onclick="switchTab(this,'r1')">R / XCMS</button><button class="code-tab-btn" onclick="switchTab(this,'py1')">Python / pyOpenMS</button></div>
+<div class="code-tab-content active" id="r1"><pre><span class="comment"># 1) XCMS 處理 untargeted LC-MS 原始檔</span>
+<span class="func">library</span>(xcms)
+raw &lt;- <span class="func">readMSData</span>(files=mzML_files, mode=<span class="str">"onDisk"</span>)
+cwp &lt;- <span class="func">CentWaveParam</span>(ppm=<span class="num">5</span>, peakwidth=<span class="func">c</span>(<span class="num">5</span>,<span class="num">30</span>))
+xs  &lt;- <span class="func">findChromPeaks</span>(raw, param=cwp)
+xs  &lt;- <span class="func">adjustRtime</span>(xs, param=<span class="func">ObiwarpParam</span>())
+xs  &lt;- <span class="func">groupChromPeaks</span>(xs, param=<span class="func">PeakDensityParam</span>())
+feat &lt;- <span class="func">featureValues</span>(xs, value=<span class="str">"into"</span>)
+
+<span class="comment"># 2) Log + median-fold-change normalization</span>
+norm &lt;- <span class="func">log2</span>(feat+<span class="num">1</span>)
+norm &lt;- <span class="func">sweep</span>(norm, <span class="num">2</span>, <span class="func">apply</span>(norm, <span class="num">2</span>, median), <span class="str">"-"</span>)
+
+<span class="comment"># 3) Pathway with MetaboAnalystR</span>
+<span class="func">library</span>(MetaboAnalystR)
+mSet &lt;- <span class="func">InitDataObjects</span>(<span class="str">"conc"</span>, <span class="str">"pathora"</span>, <span class="kw">FALSE</span>)</pre></div>
+<div class="code-tab-content" id="py1"><pre><span class="kw">import</span> pyopenms <span class="kw">as</span> oms
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="comment"># Load mzML</span>
+exp = oms.MSExperiment()
+oms.MzMLFile().load(<span class="str">"sample.mzML"</span>, exp)
+
+<span class="comment"># Feature detection</span>
+ff   = oms.FeatureFinderAlgorithmPicked()
+feat = oms.FeatureMap()
+ff.run(exp, feat, oms.Param(), oms.FeatureMap())
+
+<span class="comment"># Match to spectral library (GNPS / MoNA)</span>
+<span class="kw">from</span> matchms <span class="kw">import</span> calculate_scores
+<span class="kw">from</span> matchms.similarity <span class="kw">import</span> CosineGreedy
+scores = calculate_scores(spectra_query, spectra_library, CosineGreedy())</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3>📝 <span data-zh="自我檢測" data-en="Self-Check">自我檢測</span></h3>
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">1. 想做臨床診斷，量化 20 個特定氨基酸的絕對濃度，最佳策略？</p>
+<p data-lang="en">1. Clinical diagnostics — quantify 20 specific amino acids by absolute concentration. Best strategy?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. Untargeted LC-MS</span><span data-lang="en">A. Untargeted LC-MS</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. Targeted MRM (triple-quad)</span><span data-lang="en">B. Targeted MRM (triple-quad)</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. NMR untargeted</span><span data-lang="en">C. NMR untargeted</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. GC-MS untargeted</span><span data-lang="en">D. GC-MS untargeted</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">2. Untargeted metabolomics 最大的瓶頸？</p>
+<p data-lang="en">2. Biggest bottleneck in untargeted metabolomics?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 樣本不夠多</span><span data-lang="en">A. Too few samples</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 儀器不夠靈敏</span><span data-lang="en">B. Instrument sensitivity</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 大部分特徵 (features) 無法明確鑑定</span><span data-lang="en">C. Most features can't be confidently identified</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. PCA 看不出差異</span><span data-lang="en">D. PCA shows no group separation</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="0">
+<p data-lang="zh">3. 在多體學中，代謝體最常與哪個組學整合？</p>
+<p data-lang="en">3. Metabolome most commonly integrates with...?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 微生物體（特別在腸-代謝-宿主軸）</span><span data-lang="en">A. Microbiome (gut-metabolite-host axis)</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. WGS only</span><span data-lang="en">B. WGS only</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. ChIP-seq</span><span data-lang="en">C. ChIP-seq</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. Hi-C</span><span data-lang="en">D. Hi-C</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<nav class="page-nav">
+<a href="proteomics.html"><span class="nav-dir" data-zh="← 上一步" data-en="← Prev">← 上一步</span><span class="nav-title" data-zh="Step 5: 蛋白質體學 (Proteomics)" data-en="Step 5: Proteomics">Step 5: 蛋白質體學 (Proteomics)</span></a>
+<a href="microbiome.html"><span class="nav-dir" data-zh="下一步 →" data-en="Next →">下一步 →</span><span class="nav-title" data-zh="Step 7: 微生物體學 (Microbiome)" data-en="Step 7: Microbiome">Step 7: 微生物體學 (Microbiome)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+function switchTab(b,id){const p=b.closest('.code-tabs');p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+function randn(){let u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+
+const pcaChart=new Chart(document.getElementById('pcaChart'),{type:'scatter',data:{datasets:[
+  {label:'Group A · Batch 1',data:[],backgroundColor:'rgba(74,59,139,0.6)'},
+  {label:'Group A · Batch 2',data:[],backgroundColor:'rgba(74,59,139,0.3)'},
+  {label:'Group B · Batch 1',data:[],backgroundColor:'rgba(212,160,60,0.6)'},
+  {label:'Group B · Batch 2',data:[],backgroundColor:'rgba(212,160,60,0.3)'}
+]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{position:'top'}},scales:{x:{title:{display:true,text:'PC1'},min:-8,max:8},y:{title:{display:true,text:'PC2'},min:-6,max:6}}}});
+
+function updatePCA(){
+  const g=+document.getElementById('sliderG').value/10;
+  const b=+document.getElementById('sliderB').value/10;
+  document.getElementById('valG').textContent=g.toFixed(1);
+  document.getElementById('valB').textContent=b.toFixed(1);
+  const sets=[[],[],[],[]];
+  for(let i=0;i<120;i++){
+    sets[0].push({x:g+b+randn()*0.6,y:b+randn()*0.5});
+    sets[1].push({x:g-b+randn()*0.6,y:-b+randn()*0.5});
+    sets[2].push({x:-g+b+randn()*0.6,y:b+randn()*0.5});
+    sets[3].push({x:-g-b+randn()*0.6,y:-b+randn()*0.5});
+  }
+  pcaChart.data.datasets.forEach((ds,i)=>ds.data=sets[i]);
+  const L=I18n.get();
+  const dominance = g>b?'group':'batch';
+  document.getElementById('statSep').textContent=(L==='zh'?'主導 PC1：':'PC1 dominated by: ')+(dominance==='group'?(L==='zh'?'組間（理想）':'group (ideal)'):(L==='zh'?'批次（需校正）':'batch (needs correction)'));
+  pcaChart.update('none');
+}
+['sliderG','sliderB'].forEach(id=>document.getElementById(id).addEventListener('input',updatePCA));
+document.addEventListener('langchange',updatePCA);
+updatePCA();
+
+const QF={
+  zh:{q1_y:'Triple-quad MRM 是絕對定量已知代謝物的金標準。',q1_n:'正確答案已標示。',q2_y:'代謝物特徵的鑑定率仍偏低，是當前最大瓶頸。',q2_n:'正確答案已標示。',q3_y:'腸道菌-代謝-宿主軸是代謝體與微生物體整合的明星情境。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'Triple-quad MRM is the gold standard for absolute quantitation of known metabolites.',q1_n:'Correct answer is highlighted.',q2_y:'Feature identification is the dominant bottleneck.',q2_n:'Correct answer is highlighted.',q3_y:'Gut microbiome-metabolite-host axis is the iconic metabolomics integration scenario.',q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi+1)+'_'+(ok?'y':'n')]||'');});});});
+</script>
+</body></html>

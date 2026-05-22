@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 4: Epigenomics — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html" class="active">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 4 / 12</div>
+<h1 data-zh="表觀基因體學 (Epigenomics)" data-en="Epigenomics">表觀基因體學 (Epigenomics)</h1>
+<p class="subtitle" data-lang="zh">研究「基因組怎麼被讀取」 — 甲基化、染色質可及性、組蛋白修飾與 3D 結構。</p>
+<p class="subtitle" data-lang="en">Studies "how the genome is read" — methylation, chromatin accessibility, histone marks, and 3D architecture.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="表觀基因體學的角色" data-en="Role of Epigenomics">表觀基因體學的角色</h2>
+<div data-lang="zh">
+<p><strong>表觀基因體學</strong>研究 DNA 序列<strong>不變</strong>但基因表達<strong>可變</strong>的機制。表觀層位於基因組與轉錄組之間，是回答「同一份 DNA 為何在不同細胞表達不同基因」的關鍵。</p>
+<p>在多體學整合中，表觀資料常常是<strong>解釋 transcriptome 變異的最直接層</strong>：promoter 甲基化、enhancer 可及性、組蛋白修飾共同決定一個基因能否被轉錄。</p>
+</div>
+<div data-lang="en">
+<p><strong>Epigenomics</strong> studies mechanisms where DNA <strong>doesn't change</strong> but gene expression <strong>varies</strong>. It sits between genome and transcriptome — key to answering "why the same DNA expresses different genes in different cells".</p>
+<p>In multi-omics integration, epigenetic data is often the <strong>most direct layer explaining transcriptome variation</strong>: promoter methylation, enhancer accessibility, and histone marks together gate transcription.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="四大技術" data-en="FOUR ASSAYS">四大技術</div>
+<h2 data-zh="一、四大表觀基因體技術" data-en="I. Four Core Epigenomic Assays">一、四大表觀基因體技術</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🧪</div><h4>DNA Methylation</h4>
+<div data-lang="zh"><p>5-methyl-cytosine (5mC)。常見於 CpG 島；啟動子甲基化通常抑制表達。<br><strong>技術：</strong>WGBS (gold standard)、RRBS (cost-effective)、EPIC array (850k CpG)、Nanopore (直接讀)。<br><strong>分析：</strong>methylKit、Bismark、minfi。</p></div>
+<div data-lang="en"><p>5-methyl-cytosine (5mC). Found at CpG islands; promoter methylation usually represses expression.<br><strong>Tech:</strong> WGBS (gold standard), RRBS (cost-effective), EPIC array (850k CpGs), Nanopore (direct).<br><strong>Analysis:</strong> methylKit, Bismark, minfi.</p></div>
+</div>
+<div class="card"><div class="card-icon">🔓</div><h4>Chromatin Accessibility (ATAC-seq)</h4>
+<div data-lang="zh"><p>Tn5 轉位酶切入「開放」染色質，產生短片段。揭示 enhancer / promoter / TF 結合位置。<br><strong>輸出：</strong>peak 區域 (MACS2)、TF motif、footprinting。<br><strong>分析：</strong>Signac (scATAC)、ArchR、ChromVAR。</p></div>
+<div data-lang="en"><p>Tn5 transposase cuts "open" chromatin into short fragments. Reveals enhancers / promoters / TF binding.<br><strong>Output:</strong> peak regions (MACS2), TF motifs, footprinting.<br><strong>Analysis:</strong> Signac (scATAC), ArchR, ChromVAR.</p></div>
+</div>
+<div class="card"><div class="card-icon">🎯</div><h4>Histone Modification (ChIP-seq / CUT&amp;RUN)</h4>
+<div data-lang="zh"><p>抗體拉下特定組蛋白修飾的片段。<strong>H3K4me3</strong>=啟動子、<strong>H3K27ac</strong>=活性 enhancer、<strong>H3K27me3</strong>=Polycomb 沉默、<strong>H3K9me3</strong>=異染色質。CUT&amp;RUN / CUT&amp;Tag 是低細胞量的替代品。</p></div>
+<div data-lang="en"><p>Antibody pulldown of histone marks. <strong>H3K4me3</strong>=promoter, <strong>H3K27ac</strong>=active enhancer, <strong>H3K27me3</strong>=Polycomb silencing, <strong>H3K9me3</strong>=heterochromatin. CUT&amp;RUN / CUT&amp;Tag work with low cell numbers.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧩</div><h4>3D Genome (Hi-C / Micro-C)</h4>
+<div data-lang="zh"><p>量化基因組三維近接性。揭示 TAD (拓樸結構域)、enhancer-promoter loop。<br><strong>分析：</strong>HiC-Pro、Cooltools、Juicer。單細胞版本 sciHi-C 出現。</p></div>
+<div data-lang="en"><p>Quantifies 3D proximity. Reveals TADs (topologically associating domains), enhancer-promoter loops.<br><strong>Analysis:</strong> HiC-Pro, Cooltools, Juicer. Single-cell variants like sciHi-C now exist.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動模擬" data-en="INTERACTIVE">互動模擬</div>
+<h2 data-zh="甲基化 vs 表達量模擬器" data-en="Methylation vs Expression Simulator">甲基化 vs 表達量模擬器</h2>
+<div data-lang="zh"><p>調整滑桿模擬「啟動子甲基化程度與基因表達量」的負相關。觀察當你只看 RNA 或只看甲基化時會錯失哪些訊號。</p></div>
+<div data-lang="en"><p>Simulate the negative correlation between promoter methylation and gene expression. See what signals are missed by looking at either layer alone.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="相關強度 (|r|)" data-en="Correlation strength (|r|)">|r|</span> <span id="valR">0.65</span></label><input type="range" id="sliderR" min="0" max="95" value="65" step="1"></div>
+<div class="slider-group"><label><span data-zh="生物雜訊 σ" data-en="Biological noise σ">σ</span> <span id="valN">0.4</span></label><input type="range" id="sliderN" min="1" max="10" value="4" step="1"></div>
+<div class="sim-stats">
+  <span class="sim-stat neutral" id="statR">—</span>
+  <span class="sim-stat pass" id="statBoth">—</span>
+</div>
+<div class="chart-container"><canvas id="methChart"></canvas></div>
+<p style="font-size:.82rem;color:var(--c-ink-muted);text-align:center;" data-lang="zh">X：啟動子甲基化 (0=低, 1=高)　Y：log RNA 表達</p>
+<p style="font-size:.82rem;color:var(--c-ink-muted);text-align:center;" data-lang="en">X: promoter methylation (0=low, 1=high) · Y: log RNA expression</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="比較表" data-en="COMPARISON">比較表</div>
+<h2 data-zh="二、ChIP-seq vs ATAC-seq vs CUT&amp;RUN" data-en="II. ChIP-seq vs ATAC-seq vs CUT&amp;RUN">二、技術比較</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="技術" data-en="Tech">技術</th><th data-zh="量測什麼" data-en="Measures">量測什麼</th><th data-zh="最低細胞數" data-en="Min cells">最低細胞數</th><th data-zh="背景雜訊" data-en="Background">背景雜訊</th><th data-zh="最佳應用" data-en="Best for">最佳應用</th></tr></thead>
+<tbody>
+<tr><td><strong>ChIP-seq</strong></td><td data-lang="zh">特定組蛋白標記/TF</td><td>10⁶ ~ 10⁷</td><td data-lang="zh">高</td><td data-lang="zh">族群層級、有特定抗體</td><td data-lang="en">Specific histone marks / TF</td><td data-lang="en">High</td><td data-lang="en">Bulk samples, available antibodies</td></tr>
+<tr><td><strong>CUT&amp;RUN / CUT&amp;Tag</strong></td><td data-lang="zh">特定組蛋白標記/TF</td><td>10³ ~ 10⁵</td><td data-lang="zh">低</td><td data-lang="zh">低細胞量、低背景</td><td data-lang="en">Specific marks / TF</td><td data-lang="en">Low</td><td data-lang="en">Low cell number, clean signal</td></tr>
+<tr><td><strong>ATAC-seq</strong></td><td data-lang="zh">所有開放染色質</td><td>500 ~ 50,000</td><td data-lang="zh">中</td><td data-lang="zh">全基因組可及性圖譜</td><td data-lang="en">All open chromatin</td><td data-lang="en">Medium</td><td data-lang="en">Genome-wide accessibility</td></tr>
+<tr><td><strong>scATAC-seq</strong></td><td data-lang="zh">單細胞可及性</td><td data-lang="zh">每核 ~10k 片段</td><td data-lang="zh">非常稀疏</td><td data-lang="zh">細胞類型特異性 regulatory landscape</td><td data-lang="en">Single-cell accessibility</td><td data-lang="en">~10k frags/nucleus</td><td data-lang="en">Very sparse</td><td data-lang="en">Cell-type-specific regulatory landscape</td></tr>
+</tbody></table>
+
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>選擇建議：</strong>有資源做大樣本 → ChIP-seq；低樣本或臨床樣本 → CUT&amp;RUN/Tag；不確定要看哪個 TF 但想知道整體可及性 → ATAC-seq；想細到細胞類型 → scATAC-seq。</span>
+<span data-lang="en"><strong>Selection guide:</strong> Large cohorts → ChIP-seq; low input / clinical → CUT&amp;RUN/Tag; unsure which TF but want overall accessibility → ATAC-seq; cell-type resolution → scATAC-seq.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="多體學橋接" data-en="BRIDGE">多體學橋接</div>
+<h2 data-zh="三、表觀組與其他層的橋接" data-en="III. Epigenome Bridges">三、表觀組與其他層的橋接</h2>
+<div class="card-grid cols-3">
+<div class="card"><h4>🧬 <span data-zh="基因組 ↔ 表觀組" data-en="Genome ↔ Epigenome">基因組</span></h4>
+<div data-lang="zh"><p>mQTL：SNP 影響附近 CpG 甲基化。caQTL：SNP 影響染色質可及性。能解釋為何不同遺傳背景的個體在同一細胞類型呈現不同 ATAC peak。</p></div>
+<div data-lang="en"><p>mQTL: SNPs affect nearby CpG methylation. caQTL: SNPs affect chromatin accessibility. Explains why individuals with different genotypes have different ATAC peaks in the same cell type.</p></div>
+</div>
+<div class="card"><h4>📜 <span data-zh="表觀組 → 轉錄組" data-en="Epigenome → Transcriptome">轉錄組</span></h4>
+<div data-lang="zh"><p>啟動子 H3K4me3 / H3K27ac + ATAC peak 與 RNA 表達正相關 (r ~ 0.4~0.6)。enhancer-promoter looping (Hi-C) 是非線性距離的關鍵。</p></div>
+<div data-lang="en"><p>Promoter H3K4me3 / H3K27ac + ATAC peaks correlate positively with RNA (r ~ 0.4–0.6). Enhancer-promoter loops (Hi-C) explain non-linear distance effects.</p></div>
+</div>
+<div class="card"><h4>🔬 <span data-zh="單細胞多體" data-en="Single-cell multi-omics">scMulti</span></h4>
+<div data-lang="zh"><p>10X Multiome 同時取得單細胞 RNA + ATAC。能在同一細胞建立 "TF binding → chromatin open → gene expression" 的迴歸推論 (Signac, ArchR, MultiVI)。</p></div>
+<div data-lang="en"><p>10X Multiome captures single-cell RNA + ATAC. Enables "TF binding → chromatin open → gene expression" inference within the same cell (Signac, ArchR, MultiVI).</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="ATAC-seq peak calling 與註釋" data-en="ATAC-seq Peak Calling & Annotation">ATAC-seq 範例</h2>
+<div class="code-tabs"><div class="code-tab-btns"><button class="code-tab-btn active" onclick="switchTab(this,'sh1')">Bash</button><button class="code-tab-btn" onclick="switchTab(this,'r1')">R / ChIPseeker</button></div>
+<div class="code-tab-content active" id="sh1"><pre><span class="comment"># 1) 比對 + 去重 + 過濾</span>
+bowtie2 -x ref -1 R1.fq -2 R2.fq -p 8 -X 2000 \
+  | samtools sort -@8 -o sample.bam -
+samtools markdup -r sample.bam sample.dedup.bam
+samtools view -bF 1804 -q 30 sample.dedup.bam &gt; sample.filt.bam
+
+<span class="comment"># 2) 移除粒線體 reads</span>
+samtools idxstats sample.filt.bam | awk <span class="str">'$1!="chrM" {print $1}'</span> \
+  | xargs samtools view -b sample.filt.bam &gt; sample.nochrM.bam
+
+<span class="comment"># 3) Peak calling</span>
+macs2 callpeak -t sample.nochrM.bam -f BAMPE -g hs \
+  --keep-dup all -n sample --nomodel --shift -75 --extsize 150</pre></div>
+<div class="code-tab-content" id="r1"><pre><span class="func">library</span>(ChIPseeker); <span class="func">library</span>(TxDb.Hsapiens.UCSC.hg38.knownGene)
+txdb &lt;- TxDb.Hsapiens.UCSC.hg38.knownGene
+
+peaks &lt;- <span class="func">readPeakFile</span>(<span class="str">"sample_peaks.narrowPeak"</span>)
+ann   &lt;- <span class="func">annotatePeak</span>(peaks, TxDb=txdb, tssRegion=<span class="func">c</span>(-<span class="num">3000</span>,<span class="num">3000</span>))
+<span class="func">plotAnnoBar</span>(ann)
+
+<span class="comment"># Motif analysis with chromVAR</span>
+<span class="func">library</span>(chromVAR); <span class="func">library</span>(JASPAR2022)
+motifs &lt;- <span class="func">getJasparMotifs</span>(species=<span class="str">"Homo sapiens"</span>)
+dev    &lt;- <span class="func">computeDeviations</span>(counts, motifs)</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3>📝 <span data-zh="自我檢測" data-en="Self-Check">自我檢測</span></h3>
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">1. 啟動子高度甲基化通常代表？</p>
+<p data-lang="en">1. High promoter methylation usually indicates?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 基因表達上調</span><span data-lang="en">A. Gene upregulated</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 基因表達被抑制</span><span data-lang="en">B. Gene silenced</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. DNA 突變</span><span data-lang="en">C. DNA mutation</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 蛋白質磷酸化</span><span data-lang="en">D. Protein phosphorylation</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">2. 你只有 2000 個臨床 FACS 細胞，想看 H3K27ac，最佳工具？</p>
+<p data-lang="en">2. You have 2000 FACS-sorted clinical cells and want H3K27ac. Best tool?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. ChIP-seq</span><span data-lang="en">A. ChIP-seq</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. WGBS</span><span data-lang="en">B. WGBS</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. CUT&amp;RUN / CUT&amp;Tag</span><span data-lang="en">C. CUT&amp;RUN / CUT&amp;Tag</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. Hi-C</span><span data-lang="en">D. Hi-C</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="0">
+<p data-lang="zh">3. ATAC-seq 與 RNA 整合最常見的應用？</p>
+<p data-lang="en">3. Most common application of integrating ATAC-seq with RNA?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 推論 TF → 目標基因的調控網路</span><span data-lang="en">A. Infer TF → target regulatory networks</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 偵測 SNP</span><span data-lang="en">B. Detect SNPs</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 蛋白質定量</span><span data-lang="en">C. Quantify proteins</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 代謝物豐度</span><span data-lang="en">D. Metabolite abundance</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<nav class="page-nav">
+<a href="transcriptomics.html"><span class="nav-dir" data-zh="← 上一步" data-en="← Prev">← 上一步</span><span class="nav-title" data-zh="Step 3: 轉錄體學 (Transcriptomics)" data-en="Step 3: Transcriptomics">Step 3: 轉錄體學 (Transcriptomics)</span></a>
+<a href="proteomics.html"><span class="nav-dir" data-zh="下一步 →" data-en="Next →">下一步 →</span><span class="nav-title" data-zh="Step 5: 蛋白質體學 (Proteomics)" data-en="Step 5: Proteomics">Step 5: 蛋白質體學 (Proteomics)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+function switchTab(b,id){const p=b.closest('.code-tabs');p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+
+function randn(){let u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+const methChart=new Chart(document.getElementById('methChart'),{type:'scatter',data:{datasets:[
+  {label:'genes',data:[],backgroundColor:'rgba(142,68,173,0.55)',borderColor:'rgba(142,68,173,0.8)',borderWidth:1}
+]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'Promoter methylation'},min:0,max:1},y:{title:{display:true,text:'log RNA expression'},min:-2,max:5}}}});
+
+function genData(r,sigma){
+  const pts=[];const slope=-4*r;
+  for(let i=0;i<300;i++){
+    const m=Math.random();
+    const y=2.5+slope*(m-0.5)+randn()*sigma+randn()*(1-r)*1.2;
+    pts.push({x:m,y:y});
+  }
+  return pts;
+}
+function updateMeth(){
+  const r=+document.getElementById('sliderR').value/100;
+  const sigma=+document.getElementById('sliderN').value/10;
+  document.getElementById('valR').textContent=r.toFixed(2);
+  document.getElementById('valN').textContent=sigma.toFixed(1);
+  methChart.data.datasets[0].data=genData(r,sigma);
+  const L=I18n.get();
+  document.getElementById('statR').textContent=(L==='zh'?'設定相關 r ≈ -':'Set r ≈ -')+r.toFixed(2);
+  document.getElementById('statBoth').textContent=(L==='zh'?'整合解釋變異 ≈ ':'Combined variance explained ≈ ')+(r*r*100).toFixed(0)+'%';
+  methChart.update('none');
+}
+['sliderR','sliderN'].forEach(id=>document.getElementById(id).addEventListener('input',updateMeth));
+document.addEventListener('langchange',updateMeth);
+updateMeth();
+
+const QF={
+  zh:{q1_y:'啟動子高甲基化通常使基因沉默。',q1_n:'正確答案已標示。',q2_y:'CUT&RUN/Tag 在低細胞量時優於 ChIP-seq。',q2_n:'正確答案已標示。',q3_y:'ATAC + RNA 是推論 TF 調控網路的主軸。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'High promoter methylation typically silences the gene.',q1_n:'Correct answer is highlighted.',q2_y:'CUT&RUN/Tag outperforms ChIP-seq at low input.',q2_n:'Correct answer is highlighted.',q3_y:'ATAC + RNA is the workhorse for TF network inference.',q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi+1)+'_'+(ok?'y':'n')]||'');});});});
+</script>
+</body></html>

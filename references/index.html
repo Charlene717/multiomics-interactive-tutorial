@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Multi-Omics 參考資料 · References</title>
+<meta name="description" content="Multi-Omics Interactive Tutorial 各主題的學術論文、官方文件、Best Practices 與資料庫來源整理。">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.ref-list{list-style:none;padding:0;margin:14px 0 0}
+.ref-list li{padding:14px 16px;background:var(--c-surface-alt);border:1px solid var(--c-border-light);border-radius:var(--radius);margin-bottom:10px;font-size:.92rem;line-height:1.65}
+.ref-list li:hover{background:var(--c-surface);border-color:var(--c-border)}
+.ref-tag{display:inline-block;font-family:var(--font-mono);font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:6px;margin-right:8px;letter-spacing:.5px}
+.ref-tag.paper{background:var(--c-accent-light);color:var(--c-accent-dark)}
+.ref-tag.doc{background:#e3f2fd;color:#1565c0}
+.ref-tag.bench{background:#fff3e0;color:#e65100}
+.ref-tag.db{background:#fce4ec;color:#ad1457}
+.ref-tag.book{background:#f3e5f5;color:#6a1b9a}
+.ref-tag.bestp{background:var(--c-highlight-light);color:#a06a00;border:1px solid var(--c-highlight)}
+.ref-author{color:var(--c-ink);font-weight:600}
+.ref-title{color:var(--c-ink);font-weight:500}
+.ref-meta{color:var(--c-ink-muted);font-size:.85rem;margin-top:4px;display:block}
+.ref-list a{color:var(--c-accent);text-decoration:none;border-bottom:1px dotted var(--c-accent)}
+.ref-list a:hover{color:var(--c-accent-dark);border-bottom-style:solid}
+.errata{background:#fef3c7;border-left:4px solid #d97706;border-radius:0 var(--radius-lg) var(--radius-lg) 0;padding:18px 22px;margin:18px 0;font-size:.9rem}
+.errata h4{margin:0 0 8px;color:#92400e;font-family:var(--font-display);font-size:1.05rem}
+.errata p{color:#78350f;margin-bottom:8px}
+.errata p:last-child{margin-bottom:0}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:18px 0}
+.toc-grid a{padding:10px 14px;background:var(--c-surface);border:1px solid var(--c-border-light);border-radius:var(--radius);text-decoration:none;color:var(--c-ink);font-size:.88rem;transition:var(--transition);display:flex;align-items:center;gap:8px}
+.toc-grid a:hover{border-color:var(--c-accent);background:var(--c-accent-light);color:var(--c-accent-dark)}
+.toc-grid a .step-tag{font-family:var(--font-mono);font-size:.72rem;color:var(--c-accent);font-weight:600}
+.section-anchor{scroll-margin-top:80px}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+<div class="top-nav-inner">
+  <a href="../index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="../overview.html">Overview</a></li>
+    <li><a href="../genomics.html">Genome</a></li>
+    <li><a href="../transcriptomics.html">Transcriptome</a></li>
+    <li><a href="../epigenomics.html">Epigenome</a></li>
+    <li><a href="../proteomics.html">Proteome</a></li>
+    <li><a href="../metabolomics.html">Metabolome</a></li>
+    <li><a href="../microbiome.html">Microbiome</a></li>
+    <li><a href="../spatial.html">Spatial</a></li>
+    <li><a href="../sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="../integration.html">Integration</a></li>
+    <li><a href="../downstream.html">Downstream</a></li>
+    <li><a href="../case-studies.html">Cases</a></li>
+    <li><a href="index.html" class="active" style="font-weight:700" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div>
+</nav>
+
+<header class="page-hero">
+<div class="step-badge" data-zh="參考資料 · REFERENCES" data-en="REFERENCES">REFERENCES</div>
+<h1 data-zh="多體學參考文獻" data-en="Multi-Omics References">多體學參考文獻</h1>
+<p class="subtitle" data-lang="zh">為 12 章節整理原始論文、工具文件、Best Practices 綜述、benchmark 與資料庫，附 DOI 連結與延伸討論。</p>
+<p class="subtitle" data-lang="en">Original papers, tool docs, best-practice reviews, benchmarks, and databases for all 12 topics — with DOIs and errata.</p>
+</header>
+
+<main class="content-wrap">
+
+<!-- Overview -->
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="如何使用這份資料？" data-en="How to use this page">如何使用這份資料？</h2>
+<div data-lang="zh"><p>本頁為教學內容提到的每個工具、演算法、生物學概念整理學術出處。標籤含義：</p></div>
+<div data-lang="en"><p>This page provides academic citations for every tool, algorithm and concept mentioned in the tutorial. Tag legend:</p></div>
+<div class="card-grid cols-3">
+  <div class="card"><div class="card-icon" style="background:var(--c-accent-light)">📄</div><h4>Paper</h4><p data-lang="zh">原始論文 · 含 DOI / PubMed</p><p data-lang="en">Original paper · DOI / PubMed</p></div>
+  <div class="card"><div class="card-icon" style="background:#e3f2fd">📘</div><h4>Doc</h4><p data-lang="zh">官方文件、vignette、tutorial</p><p data-lang="en">Official docs / vignettes / tutorials</p></div>
+  <div class="card"><div class="card-icon" style="background:var(--c-highlight-light)">⭐</div><h4>Best Practice</h4><p data-lang="zh">系統性綜述或 community 推薦</p><p data-lang="en">Systematic reviews / community guidance</p></div>
+  <div class="card"><div class="card-icon" style="background:#fff3e0">📊</div><h4>Benchmark</h4><p data-lang="zh">方法評比 / 獨立 benchmarking</p><p data-lang="en">Method benchmarks</p></div>
+  <div class="card"><div class="card-icon" style="background:#fce4ec">🗄️</div><h4>Database</h4><p data-lang="zh">公開資料庫 / 圖譜</p><p data-lang="en">Public databases / atlases</p></div>
+  <div class="card"><div class="card-icon" style="background:#f3e5f5">📚</div><h4>Book</h4><p data-lang="zh">線上免費書籍與綜合教材</p><p data-lang="en">Free online books / comprehensive teaching materials</p></div>
+</div>
+
+<h3 data-zh="本頁目錄" data-en="Table of Contents">本頁目錄</h3>
+<div class="toc-grid">
+  <a href="#bestpractices"><span class="step-tag">★</span><span data-zh="Best Practices 綜述" data-en="Best Practices reviews">Best Practices</span></a>
+  <a href="#frameworks"><span class="step-tag">★</span><span data-zh="多體學資料容器" data-en="Multi-omics data containers">資料容器</span></a>
+  <a href="#overview"><span class="step-tag">Step 1</span><span data-zh="總覽" data-en="Overview">Overview</span></a>
+  <a href="#genomics"><span class="step-tag">Step 2</span><span data-zh="基因體學" data-en="Genomics">Genomics</span></a>
+  <a href="#transcriptomics"><span class="step-tag">Step 3</span><span data-zh="轉錄體學" data-en="Transcriptomics">Transcriptomics</span></a>
+  <a href="#epigenomics"><span class="step-tag">Step 4</span><span data-zh="表觀基因體學" data-en="Epigenomics">Epigenomics</span></a>
+  <a href="#proteomics"><span class="step-tag">Step 5</span><span data-zh="蛋白質體學" data-en="Proteomics">Proteomics</span></a>
+  <a href="#metabolomics"><span class="step-tag">Step 6</span><span data-zh="代謝體學" data-en="Metabolomics">Metabolomics</span></a>
+  <a href="#microbiome"><span class="step-tag">Step 7</span><span data-zh="微生物體學" data-en="Microbiome">Microbiome</span></a>
+  <a href="#spatial"><span class="step-tag">Step 8</span><span data-zh="空間多體學" data-en="Spatial omics">Spatial Omics</span></a>
+  <a href="#sc-multi"><span class="step-tag">Step 9</span><span data-zh="單細胞多體學" data-en="SC multi-omics">SC Multi-omics</span></a>
+  <a href="#integration"><span class="step-tag">Step 10</span><span data-zh="整合方法" data-en="Integration">Integration</span></a>
+  <a href="#downstream"><span class="step-tag">Step 11</span><span data-zh="下游分析" data-en="Downstream">Downstream</span></a>
+  <a href="#cases"><span class="step-tag">Step 12</span><span data-zh="實戰案例" data-en="Case Studies">Case Studies</span></a>
+  <a href="#databases"><span class="step-tag">DB</span><span data-zh="資料庫總覽" data-en="Databases">Databases</span></a>
+  <a href="#errata"><span class="step-tag">!</span><span data-zh="教學註記與細節" data-en="Tutorial Notes & Details">教學註記與細節</span></a>
+</div>
+</section>
+
+<!-- ===================== Best Practices ===================== -->
+<section class="section section-anchor" id="bestpractices">
+<div class="section-label" data-zh="綜論" data-en="REVIEWS">綜論</div>
+<h2>⭐ <span data-zh="Best Practices 與綜述論文" data-en="Best Practices & Review Papers">Best Practices 與綜述論文</span></h2>
+<div data-lang="zh"><p>多體學整體流程的權威性教科書級綜述。建議從這幾篇開始建立全景觀。</p></div>
+<div data-lang="en"><p>Textbook-level reviews covering the entire multi-omics pipeline. Start here for the big picture.</p></div>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag bestp">★ BEST</span>
+    <span class="ref-author">Heumos L, Schaar AC, Lance C, et al.</span>
+    <span class="ref-title"> Best practices for single-cell analysis across modalities. </span>
+    <em>Nature Reviews Genetics</em> 24, 550–572 (2023).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41576-023-00586-w" target="_blank" rel="noopener">10.1038/s41576-023-00586-w</a> · 線上免費書 <a href="https://www.sc-best-practices.org/" target="_blank" rel="noopener">sc-best-practices.org</a> · 涵蓋單細胞各組學模態的整合最佳實踐</span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41576-023-00586-w" target="_blank" rel="noopener">10.1038/s41576-023-00586-w</a> · free online book <a href="https://www.sc-best-practices.org/" target="_blank" rel="noopener">sc-best-practices.org</a> · best practices for single-cell integration across modalities</span></span>
+  </li>
+  <li>
+    <span class="ref-tag bestp">★ REVIEW</span>
+    <span class="ref-author">Vandereyken K, Sifrim A, Thienpont B, Voet T.</span>
+    <span class="ref-title"> Methods and applications for single-cell and spatial multi-omics. </span>
+    <em>Nature Reviews Genetics</em> 24, 494–515 (2023).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41576-023-00580-2" target="_blank" rel="noopener">10.1038/s41576-023-00580-2</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41576-023-00580-2" target="_blank" rel="noopener">10.1038/s41576-023-00580-2</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag bestp">★ REVIEW</span>
+    <span class="ref-author">Baysoy A, Bai Z, Satija R, Fan R.</span>
+    <span class="ref-title"> The technological landscape and applications of single-cell multi-omics. </span>
+    <em>Nature Reviews Molecular Cell Biology</em> 24, 695–713 (2023).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41580-023-00615-w" target="_blank" rel="noopener">10.1038/s41580-023-00615-w</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41580-023-00615-w" target="_blank" rel="noopener">10.1038/s41580-023-00615-w</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag bestp">★ REVIEW</span>
+    <span class="ref-author">Hasin Y, Seldin M, Lusis A.</span>
+    <span class="ref-title"> Multi-omics approaches to disease. </span>
+    <em>Genome Biology</em> 18, 83 (2017).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/s13059-017-1215-1" target="_blank" rel="noopener">10.1186/s13059-017-1215-1</a> · 多體學概念與疾病應用的入門綜述</span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/s13059-017-1215-1" target="_blank" rel="noopener">10.1186/s13059-017-1215-1</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag bestp">★ REVIEW</span>
+    <span class="ref-author">Subramanian I, Verma S, Kumar S, Jere A, Anamika K.</span>
+    <span class="ref-title"> Multi-omics Data Integration, Interpretation, and Its Application. </span>
+    <em>Bioinformatics and Biology Insights</em> 14, 1177932219899051 (2020).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1177/1177932219899051" target="_blank" rel="noopener">10.1177/1177932219899051</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1177/1177932219899051" target="_blank" rel="noopener">10.1177/1177932219899051</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag bench">BENCH</span>
+    <span class="ref-author">Cantini L, Zakeri P, Hernandez C, et al.</span>
+    <span class="ref-title"> Benchmarking joint multi-omics dimensionality reduction approaches for the study of cancer. </span>
+    <em>Nat Commun</em> 12, 124 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41467-020-20430-7" target="_blank" rel="noopener">10.1038/s41467-020-20430-7</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41467-020-20430-7" target="_blank" rel="noopener">10.1038/s41467-020-20430-7</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag bench">BENCH</span>
+    <span class="ref-author">Hu Y, Wan S, Luo Y, et al.</span>
+    <span class="ref-title"> Benchmarking algorithms for single-cell multi-omics prediction and integration. </span>
+    <em>Nat Methods</em> 21, 2182–2194 (2024).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41592-024-02429-w" target="_blank" rel="noopener">10.1038/s41592-024-02429-w</a> · 比較 40 種單細胞整合演算法</span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41592-024-02429-w" target="_blank" rel="noopener">10.1038/s41592-024-02429-w</a> · compares 40 single-cell integration algorithms</span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Frameworks ===================== -->
+<section class="section section-anchor" id="frameworks">
+<div class="section-label" data-zh="核心框架" data-en="DATA CONTAINERS">核心框架</div>
+<h2>🧰 <span data-zh="多體學資料容器與框架" data-en="Multi-omics Data Containers & Frameworks">多體學資料容器</span></h2>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · MultiAssayExperiment</span>
+    <span class="ref-author">Ramos M, Schiffer L, Re A, et al.</span>
+    <span class="ref-title"> Software for the integration of multiomics experiments in Bioconductor. </span>
+    <em>Cancer Research</em> 77(21):e39–e42 (2017).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1158/0008-5472.CAN-17-0344" target="_blank" rel="noopener">10.1158/0008-5472.CAN-17-0344</a> · Bioconductor <a href="https://bioconductor.org/packages/release/bioc/html/MultiAssayExperiment.html" target="_blank" rel="noopener">MultiAssayExperiment</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1158/0008-5472.CAN-17-0344" target="_blank" rel="noopener">10.1158/0008-5472.CAN-17-0344</a> · Bioconductor <a href="https://bioconductor.org/packages/release/bioc/html/MultiAssayExperiment.html" target="_blank" rel="noopener">MultiAssayExperiment</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · MuData / muon</span>
+    <span class="ref-author">Bredikhin D, Kats I, Stegle O.</span>
+    <span class="ref-title"> MUON: multimodal omics analysis framework. </span>
+    <em>Genome Biology</em> 23, 42 (2022).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/s13059-021-02577-8" target="_blank" rel="noopener">10.1186/s13059-021-02577-8</a> · 文件 <a href="https://muon.readthedocs.io/" target="_blank" rel="noopener">muon.readthedocs.io</a> · scverse 多模態容器</span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/s13059-021-02577-8" target="_blank" rel="noopener">10.1186/s13059-021-02577-8</a> · docs <a href="https://muon.readthedocs.io/" target="_blank" rel="noopener">muon.readthedocs.io</a> · scverse multimodal container</span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · AnnData</span>
+    <span class="ref-author">Virshup I, Rybakov S, Theis FJ, Angerer P, Wolf FA.</span>
+    <span class="ref-title"> anndata: Access and store annotated data matrices. </span>
+    <em>Journal of Open Source Software</em> 9(101), 4371 (2024).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.21105/joss.04371" target="_blank" rel="noopener">10.21105/joss.04371</a> · GitHub <a href="https://github.com/scverse/anndata" target="_blank" rel="noopener">scverse/anndata</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.21105/joss.04371" target="_blank" rel="noopener">10.21105/joss.04371</a> · GitHub <a href="https://github.com/scverse/anndata" target="_blank" rel="noopener">scverse/anndata</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag doc">DOC</span>
+    <span class="ref-title" data-zh="scverse — Python 單細胞 / 多體生態系入口（Scanpy、AnnData、MuData、scvi-tools、Squidpy）。" data-en="scverse — Python single-cell / multi-omics ecosystem hub (Scanpy, AnnData, MuData, scvi-tools, Squidpy).">scverse — Python 單細胞 / 多體生態系入口（Scanpy、AnnData、MuData、scvi-tools、Squidpy）。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://scverse.org/" target="_blank" rel="noopener">scverse.org</a></span><span data-lang="en"><a href="https://scverse.org/" target="_blank" rel="noopener">scverse.org</a></span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 1: Overview ===================== -->
+<section class="section section-anchor" id="overview">
+<div class="section-label">Step 1</div>
+<h2>🌐 <span data-zh="總覽：中心法則、相關性、研究設計" data-en="Overview: central dogma, correlation, study design">總覽</span></h2>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · mRNA-Protein 相關性</span>
+    <span class="ref-author">Liu Y, Beyer A, Aebersold R.</span>
+    <span class="ref-title"> On the Dependency of Cellular Protein Levels on mRNA Abundance. </span>
+    <em>Cell</em> 165(3):535–550 (2016).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1016/j.cell.2016.03.014" target="_blank" rel="noopener">10.1016/j.cell.2016.03.014</a> · 系統解析 RNA–蛋白相關性僅 r≈0.4–0.6 的成因</span><span data-lang="en">DOI: <a href="https://doi.org/10.1016/j.cell.2016.03.014" target="_blank" rel="noopener">10.1016/j.cell.2016.03.014</a> · dissects why RNA–protein correlation is only r ≈ 0.4–0.6</span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · GTEx eQTL/sQTL 圖譜</span>
+    <span class="ref-author">The GTEx Consortium.</span>
+    <span class="ref-title"> The GTEx Consortium atlas of genetic regulatory effects across human tissues. </span>
+    <em>Science</em> 369(6509):1318–1330 (2020).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1126/science.aaz1776" target="_blank" rel="noopener">10.1126/science.aaz1776</a> · 站點 <a href="https://gtexportal.org/" target="_blank" rel="noopener">gtexportal.org</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1126/science.aaz1776" target="_blank" rel="noopener">10.1126/science.aaz1776</a> · site <a href="https://gtexportal.org/" target="_blank" rel="noopener">gtexportal.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag bestp">⭐ TIP</span>
+    <span class="ref-author">Krassowski M, Das V, Sahu SK, Misra BB.</span>
+    <span class="ref-title"> State of the Field in Multi-Omics Research: From Computational Needs to Data Mining and Sharing. </span>
+    <em>Frontiers in Genetics</em> 11, 610798 (2020).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.3389/fgene.2020.610798" target="_blank" rel="noopener">10.3389/fgene.2020.610798</a> · 介紹 study design 與資料共享</span><span data-lang="en">DOI: <a href="https://doi.org/10.3389/fgene.2020.610798" target="_blank" rel="noopener">10.3389/fgene.2020.610798</a> · overview of study design and data sharing</span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 2: Genomics ===================== -->
+<section class="section section-anchor" id="genomics">
+<div class="section-label">Step 2</div>
+<h2>🧬 <span data-zh="基因體學：變異呼叫與註釋" data-en="Genomics: variant calling & annotation">基因體學</span></h2>
+
+<h3 data-zh="變異呼叫" data-en="Variant calling">變異呼叫</h3>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · GATK</span>
+    <span class="ref-author">McKenna A, Hanna M, Banks E, et al.</span>
+    <span class="ref-title"> The Genome Analysis Toolkit: a MapReduce framework for analyzing next-generation DNA sequencing data. </span>
+    <em>Genome Research</em> 20(9):1297–1303 (2010).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1101/gr.107524.110" target="_blank" rel="noopener">10.1101/gr.107524.110</a> · 官網 <a href="https://gatk.broadinstitute.org/" target="_blank" rel="noopener">gatk.broadinstitute.org</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1101/gr.107524.110" target="_blank" rel="noopener">10.1101/gr.107524.110</a> · site <a href="https://gatk.broadinstitute.org/" target="_blank" rel="noopener">gatk.broadinstitute.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · GATK Best Practices</span>
+    <span class="ref-author">DePristo MA, Banks E, Poplin R, et al.</span>
+    <span class="ref-title"> A framework for variation discovery and genotyping using next-generation DNA sequencing data. </span>
+    <em>Nature Genetics</em> 43:491–498 (2011).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/ng.806" target="_blank" rel="noopener">10.1038/ng.806</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/ng.806" target="_blank" rel="noopener">10.1038/ng.806</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · DeepVariant</span>
+    <span class="ref-author">Poplin R, Chang PC, Alexander D, et al.</span>
+    <span class="ref-title"> A universal SNP and small-indel variant caller using deep neural networks. </span>
+    <em>Nature Biotechnology</em> 36:983–987 (2018).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nbt.4235" target="_blank" rel="noopener">10.1038/nbt.4235</a> · GitHub <a href="https://github.com/google/deepvariant" target="_blank" rel="noopener">google/deepvariant</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nbt.4235" target="_blank" rel="noopener">10.1038/nbt.4235</a> · GitHub <a href="https://github.com/google/deepvariant" target="_blank" rel="noopener">google/deepvariant</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Mutect2 (somatic)</span>
+    <span class="ref-author">Benjamin D, Sato T, Cibulskis K, Getz G, Stewart C, Lichtenstein L.</span>
+    <span class="ref-title"> Calling somatic SNVs and indels with Mutect2. </span>
+    <em>bioRxiv</em> 861054 (2019).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1101/861054" target="_blank" rel="noopener">10.1101/861054</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1101/861054" target="_blank" rel="noopener">10.1101/861054</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Manta (SV)</span>
+    <span class="ref-author">Chen X, Schulz-Trieglaff O, Shaw R, et al.</span>
+    <span class="ref-title"> Manta: rapid detection of structural variants and indels for germline and cancer sequencing applications. </span>
+    <em>Bioinformatics</em> 32(8):1220–1222 (2016).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/bioinformatics/btv710" target="_blank" rel="noopener">10.1093/bioinformatics/btv710</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/bioinformatics/btv710" target="_blank" rel="noopener">10.1093/bioinformatics/btv710</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · BWA-MEM</span>
+    <span class="ref-author">Li H.</span>
+    <span class="ref-title"> Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. </span>
+    <em>arXiv</em> 1303.3997 (2013).
+    <span class="ref-meta"><span data-lang="zh"><a href="https://arxiv.org/abs/1303.3997" target="_blank" rel="noopener">arxiv.org/abs/1303.3997</a></span><span data-lang="en"><a href="https://arxiv.org/abs/1303.3997" target="_blank" rel="noopener">arxiv.org/abs/1303.3997</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · minimap2</span>
+    <span class="ref-author">Li H.</span>
+    <span class="ref-title"> Minimap2: pairwise alignment for nucleotide sequences. </span>
+    <em>Bioinformatics</em> 34(18):3094–3100 (2018).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/bioinformatics/bty191" target="_blank" rel="noopener">10.1093/bioinformatics/bty191</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/bioinformatics/bty191" target="_blank" rel="noopener">10.1093/bioinformatics/bty191</a></span></span>
+  </li>
+</ul>
+
+<h3 data-zh="註釋與族群頻率" data-en="Annotation & population frequency">註釋與族群頻率</h3>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · VEP</span>
+    <span class="ref-author">McLaren W, Gil L, Hunt SE, et al.</span>
+    <span class="ref-title"> The Ensembl Variant Effect Predictor. </span>
+    <em>Genome Biology</em> 17, 122 (2016).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/s13059-016-0974-4" target="_blank" rel="noopener">10.1186/s13059-016-0974-4</a> · 站點 <a href="https://www.ensembl.org/vep" target="_blank" rel="noopener">ensembl.org/vep</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/s13059-016-0974-4" target="_blank" rel="noopener">10.1186/s13059-016-0974-4</a> · site <a href="https://www.ensembl.org/vep" target="_blank" rel="noopener">ensembl.org/vep</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · ANNOVAR</span>
+    <span class="ref-author">Wang K, Li M, Hakonarson H.</span>
+    <span class="ref-title"> ANNOVAR: functional annotation of genetic variants from high-throughput sequencing data. </span>
+    <em>Nucleic Acids Research</em> 38(16):e164 (2010).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/nar/gkq603" target="_blank" rel="noopener">10.1093/nar/gkq603</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/nar/gkq603" target="_blank" rel="noopener">10.1093/nar/gkq603</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · gnomAD v4</span>
+    <span class="ref-author">Chen S, Francioli LC, Goodrich JK, et al.</span>
+    <span class="ref-title"> A genomic mutational constraint map using variation in 76,156 human genomes. </span>
+    <em>Nature</em> 625:92–100 (2024).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41586-023-06045-0" target="_blank" rel="noopener">10.1038/s41586-023-06045-0</a> · 站點 <a href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomad.broadinstitute.org</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41586-023-06045-0" target="_blank" rel="noopener">10.1038/s41586-023-06045-0</a> · site <a href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomad.broadinstitute.org</a></span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 3: Transcriptomics ===================== -->
+<section class="section section-anchor" id="transcriptomics">
+<div class="section-label">Step 3</div>
+<h2>📜 <span data-zh="轉錄體學：定序、量化、差異表達" data-en="Transcriptomics: sequencing, quantification, DE">轉錄體學</span></h2>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · DESeq2</span>
+    <span class="ref-author">Love MI, Huber W, Anders S.</span>
+    <span class="ref-title"> Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. </span>
+    <em>Genome Biology</em> 15:550 (2014).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/s13059-014-0550-8" target="_blank" rel="noopener">10.1186/s13059-014-0550-8</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/s13059-014-0550-8" target="_blank" rel="noopener">10.1186/s13059-014-0550-8</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · edgeR</span>
+    <span class="ref-author">Robinson MD, McCarthy DJ, Smyth GK.</span>
+    <span class="ref-title"> edgeR: a Bioconductor package for differential expression analysis of digital gene expression data. </span>
+    <em>Bioinformatics</em> 26(1):139–140 (2010).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/bioinformatics/btp616" target="_blank" rel="noopener">10.1093/bioinformatics/btp616</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/bioinformatics/btp616" target="_blank" rel="noopener">10.1093/bioinformatics/btp616</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Salmon</span>
+    <span class="ref-author">Patro R, Duggal G, Love MI, Irizarry RA, Kingsford C.</span>
+    <span class="ref-title"> Salmon provides fast and bias-aware quantification of transcript expression. </span>
+    <em>Nature Methods</em> 14:417–419 (2017).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nmeth.4197" target="_blank" rel="noopener">10.1038/nmeth.4197</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nmeth.4197" target="_blank" rel="noopener">10.1038/nmeth.4197</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · kallisto</span>
+    <span class="ref-author">Bray NL, Pimentel H, Melsted P, Pachter L.</span>
+    <span class="ref-title"> Near-optimal probabilistic RNA-seq quantification. </span>
+    <em>Nature Biotechnology</em> 34:525–527 (2016).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nbt.3519" target="_blank" rel="noopener">10.1038/nbt.3519</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nbt.3519" target="_blank" rel="noopener">10.1038/nbt.3519</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · STAR</span>
+    <span class="ref-author">Dobin A, Davis CA, Schlesinger F, et al.</span>
+    <span class="ref-title"> STAR: ultrafast universal RNA-seq aligner. </span>
+    <em>Bioinformatics</em> 29(1):15–21 (2013).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/bioinformatics/bts635" target="_blank" rel="noopener">10.1093/bioinformatics/bts635</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/bioinformatics/bts635" target="_blank" rel="noopener">10.1093/bioinformatics/bts635</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag bestp">★ REVIEW</span>
+    <span class="ref-author">Stark R, Grzelak M, Hadfield J.</span>
+    <span class="ref-title"> RNA sequencing: the teenage years. </span>
+    <em>Nature Reviews Genetics</em> 20, 631–656 (2019).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41576-019-0150-2" target="_blank" rel="noopener">10.1038/s41576-019-0150-2</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41576-019-0150-2" target="_blank" rel="noopener">10.1038/s41576-019-0150-2</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · long-read transcriptomics</span>
+    <span class="ref-author">Amarasinghe SL, Su S, Dong X, Zappia L, Ritchie ME, Gouil Q.</span>
+    <span class="ref-title"> Opportunities and challenges in long-read sequencing data analysis. </span>
+    <em>Genome Biology</em> 21, 30 (2020).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/s13059-020-1935-5" target="_blank" rel="noopener">10.1186/s13059-020-1935-5</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/s13059-020-1935-5" target="_blank" rel="noopener">10.1186/s13059-020-1935-5</a></span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 4: Epigenomics ===================== -->
+<section class="section section-anchor" id="epigenomics">
+<div class="section-label">Step 4</div>
+<h2>🎚️ <span data-zh="表觀基因體學" data-en="Epigenomics">表觀基因體學</span></h2>
+
+<h3 data-zh="DNA 甲基化" data-en="DNA methylation">DNA 甲基化</h3>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · Bismark</span>
+    <span class="ref-author">Krueger F, Andrews SR.</span>
+    <span class="ref-title"> Bismark: a flexible aligner and methylation caller for Bisulfite-Seq applications. </span>
+    <em>Bioinformatics</em> 27(11):1571–1572 (2011).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/bioinformatics/btr167" target="_blank" rel="noopener">10.1093/bioinformatics/btr167</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/bioinformatics/btr167" target="_blank" rel="noopener">10.1093/bioinformatics/btr167</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · methylKit</span>
+    <span class="ref-author">Akalin A, Kormaksson M, Li S, et al.</span>
+    <span class="ref-title"> methylKit: a comprehensive R package for the analysis of genome-wide DNA methylation profiles. </span>
+    <em>Genome Biology</em> 13, R87 (2012).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/gb-2012-13-10-r87" target="_blank" rel="noopener">10.1186/gb-2012-13-10-r87</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/gb-2012-13-10-r87" target="_blank" rel="noopener">10.1186/gb-2012-13-10-r87</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · minfi (EPIC array)</span>
+    <span class="ref-author">Aryee MJ, Jaffe AE, Corrada-Bravo H, et al.</span>
+    <span class="ref-title"> Minfi: a flexible and comprehensive Bioconductor package for the analysis of Infinium DNA methylation microarrays. </span>
+    <em>Bioinformatics</em> 30(10):1363–1369 (2014).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/bioinformatics/btu049" target="_blank" rel="noopener">10.1093/bioinformatics/btu049</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/bioinformatics/btu049" target="_blank" rel="noopener">10.1093/bioinformatics/btu049</a></span></span>
+  </li>
+</ul>
+
+<h3 data-zh="ATAC-seq 與染色質可及性" data-en="ATAC-seq & chromatin accessibility">ATAC-seq 與染色質可及性</h3>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · ATAC-seq 原始方法</span>
+    <span class="ref-author">Buenrostro JD, Giresi PG, Zaba LC, Chang HY, Greenleaf WJ.</span>
+    <span class="ref-title"> Transposition of native chromatin for fast and sensitive epigenomic profiling of open chromatin, DNA-binding proteins and nucleosome position. </span>
+    <em>Nature Methods</em> 10, 1213–1218 (2013).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nmeth.2688" target="_blank" rel="noopener">10.1038/nmeth.2688</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nmeth.2688" target="_blank" rel="noopener">10.1038/nmeth.2688</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · MACS2</span>
+    <span class="ref-author">Zhang Y, Liu T, Meyer CA, et al.</span>
+    <span class="ref-title"> Model-based Analysis of ChIP-Seq (MACS). </span>
+    <em>Genome Biology</em> 9, R137 (2008).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/gb-2008-9-9-r137" target="_blank" rel="noopener">10.1186/gb-2008-9-9-r137</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/gb-2008-9-9-r137" target="_blank" rel="noopener">10.1186/gb-2008-9-9-r137</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Signac (scATAC)</span>
+    <span class="ref-author">Stuart T, Srivastava A, Madad S, Lareau CA, Satija R.</span>
+    <span class="ref-title"> Single-cell chromatin state analysis with Signac. </span>
+    <em>Nature Methods</em> 18, 1333–1341 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41592-021-01282-5" target="_blank" rel="noopener">10.1038/s41592-021-01282-5</a> · 文件 <a href="https://stuartlab.org/signac/" target="_blank" rel="noopener">stuartlab.org/signac</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41592-021-01282-5" target="_blank" rel="noopener">10.1038/s41592-021-01282-5</a> · docs <a href="https://stuartlab.org/signac/" target="_blank" rel="noopener">stuartlab.org/signac</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · ArchR</span>
+    <span class="ref-author">Granja JM, Corces MR, Pierce SE, et al.</span>
+    <span class="ref-title"> ArchR is a scalable software package for integrative single-cell chromatin accessibility analysis. </span>
+    <em>Nature Genetics</em> 53, 403–411 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41588-021-00790-6" target="_blank" rel="noopener">10.1038/s41588-021-00790-6</a> · 文件 <a href="https://www.archrproject.com/" target="_blank" rel="noopener">archrproject.com</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41588-021-00790-6" target="_blank" rel="noopener">10.1038/s41588-021-00790-6</a> · docs <a href="https://www.archrproject.com/" target="_blank" rel="noopener">archrproject.com</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · chromVAR</span>
+    <span class="ref-author">Schep AN, Wu B, Buenrostro JD, Greenleaf WJ.</span>
+    <span class="ref-title"> chromVAR: inferring transcription-factor-associated accessibility from single-cell epigenomic data. </span>
+    <em>Nature Methods</em> 14, 975–978 (2017).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nmeth.4401" target="_blank" rel="noopener">10.1038/nmeth.4401</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nmeth.4401" target="_blank" rel="noopener">10.1038/nmeth.4401</a></span></span>
+  </li>
+</ul>
+
+<h3 data-zh="ChIP-seq、CUT&amp;RUN、CUT&amp;Tag" data-en="ChIP-seq, CUT&RUN, CUT&Tag">ChIP-seq、CUT&amp;RUN、CUT&amp;Tag</h3>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · CUT&amp;RUN</span>
+    <span class="ref-author">Skene PJ, Henikoff S.</span>
+    <span class="ref-title"> An efficient targeted nuclease strategy for high-resolution mapping of DNA binding sites. </span>
+    <em>eLife</em> 6, e21856 (2017).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.7554/eLife.21856" target="_blank" rel="noopener">10.7554/eLife.21856</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.7554/eLife.21856" target="_blank" rel="noopener">10.7554/eLife.21856</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · CUT&amp;Tag</span>
+    <span class="ref-author">Kaya-Okur HS, Wu SJ, Codomo CA, et al.</span>
+    <span class="ref-title"> CUT&amp;Tag for efficient epigenomic profiling of small samples and single cells. </span>
+    <em>Nature Communications</em> 10, 1930 (2019).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41467-019-09982-5" target="_blank" rel="noopener">10.1038/s41467-019-09982-5</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41467-019-09982-5" target="_blank" rel="noopener">10.1038/s41467-019-09982-5</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · ChIPseeker</span>
+    <span class="ref-author">Yu G, Wang LG, He QY.</span>
+    <span class="ref-title"> ChIPseeker: an R/Bioconductor package for ChIP peak annotation, comparison and visualization. </span>
+    <em>Bioinformatics</em> 31(14):2382–2383 (2015).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/bioinformatics/btv145" target="_blank" rel="noopener">10.1093/bioinformatics/btv145</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/bioinformatics/btv145" target="_blank" rel="noopener">10.1093/bioinformatics/btv145</a></span></span>
+  </li>
+</ul>
+
+<h3 data-zh="3D 基因組 (Hi-C / Micro-C)" data-en="3D genome (Hi-C / Micro-C)">3D 基因組</h3>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · Hi-C 原始</span>
+    <span class="ref-author">Lieberman-Aiden E, van Berkum NL, Williams L, et al.</span>
+    <span class="ref-title"> Comprehensive Mapping of Long-Range Interactions Reveals Folding Principles of the Human Genome. </span>
+    <em>Science</em> 326(5950):289–293 (2009).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1126/science.1181369" target="_blank" rel="noopener">10.1126/science.1181369</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1126/science.1181369" target="_blank" rel="noopener">10.1126/science.1181369</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Cooltools / cooler</span>
+    <span class="ref-author">Open2C, Abdennur N, Mirny LA.</span>
+    <span class="ref-title"> Cooler: scalable storage for Hi-C data and other genomically labeled arrays. </span>
+    <em>Bioinformatics</em> 36(1):311–316 (2020).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/bioinformatics/btz540" target="_blank" rel="noopener">10.1093/bioinformatics/btz540</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/bioinformatics/btz540" target="_blank" rel="noopener">10.1093/bioinformatics/btz540</a></span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 5: Proteomics ===================== -->
+<section class="section section-anchor" id="proteomics">
+<div class="section-label">Step 5</div>
+<h2>🧪 <span data-zh="蛋白質體學" data-en="Proteomics">蛋白質體學</span></h2>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · MaxQuant</span>
+    <span class="ref-author">Cox J, Mann M.</span>
+    <span class="ref-title"> MaxQuant enables high peptide identification rates, individualized p.p.b.-range mass accuracies and proteome-wide protein quantification. </span>
+    <em>Nature Biotechnology</em> 26, 1367–1372 (2008).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nbt.1511" target="_blank" rel="noopener">10.1038/nbt.1511</a> · 站點 <a href="https://www.maxquant.org/" target="_blank" rel="noopener">maxquant.org</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nbt.1511" target="_blank" rel="noopener">10.1038/nbt.1511</a> · site <a href="https://www.maxquant.org/" target="_blank" rel="noopener">maxquant.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Perseus</span>
+    <span class="ref-author">Tyanova S, Temu T, Sinitcyn P, et al.</span>
+    <span class="ref-title"> The Perseus computational platform for comprehensive analysis of (prote)omics data. </span>
+    <em>Nature Methods</em> 13, 731–740 (2016).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nmeth.3901" target="_blank" rel="noopener">10.1038/nmeth.3901</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nmeth.3901" target="_blank" rel="noopener">10.1038/nmeth.3901</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · DIA-NN</span>
+    <span class="ref-author">Demichev V, Messner CB, Vernardis SI, Lilley KS, Ralser M.</span>
+    <span class="ref-title"> DIA-NN: neural networks and interference correction enable deep proteome coverage in high throughput. </span>
+    <em>Nature Methods</em> 17, 41–44 (2020).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41592-019-0638-x" target="_blank" rel="noopener">10.1038/s41592-019-0638-x</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41592-019-0638-x" target="_blank" rel="noopener">10.1038/s41592-019-0638-x</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · FragPipe / MSFragger</span>
+    <span class="ref-author">Kong AT, Leprevost FV, Avtonomov DM, Mellacheruvu D, Nesvizhskii AI.</span>
+    <span class="ref-title"> MSFragger: ultrafast and comprehensive peptide identification in mass spectrometry-based proteomics. </span>
+    <em>Nature Methods</em> 14, 513–520 (2017).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nmeth.4256" target="_blank" rel="noopener">10.1038/nmeth.4256</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nmeth.4256" target="_blank" rel="noopener">10.1038/nmeth.4256</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · DEP (R)</span>
+    <span class="ref-author">Zhang X, Smits AH, van Tilburg GBA, Ovaa H, Huber W, Vermeulen M.</span>
+    <span class="ref-title"> Proteome-wide identification of ubiquitin interactions using UbIA-MS. </span>
+    <em>Nature Protocols</em> 13, 530–550 (2018).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nprot.2017.147" target="_blank" rel="noopener">10.1038/nprot.2017.147</a> · DEP Bioconductor <a href="https://bioconductor.org/packages/release/bioc/html/DEP.html" target="_blank" rel="noopener">DEP</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nprot.2017.147" target="_blank" rel="noopener">10.1038/nprot.2017.147</a> · DEP on Bioconductor <a href="https://bioconductor.org/packages/release/bioc/html/DEP.html" target="_blank" rel="noopener">DEP</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · CITE-seq</span>
+    <span class="ref-author">Stoeckius M, Hafemeister C, Stephenson W, et al.</span>
+    <span class="ref-title"> Simultaneous epitope and transcriptome measurement in single cells. </span>
+    <em>Nature Methods</em> 14, 865–868 (2017).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nmeth.4380" target="_blank" rel="noopener">10.1038/nmeth.4380</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nmeth.4380" target="_blank" rel="noopener">10.1038/nmeth.4380</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Olink PEA</span>
+    <span class="ref-author">Assarsson E, Lundberg M, Holmquist G, et al.</span>
+    <span class="ref-title"> Homogenous 96-Plex PEA Immunoassay Exhibiting High Sensitivity, Specificity, and Excellent Scalability. </span>
+    <em>PLoS ONE</em> 9(4):e95192 (2014).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1371/journal.pone.0095192" target="_blank" rel="noopener">10.1371/journal.pone.0095192</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1371/journal.pone.0095192" target="_blank" rel="noopener">10.1371/journal.pone.0095192</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · UK Biobank pQTL</span>
+    <span class="ref-author">Sun BB, Chiou J, Traylor M, et al.</span>
+    <span class="ref-title"> Plasma proteomic associations with genetics and health in the UK Biobank. </span>
+    <em>Nature</em> 622, 329–338 (2023).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41586-023-06592-6" target="_blank" rel="noopener">10.1038/s41586-023-06592-6</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41586-023-06592-6" target="_blank" rel="noopener">10.1038/s41586-023-06592-6</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · SCoPE2 single-cell proteomics</span>
+    <span class="ref-author">Specht H, Emmott E, Petelski AA, et al.</span>
+    <span class="ref-title"> Single-cell proteomic and transcriptomic analysis of macrophage heterogeneity using SCoPE2. </span>
+    <em>Genome Biology</em> 22, 50 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/s13059-021-02267-5" target="_blank" rel="noopener">10.1186/s13059-021-02267-5</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/s13059-021-02267-5" target="_blank" rel="noopener">10.1186/s13059-021-02267-5</a></span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 6: Metabolomics ===================== -->
+<section class="section section-anchor" id="metabolomics">
+<div class="section-label">Step 6</div>
+<h2>⚗️ <span data-zh="代謝體學" data-en="Metabolomics">代謝體學</span></h2>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · XCMS</span>
+    <span class="ref-author">Smith CA, Want EJ, O'Maille G, Abagyan R, Siuzdak G.</span>
+    <span class="ref-title"> XCMS: processing mass spectrometry data for metabolite profiling using nonlinear peak alignment, matching, and identification. </span>
+    <em>Analytical Chemistry</em> 78(3):779–787 (2006).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1021/ac051437y" target="_blank" rel="noopener">10.1021/ac051437y</a> · Bioconductor <a href="https://bioconductor.org/packages/release/bioc/html/xcms.html" target="_blank" rel="noopener">xcms</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1021/ac051437y" target="_blank" rel="noopener">10.1021/ac051437y</a> · Bioconductor <a href="https://bioconductor.org/packages/release/bioc/html/xcms.html" target="_blank" rel="noopener">xcms</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · MetaboAnalyst 5.0</span>
+    <span class="ref-author">Pang Z, Chong J, Zhou G, et al.</span>
+    <span class="ref-title"> MetaboAnalyst 5.0: narrowing the gap between raw spectra and functional insights. </span>
+    <em>Nucleic Acids Research</em> 49(W1):W388–W396 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/nar/gkab382" target="_blank" rel="noopener">10.1093/nar/gkab382</a> · 站點 <a href="https://www.metaboanalyst.ca/" target="_blank" rel="noopener">metaboanalyst.ca</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/nar/gkab382" target="_blank" rel="noopener">10.1093/nar/gkab382</a> · site <a href="https://www.metaboanalyst.ca/" target="_blank" rel="noopener">metaboanalyst.ca</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · GNPS</span>
+    <span class="ref-author">Wang M, Carver JJ, Phelan VV, et al.</span>
+    <span class="ref-title"> Sharing and community curation of mass spectrometry data with Global Natural Products Social Molecular Networking. </span>
+    <em>Nature Biotechnology</em> 34, 828–837 (2016).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nbt.3597" target="_blank" rel="noopener">10.1038/nbt.3597</a> · 站點 <a href="https://gnps.ucsd.edu/" target="_blank" rel="noopener">gnps.ucsd.edu</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nbt.3597" target="_blank" rel="noopener">10.1038/nbt.3597</a> · site <a href="https://gnps.ucsd.edu/" target="_blank" rel="noopener">gnps.ucsd.edu</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · mummichog (untargeted pathway)</span>
+    <span class="ref-author">Li S, Park Y, Duraisingham S, et al.</span>
+    <span class="ref-title"> Predicting Network Activity from High Throughput Metabolomics. </span>
+    <em>PLoS Computational Biology</em> 9(7):e1003123 (2013).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1371/journal.pcbi.1003123" target="_blank" rel="noopener">10.1371/journal.pcbi.1003123</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1371/journal.pcbi.1003123" target="_blank" rel="noopener">10.1371/journal.pcbi.1003123</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · HMDB 5.0</span>
+    <span class="ref-author">Wishart DS, Guo A, Oler E, et al.</span>
+    <span class="ref-title"> HMDB 5.0: the Human Metabolome Database for 2022. </span>
+    <em>Nucleic Acids Research</em> 50(D1):D622–D631 (2022).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/nar/gkab1062" target="_blank" rel="noopener">10.1093/nar/gkab1062</a> · 站點 <a href="https://hmdb.ca/" target="_blank" rel="noopener">hmdb.ca</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/nar/gkab1062" target="_blank" rel="noopener">10.1093/nar/gkab1062</a> · site <a href="https://hmdb.ca/" target="_blank" rel="noopener">hmdb.ca</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · MS2DeepScore</span>
+    <span class="ref-author">Huber F, van der Burg S, van der Hooft JJJ, Ridder L.</span>
+    <span class="ref-title"> MS2DeepScore: a novel deep learning similarity measure to compare tandem mass spectra. </span>
+    <em>Journal of Cheminformatics</em> 13, 84 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/s13321-021-00558-4" target="_blank" rel="noopener">10.1186/s13321-021-00558-4</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/s13321-021-00558-4" target="_blank" rel="noopener">10.1186/s13321-021-00558-4</a></span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 7: Microbiome ===================== -->
+<section class="section section-anchor" id="microbiome">
+<div class="section-label">Step 7</div>
+<h2>🦠 <span data-zh="微生物體學" data-en="Microbiome">微生物體學</span></h2>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · QIIME 2</span>
+    <span class="ref-author">Bolyen E, Rideout JR, Dillon MR, et al.</span>
+    <span class="ref-title"> Reproducible, interactive, scalable and extensible microbiome data science using QIIME 2. </span>
+    <em>Nature Biotechnology</em> 37, 852–857 (2019).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41587-019-0209-9" target="_blank" rel="noopener">10.1038/s41587-019-0209-9</a> · 站點 <a href="https://qiime2.org/" target="_blank" rel="noopener">qiime2.org</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41587-019-0209-9" target="_blank" rel="noopener">10.1038/s41587-019-0209-9</a> · site <a href="https://qiime2.org/" target="_blank" rel="noopener">qiime2.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · DADA2</span>
+    <span class="ref-author">Callahan BJ, McMurdie PJ, Rosen MJ, Han AW, Johnson AJA, Holmes SP.</span>
+    <span class="ref-title"> DADA2: High-resolution sample inference from Illumina amplicon data. </span>
+    <em>Nature Methods</em> 13, 581–583 (2016).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nmeth.3869" target="_blank" rel="noopener">10.1038/nmeth.3869</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nmeth.3869" target="_blank" rel="noopener">10.1038/nmeth.3869</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Kraken 2</span>
+    <span class="ref-author">Wood DE, Lu J, Langmead B.</span>
+    <span class="ref-title"> Improved metagenomic analysis with Kraken 2. </span>
+    <em>Genome Biology</em> 20, 257 (2019).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/s13059-019-1891-0" target="_blank" rel="noopener">10.1186/s13059-019-1891-0</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/s13059-019-1891-0" target="_blank" rel="noopener">10.1186/s13059-019-1891-0</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · bioBakery 3 (MetaPhlAn / HUMAnN)</span>
+    <span class="ref-author">Beghini F, McIver LJ, Blanco-Míguez A, et al.</span>
+    <span class="ref-title"> Integrating taxonomic, functional, and strain-level profiling of diverse microbial communities with bioBakery 3. </span>
+    <em>eLife</em> 10, e65088 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.7554/eLife.65088" target="_blank" rel="noopener">10.7554/eLife.65088</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.7554/eLife.65088" target="_blank" rel="noopener">10.7554/eLife.65088</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · phyloseq</span>
+    <span class="ref-author">McMurdie PJ, Holmes S.</span>
+    <span class="ref-title"> phyloseq: An R Package for Reproducible Interactive Analysis and Graphics of Microbiome Census Data. </span>
+    <em>PLoS ONE</em> 8(4):e61217 (2013).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1371/journal.pone.0061217" target="_blank" rel="noopener">10.1371/journal.pone.0061217</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1371/journal.pone.0061217" target="_blank" rel="noopener">10.1371/journal.pone.0061217</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · ALDEx2 (compositional)</span>
+    <span class="ref-author">Fernandes AD, Reid JN, Macklaim JM, McMurrough TA, Edgell DR, Gloor GB.</span>
+    <span class="ref-title"> Unifying the analysis of high-throughput sequencing datasets: characterizing RNA-seq, 16S rRNA gene sequencing and selective growth experiments by compositional data analysis. </span>
+    <em>Microbiome</em> 2, 15 (2014).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/2049-2618-2-15" target="_blank" rel="noopener">10.1186/2049-2618-2-15</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/2049-2618-2-15" target="_blank" rel="noopener">10.1186/2049-2618-2-15</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · ANCOM-BC</span>
+    <span class="ref-author">Lin H, Peddada SD.</span>
+    <span class="ref-title"> Analysis of compositions of microbiomes with bias correction. </span>
+    <em>Nature Communications</em> 11, 3514 (2020).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41467-020-17041-7" target="_blank" rel="noopener">10.1038/s41467-020-17041-7</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41467-020-17041-7" target="_blank" rel="noopener">10.1038/s41467-020-17041-7</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · MMVEC (microbe-metabolite pairing)</span>
+    <span class="ref-author">Morton JT, Aksenov AA, Nothias LF, et al.</span>
+    <span class="ref-title"> Learning representations of microbe–metabolite interactions. </span>
+    <em>Nature Methods</em> 16, 1306–1314 (2019).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41592-019-0616-3" target="_blank" rel="noopener">10.1038/s41592-019-0616-3</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41592-019-0616-3" target="_blank" rel="noopener">10.1038/s41592-019-0616-3</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag bestp">⭐ REVIEW</span>
+    <span class="ref-author">Gloor GB, Macklaim JM, Pawlowsky-Glahn V, Egozcue JJ.</span>
+    <span class="ref-title"> Microbiome Datasets Are Compositional: And This Is Not Optional. </span>
+    <em>Frontiers in Microbiology</em> 8, 2224 (2017).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.3389/fmicb.2017.02224" target="_blank" rel="noopener">10.3389/fmicb.2017.02224</a> · 解釋為何不能用 Pearson</span><span data-lang="en">DOI: <a href="https://doi.org/10.3389/fmicb.2017.02224" target="_blank" rel="noopener">10.3389/fmicb.2017.02224</a> · explains why Pearson correlation should not be used on compositional data</span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 8: Spatial Omics ===================== -->
+<section class="section section-anchor" id="spatial">
+<div class="section-label">Step 8</div>
+<h2>🗺️ <span data-zh="空間多體學" data-en="Spatial Omics">空間多體學</span></h2>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · Spatial Transcriptomics 原型</span>
+    <span class="ref-author">Ståhl PL, Salmén F, Vickovic S, et al.</span>
+    <span class="ref-title"> Visualization and analysis of gene expression in tissue sections by spatial transcriptomics. </span>
+    <em>Science</em> 353(6294):78–82 (2016).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1126/science.aaf2403" target="_blank" rel="noopener">10.1126/science.aaf2403</a> · 10X Visium 的學術前身</span><span data-lang="en">DOI: <a href="https://doi.org/10.1126/science.aaf2403" target="_blank" rel="noopener">10.1126/science.aaf2403</a> · academic precursor to 10X Visium</span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Slide-seq V2</span>
+    <span class="ref-author">Stickels RR, Murray E, Kumar P, et al.</span>
+    <span class="ref-title"> Highly sensitive spatial transcriptomics at near-cellular resolution with Slide-seqV2. </span>
+    <em>Nature Biotechnology</em> 39, 313–319 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41587-020-0739-1" target="_blank" rel="noopener">10.1038/s41587-020-0739-1</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41587-020-0739-1" target="_blank" rel="noopener">10.1038/s41587-020-0739-1</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Stereo-seq</span>
+    <span class="ref-author">Chen A, Liao S, Cheng M, et al.</span>
+    <span class="ref-title"> Spatiotemporal transcriptomic atlas of mouse organogenesis using DNA nanoball-patterned arrays. </span>
+    <em>Cell</em> 185(10):1777–1792.e21 (2022).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1016/j.cell.2022.04.003" target="_blank" rel="noopener">10.1016/j.cell.2022.04.003</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1016/j.cell.2022.04.003" target="_blank" rel="noopener">10.1016/j.cell.2022.04.003</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · MERFISH</span>
+    <span class="ref-author">Chen KH, Boettiger AN, Moffitt JR, Wang S, Zhuang X.</span>
+    <span class="ref-title"> Spatially resolved, highly multiplexed RNA profiling in single cells. </span>
+    <em>Science</em> 348(6233):aaa6090 (2015).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1126/science.aaa6090" target="_blank" rel="noopener">10.1126/science.aaa6090</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1126/science.aaa6090" target="_blank" rel="noopener">10.1126/science.aaa6090</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Xenium</span>
+    <span class="ref-author">Janesick A, Shelansky R, Gottscho AD, et al.</span>
+    <span class="ref-title"> High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis. </span>
+    <em>Nature Communications</em> 14, 8353 (2023).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41467-023-43458-x" target="_blank" rel="noopener">10.1038/s41467-023-43458-x</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41467-023-43458-x" target="_blank" rel="noopener">10.1038/s41467-023-43458-x</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag bench">BENCH · 平台比較 2025</span>
+    <span class="ref-author">Cook DP, Jensen KB, Wise K, et al.</span>
+    <span class="ref-title"> A practical guide for choosing an optimal spatial transcriptomics technology from seven major commercially available options. </span>
+    <em>BMC Genomics</em> 26, 144 (2025).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/s12864-025-11235-3" target="_blank" rel="noopener">10.1186/s12864-025-11235-3</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/s12864-025-11235-3" target="_blank" rel="noopener">10.1186/s12864-025-11235-3</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · cell2location</span>
+    <span class="ref-author">Kleshchevnikov V, Shmatko A, Dann E, et al.</span>
+    <span class="ref-title"> Cell2location maps fine-grained cell types in spatial transcriptomics. </span>
+    <em>Nature Biotechnology</em> 40, 661–671 (2022).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41587-021-01139-4" target="_blank" rel="noopener">10.1038/s41587-021-01139-4</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41587-021-01139-4" target="_blank" rel="noopener">10.1038/s41587-021-01139-4</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · RCTD</span>
+    <span class="ref-author">Cable DM, Murray E, Zou LS, et al.</span>
+    <span class="ref-title"> Robust decomposition of cell type mixtures in spatial transcriptomics. </span>
+    <em>Nature Biotechnology</em> 40, 517–526 (2022).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41587-021-00830-w" target="_blank" rel="noopener">10.1038/s41587-021-00830-w</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41587-021-00830-w" target="_blank" rel="noopener">10.1038/s41587-021-00830-w</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · BayesSpace</span>
+    <span class="ref-author">Zhao E, Stone MR, Ren X, et al.</span>
+    <span class="ref-title"> Spatial transcriptomics at subspot resolution with BayesSpace. </span>
+    <em>Nature Biotechnology</em> 39, 1375–1384 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41587-021-00935-2" target="_blank" rel="noopener">10.1038/s41587-021-00935-2</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41587-021-00935-2" target="_blank" rel="noopener">10.1038/s41587-021-00935-2</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · SpaGCN</span>
+    <span class="ref-author">Hu J, Li X, Coleman K, et al.</span>
+    <span class="ref-title"> SpaGCN: Integrating gene expression, spatial location and histology to identify spatial domains and spatially variable genes by graph convolutional network. </span>
+    <em>Nature Methods</em> 18, 1342–1351 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41592-021-01255-8" target="_blank" rel="noopener">10.1038/s41592-021-01255-8</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41592-021-01255-8" target="_blank" rel="noopener">10.1038/s41592-021-01255-8</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Squidpy</span>
+    <span class="ref-author">Palla G, Spitzer H, Klein M, et al.</span>
+    <span class="ref-title"> Squidpy: a scalable framework for spatial omics analysis. </span>
+    <em>Nature Methods</em> 19, 171–178 (2022).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41592-021-01358-2" target="_blank" rel="noopener">10.1038/s41592-021-01358-2</a> · 文件 <a href="https://squidpy.readthedocs.io/" target="_blank" rel="noopener">squidpy.readthedocs.io</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41592-021-01358-2" target="_blank" rel="noopener">10.1038/s41592-021-01358-2</a> · docs <a href="https://squidpy.readthedocs.io/" target="_blank" rel="noopener">squidpy.readthedocs.io</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · SpatialDE</span>
+    <span class="ref-author">Svensson V, Teichmann SA, Stegle O.</span>
+    <span class="ref-title"> SpatialDE: identification of spatially variable genes. </span>
+    <em>Nature Methods</em> 15, 343–346 (2018).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nmeth.4636" target="_blank" rel="noopener">10.1038/nmeth.4636</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nmeth.4636" target="_blank" rel="noopener">10.1038/nmeth.4636</a></span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 9: Single-cell Multi-omics ===================== -->
+<section class="section section-anchor" id="sc-multi">
+<div class="section-label">Step 9</div>
+<h2>🔬 <span data-zh="單細胞多體學" data-en="Single-cell Multi-omics">單細胞多體學</span></h2>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · CITE-seq</span>
+    <span class="ref-author">Stoeckius M, Hafemeister C, Stephenson W, et al.</span>
+    <span class="ref-title"> Simultaneous epitope and transcriptome measurement in single cells. </span>
+    <em>Nature Methods</em> 14, 865–868 (2017).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nmeth.4380" target="_blank" rel="noopener">10.1038/nmeth.4380</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nmeth.4380" target="_blank" rel="noopener">10.1038/nmeth.4380</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · sci-CAR (RNA + ATAC)</span>
+    <span class="ref-author">Cao J, Cusanovich DA, Ramani V, et al.</span>
+    <span class="ref-title"> Joint profiling of chromatin accessibility and gene expression in thousands of single cells. </span>
+    <em>Science</em> 361(6409):1380–1385 (2018).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1126/science.aau0730" target="_blank" rel="noopener">10.1126/science.aau0730</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1126/science.aau0730" target="_blank" rel="noopener">10.1126/science.aau0730</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · SHARE-seq</span>
+    <span class="ref-author">Ma S, Zhang B, LaFave LM, et al.</span>
+    <span class="ref-title"> Chromatin Potential Identified by Shared Single-Cell Profiling of RNA and Chromatin. </span>
+    <em>Cell</em> 183(4):1103–1116.e20 (2020).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1016/j.cell.2020.09.056" target="_blank" rel="noopener">10.1016/j.cell.2020.09.056</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1016/j.cell.2020.09.056" target="_blank" rel="noopener">10.1016/j.cell.2020.09.056</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · scNMT-seq (tri-omics)</span>
+    <span class="ref-author">Clark SJ, Argelaguet R, Kapourani CA, et al.</span>
+    <span class="ref-title"> scNMT-seq enables joint profiling of chromatin accessibility, DNA methylation and transcription in single cells. </span>
+    <em>Nature Communications</em> 9, 781 (2018).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41467-018-03149-4" target="_blank" rel="noopener">10.1038/s41467-018-03149-4</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41467-018-03149-4" target="_blank" rel="noopener">10.1038/s41467-018-03149-4</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Seurat WNN (v4)</span>
+    <span class="ref-author">Hao Y, Hao S, Andersen-Nissen E, et al.</span>
+    <span class="ref-title"> Integrated analysis of multimodal single-cell data. </span>
+    <em>Cell</em> 184(13):3573–3587.e29 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1016/j.cell.2021.04.048" target="_blank" rel="noopener">10.1016/j.cell.2021.04.048</a> · 教學中模擬器的演算法原型</span><span data-lang="en">DOI: <a href="https://doi.org/10.1016/j.cell.2021.04.048" target="_blank" rel="noopener">10.1016/j.cell.2021.04.048</a> · algorithmic basis of the tutorial's simulator</span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · totalVI</span>
+    <span class="ref-author">Gayoso A, Steier Z, Lopez R, et al.</span>
+    <span class="ref-title"> Joint probabilistic modeling of single-cell multi-omic data with totalVI. </span>
+    <em>Nature Methods</em> 18, 272–282 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41592-020-01050-x" target="_blank" rel="noopener">10.1038/s41592-020-01050-x</a> · 框架 <a href="https://scvi-tools.org/" target="_blank" rel="noopener">scvi-tools.org</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41592-020-01050-x" target="_blank" rel="noopener">10.1038/s41592-020-01050-x</a> · framework <a href="https://scvi-tools.org/" target="_blank" rel="noopener">scvi-tools.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · MultiVI</span>
+    <span class="ref-author">Ashuach T, Gabitto MI, Koodli RV, Saldi GA, Jordan MI, Yosef N.</span>
+    <span class="ref-title"> MultiVI: deep generative model for the integration of multimodal data. </span>
+    <em>Nature Methods</em> 20, 1222–1231 (2023).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41592-023-01909-9" target="_blank" rel="noopener">10.1038/s41592-023-01909-9</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41592-023-01909-9" target="_blank" rel="noopener">10.1038/s41592-023-01909-9</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · scGLUE</span>
+    <span class="ref-author">Cao ZJ, Gao G.</span>
+    <span class="ref-title"> Multi-omics single-cell data integration and regulatory inference with graph-linked embedding. </span>
+    <em>Nature Biotechnology</em> 40, 1458–1466 (2022).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41587-022-01284-4" target="_blank" rel="noopener">10.1038/s41587-022-01284-4</a> · 文件 <a href="https://scglue.readthedocs.io/" target="_blank" rel="noopener">scglue.readthedocs.io</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41587-022-01284-4" target="_blank" rel="noopener">10.1038/s41587-022-01284-4</a> · docs <a href="https://scglue.readthedocs.io/" target="_blank" rel="noopener">scglue.readthedocs.io</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · SCENIC+</span>
+    <span class="ref-author">Bravo González-Blas C, De Winter S, Hulselmans G, et al.</span>
+    <span class="ref-title"> SCENIC+: single-cell multiomic inference of enhancers and gene regulatory networks. </span>
+    <em>Nature Methods</em> 20, 1355–1367 (2023).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41592-023-01938-4" target="_blank" rel="noopener">10.1038/s41592-023-01938-4</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41592-023-01938-4" target="_blank" rel="noopener">10.1038/s41592-023-01938-4</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag bench">BENCH · 單細胞多模態整合大評比</span>
+    <span class="ref-author">Hu Y, Wan S, Luo Y, et al.</span>
+    <span class="ref-title"> Benchmarking algorithms for single-cell multi-omics prediction and integration. </span>
+    <em>Nature Methods</em> 21, 2182–2194 (2024).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41592-024-02429-w" target="_blank" rel="noopener">10.1038/s41592-024-02429-w</a> · totalVI / scArches 在預測蛋白上勝出</span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41592-024-02429-w" target="_blank" rel="noopener">10.1038/s41592-024-02429-w</a> · totalVI / scArches win on protein prediction</span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 10: Integration Methods ===================== -->
+<section class="section section-anchor" id="integration">
+<div class="section-label">Step 10</div>
+<h2>🔗 <span data-zh="整合方法：Early / Intermediate / Late" data-en="Integration: early / intermediate / late">整合方法</span></h2>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · MOFA (v1)</span>
+    <span class="ref-author">Argelaguet R, Velten B, Arnol D, et al.</span>
+    <span class="ref-title"> Multi-Omics Factor Analysis—a framework for unsupervised integration of multi-omics data sets. </span>
+    <em>Molecular Systems Biology</em> 14, e8124 (2018).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.15252/msb.20178124" target="_blank" rel="noopener">10.15252/msb.20178124</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.15252/msb.20178124" target="_blank" rel="noopener">10.15252/msb.20178124</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · MOFA+</span>
+    <span class="ref-author">Argelaguet R, Arnol D, Bredikhin D, et al.</span>
+    <span class="ref-title"> MOFA+: a statistical framework for comprehensive integration of multi-modal single-cell data. </span>
+    <em>Genome Biology</em> 21, 111 (2020).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/s13059-020-02015-1" target="_blank" rel="noopener">10.1186/s13059-020-02015-1</a> · 文件 <a href="https://biofam.github.io/MOFA2/" target="_blank" rel="noopener">biofam.github.io/MOFA2</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/s13059-020-02015-1" target="_blank" rel="noopener">10.1186/s13059-020-02015-1</a> · docs <a href="https://biofam.github.io/MOFA2/" target="_blank" rel="noopener">biofam.github.io/MOFA2</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · mixOmics</span>
+    <span class="ref-author">Rohart F, Gautier B, Singh A, Lê Cao KA.</span>
+    <span class="ref-title"> mixOmics: An R package for 'omics feature selection and multiple data integration. </span>
+    <em>PLoS Computational Biology</em> 13(11):e1005752 (2017).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1371/journal.pcbi.1005752" target="_blank" rel="noopener">10.1371/journal.pcbi.1005752</a> · 站點 <a href="https://mixomics.org/" target="_blank" rel="noopener">mixomics.org</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1371/journal.pcbi.1005752" target="_blank" rel="noopener">10.1371/journal.pcbi.1005752</a> · site <a href="https://mixomics.org/" target="_blank" rel="noopener">mixomics.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · DIABLO</span>
+    <span class="ref-author">Singh A, Shannon CP, Gautier B, et al.</span>
+    <span class="ref-title"> DIABLO: an integrative approach for identifying key molecular drivers from multi-omics assays. </span>
+    <em>Bioinformatics</em> 35(17):3055–3062 (2019).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/bioinformatics/bty1054" target="_blank" rel="noopener">10.1093/bioinformatics/bty1054</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/bioinformatics/bty1054" target="_blank" rel="noopener">10.1093/bioinformatics/bty1054</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · iCluster+</span>
+    <span class="ref-author">Mo Q, Wang S, Seshan VE, et al.</span>
+    <span class="ref-title"> Pattern discovery and cancer gene identification in integrated cancer genomic data. </span>
+    <em>PNAS</em> 110(11):4245–4250 (2013).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1073/pnas.1208949110" target="_blank" rel="noopener">10.1073/pnas.1208949110</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1073/pnas.1208949110" target="_blank" rel="noopener">10.1073/pnas.1208949110</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · iClusterBayes</span>
+    <span class="ref-author">Mo Q, Shen R, Guo C, Vannucci M, Chan KS, Hilsenbeck SG.</span>
+    <span class="ref-title"> A fully Bayesian latent variable model for integrative clustering analysis of multi-type omics data. </span>
+    <em>Biostatistics</em> 19(1):71–86 (2018).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/biostatistics/kxx017" target="_blank" rel="noopener">10.1093/biostatistics/kxx017</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/biostatistics/kxx017" target="_blank" rel="noopener">10.1093/biostatistics/kxx017</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · SNF (Similarity Network Fusion)</span>
+    <span class="ref-author">Wang B, Mezlini AM, Demir F, et al.</span>
+    <span class="ref-title"> Similarity network fusion for aggregating data types on a genomic scale. </span>
+    <em>Nature Methods</em> 11, 333–337 (2014).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nmeth.2810" target="_blank" rel="noopener">10.1038/nmeth.2810</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nmeth.2810" target="_blank" rel="noopener">10.1038/nmeth.2810</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · JIVE</span>
+    <span class="ref-author">Lock EF, Hoadley KA, Marron JS, Nobel AB.</span>
+    <span class="ref-title"> Joint and individual variation explained (JIVE) for integrated analysis of multiple data types. </span>
+    <em>Annals of Applied Statistics</em> 7(1):523–542 (2013).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1214/12-AOAS597" target="_blank" rel="noopener">10.1214/12-AOAS597</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1214/12-AOAS597" target="_blank" rel="noopener">10.1214/12-AOAS597</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · LIGER / iNMF</span>
+    <span class="ref-author">Welch JD, Kozareva V, Ferreira A, Vanderburg C, Martin C, Macosko EZ.</span>
+    <span class="ref-title"> Single-Cell Multi-omic Integration Compares and Contrasts Features of Brain Cell Identity. </span>
+    <em>Cell</em> 177(7):1873–1887.e17 (2019).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1016/j.cell.2019.05.006" target="_blank" rel="noopener">10.1016/j.cell.2019.05.006</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1016/j.cell.2019.05.006" target="_blank" rel="noopener">10.1016/j.cell.2019.05.006</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag bench">BENCH · Cancer multi-omics 評比</span>
+    <span class="ref-author">Cantini L, Zakeri P, Hernandez C, et al.</span>
+    <span class="ref-title"> Benchmarking joint multi-omics dimensionality reduction approaches for the study of cancer. </span>
+    <em>Nature Communications</em> 12, 124 (2021).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41467-020-20430-7" target="_blank" rel="noopener">10.1038/s41467-020-20430-7</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41467-020-20430-7" target="_blank" rel="noopener">10.1038/s41467-020-20430-7</a></span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 11: Downstream ===================== -->
+<section class="section section-anchor" id="downstream">
+<div class="section-label">Step 11</div>
+<h2>📈 <span data-zh="下游分析、視覺化、因果推論" data-en="Downstream, visualization, causal inference">下游分析</span></h2>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · WGCNA</span>
+    <span class="ref-author">Langfelder P, Horvath S.</span>
+    <span class="ref-title"> WGCNA: an R package for weighted correlation network analysis. </span>
+    <em>BMC Bioinformatics</em> 9, 559 (2008).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1186/1471-2105-9-559" target="_blank" rel="noopener">10.1186/1471-2105-9-559</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1186/1471-2105-9-559" target="_blank" rel="noopener">10.1186/1471-2105-9-559</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Circos</span>
+    <span class="ref-author">Krzywinski M, Schein J, Birol I, et al.</span>
+    <span class="ref-title"> Circos: An information aesthetic for comparative genomics. </span>
+    <em>Genome Research</em> 19, 1639–1645 (2009).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1101/gr.092759.109" target="_blank" rel="noopener">10.1101/gr.092759.109</a> · R 套件 <code>circlize</code></span><span data-lang="en">DOI: <a href="https://doi.org/10.1101/gr.092759.109" target="_blank" rel="noopener">10.1101/gr.092759.109</a> · R package <code>circlize</code></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · ComplexHeatmap</span>
+    <span class="ref-author">Gu Z, Eils R, Schlesner M.</span>
+    <span class="ref-title"> Complex heatmaps reveal patterns and correlations in multidimensional genomic data. </span>
+    <em>Bioinformatics</em> 32(18):2847–2849 (2016).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/bioinformatics/btw313" target="_blank" rel="noopener">10.1093/bioinformatics/btw313</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/bioinformatics/btw313" target="_blank" rel="noopener">10.1093/bioinformatics/btw313</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · TwoSampleMR (MR-Base)</span>
+    <span class="ref-author">Hemani G, Zheng J, Elsworth B, et al.</span>
+    <span class="ref-title"> The MR-Base platform supports systematic causal inference across the human phenome. </span>
+    <em>eLife</em> 7, e34408 (2018).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.7554/eLife.34408" target="_blank" rel="noopener">10.7554/eLife.34408</a> · 站點 <a href="https://www.mrbase.org/" target="_blank" rel="noopener">mrbase.org</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.7554/eLife.34408" target="_blank" rel="noopener">10.7554/eLife.34408</a> · site <a href="https://www.mrbase.org/" target="_blank" rel="noopener">mrbase.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · SMR-HEIDI</span>
+    <span class="ref-author">Zhu Z, Zhang F, Hu H, et al.</span>
+    <span class="ref-title"> Integration of summary data from GWAS and eQTL studies predicts complex trait gene targets. </span>
+    <em>Nature Genetics</em> 48, 481–487 (2016).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/ng.3538" target="_blank" rel="noopener">10.1038/ng.3538</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/ng.3538" target="_blank" rel="noopener">10.1038/ng.3538</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · LIANA (cell-cell comm 共識)</span>
+    <span class="ref-author">Dimitrov D, Türei D, Garrido-Rodriguez M, et al.</span>
+    <span class="ref-title"> Comparison of methods and resources for cell-cell communication inference from single-cell RNA-Seq data. </span>
+    <em>Nature Communications</em> 13, 3224 (2022).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41467-022-30755-0" target="_blank" rel="noopener">10.1038/s41467-022-30755-0</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41467-022-30755-0" target="_blank" rel="noopener">10.1038/s41467-022-30755-0</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · CellOracle</span>
+    <span class="ref-author">Kamimoto K, Stringa B, Hoffmann CM, Jindal K, Solnica-Krezel L, Morris SA.</span>
+    <span class="ref-title"> Dissecting cell identity via network inference and in silico gene perturbation. </span>
+    <em>Nature</em> 614, 742–751 (2023).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41586-022-05688-9" target="_blank" rel="noopener">10.1038/s41586-022-05688-9</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41586-022-05688-9" target="_blank" rel="noopener">10.1038/s41586-022-05688-9</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · IMPaLA (joint pathway)</span>
+    <span class="ref-author">Kamburov A, Cavill R, Ebbels TMD, Herwig R, Keun HC.</span>
+    <span class="ref-title"> Integrated pathway-level analysis of transcriptomics and metabolomics data with IMPaLA. </span>
+    <em>Bioinformatics</em> 27(20):2917–2918 (2011).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1093/bioinformatics/btr499" target="_blank" rel="noopener">10.1093/bioinformatics/btr499</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1093/bioinformatics/btr499" target="_blank" rel="noopener">10.1093/bioinformatics/btr499</a></span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Step 12: Case Studies ===================== -->
+<section class="section section-anchor" id="cases">
+<div class="section-label">Step 12</div>
+<h2>📚 <span data-zh="實戰案例" data-en="Case Studies">實戰案例</span></h2>
+
+<h3 data-zh="TCGA Pan-Cancer Atlas" data-en="TCGA Pan-Cancer Atlas">TCGA Pan-Cancer</h3>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · TCGA Pan-Cancer 概覽</span>
+    <span class="ref-author">Weinstein JN, Collisson EA, Mills GB, et al. (TCGA Research Network)</span>
+    <span class="ref-title"> The Cancer Genome Atlas Pan-Cancer analysis project. </span>
+    <em>Nature Genetics</em> 45, 1113–1120 (2013).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/ng.2764" target="_blank" rel="noopener">10.1038/ng.2764</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/ng.2764" target="_blank" rel="noopener">10.1038/ng.2764</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Pan-Cancer multi-platform 分群</span>
+    <span class="ref-author">Hoadley KA, Yau C, Wolf DM, et al.</span>
+    <span class="ref-title"> Multiplatform Analysis of 12 Cancer Types Reveals Molecular Classification within and across Tissues of Origin. </span>
+    <em>Cell</em> 158(4):929–944 (2014).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1016/j.cell.2014.06.049" target="_blank" rel="noopener">10.1016/j.cell.2014.06.049</a> · 教學中提到「跨組織分子相似群」的原始來源</span><span data-lang="en">DOI: <a href="https://doi.org/10.1016/j.cell.2014.06.049" target="_blank" rel="noopener">10.1016/j.cell.2014.06.049</a> · original source for the tutorial's "cross-tissue molecular similarity clusters"</span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · 整合 cell-of-origin 圖譜 (33 種)</span>
+    <span class="ref-author">Hoadley KA, Yau C, Hinoue T, et al.</span>
+    <span class="ref-title"> Cell-of-Origin Patterns Dominate the Molecular Classification of 10,000 Tumors from 33 Types of Cancer. </span>
+    <em>Cell</em> 173(2):291–304.e6 (2018).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1016/j.cell.2018.03.022" target="_blank" rel="noopener">10.1016/j.cell.2018.03.022</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1016/j.cell.2018.03.022" target="_blank" rel="noopener">10.1016/j.cell.2018.03.022</a></span></span>
+  </li>
+</ul>
+
+<h3 data-zh="CPTAC 蛋白組整合" data-en="CPTAC proteo-genomics">CPTAC</h3>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · CPTAC 乳癌</span>
+    <span class="ref-author">Mertins P, Mani DR, Ruggles KV, et al.</span>
+    <span class="ref-title"> Proteogenomics connects somatic mutations to signalling in breast cancer. </span>
+    <em>Nature</em> 534, 55–62 (2016).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nature18003" target="_blank" rel="noopener">10.1038/nature18003</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nature18003" target="_blank" rel="noopener">10.1038/nature18003</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · CPTAC 大腸直腸癌</span>
+    <span class="ref-author">Zhang B, Wang J, Wang X, et al.</span>
+    <span class="ref-title"> Proteogenomic characterization of human colon and rectal cancer. </span>
+    <em>Nature</em> 513, 382–387 (2014).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/nature13438" target="_blank" rel="noopener">10.1038/nature13438</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/nature13438" target="_blank" rel="noopener">10.1038/nature13438</a></span></span>
+  </li>
+</ul>
+
+<h3 data-zh="IBDMDB / HMP2 微生物-宿主" data-en="IBDMDB / HMP2 microbiome-host">IBDMDB / HMP2</h3>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · HMP2 整體</span>
+    <span class="ref-author">Lloyd-Price J, Arze C, Ananthakrishnan AN, et al.</span>
+    <span class="ref-title"> Multi-omics of the gut microbial ecosystem in inflammatory bowel diseases. </span>
+    <em>Nature</em> 569, 655–662 (2019).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41586-019-1237-9" target="_blank" rel="noopener">10.1038/s41586-019-1237-9</a> · 站點 <a href="https://ibdmdb.org/" target="_blank" rel="noopener">ibdmdb.org</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41586-019-1237-9" target="_blank" rel="noopener">10.1038/s41586-019-1237-9</a> · site <a href="https://ibdmdb.org/" target="_blank" rel="noopener">ibdmdb.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · IBD 代謝體</span>
+    <span class="ref-author">Franzosa EA, Sirota-Madi A, Avila-Pacheco J, et al.</span>
+    <span class="ref-title"> Gut microbiome structure and metabolic activity in inflammatory bowel disease. </span>
+    <em>Nature Microbiology</em> 4, 293–305 (2019).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41564-018-0306-4" target="_blank" rel="noopener">10.1038/s41564-018-0306-4</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41564-018-0306-4" target="_blank" rel="noopener">10.1038/s41564-018-0306-4</a></span></span>
+  </li>
+</ul>
+
+<h3 data-zh="Human Cell Atlas" data-en="Human Cell Atlas">HCA</h3>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · HCA 願景</span>
+    <span class="ref-author">Regev A, Teichmann SA, Lander ES, et al.</span>
+    <span class="ref-title"> The Human Cell Atlas. </span>
+    <em>eLife</em> 6, e27041 (2017).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.7554/eLife.27041" target="_blank" rel="noopener">10.7554/eLife.27041</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.7554/eLife.27041" target="_blank" rel="noopener">10.7554/eLife.27041</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · Tabula Sapiens</span>
+    <span class="ref-author">The Tabula Sapiens Consortium.</span>
+    <span class="ref-title"> The Tabula Sapiens: A multiple-organ, single-cell transcriptomic atlas of humans. </span>
+    <em>Science</em> 376(6594):eabl4896 (2022).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1126/science.abl4896" target="_blank" rel="noopener">10.1126/science.abl4896</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1126/science.abl4896" target="_blank" rel="noopener">10.1126/science.abl4896</a></span></span>
+  </li>
+</ul>
+
+<h3 data-zh="阿茲海默症 (AD) 多體學" data-en="Alzheimer's multi-omics">AD 多體學</h3>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag paper">PAPER · ROSMAP 大腦 scRNA-seq</span>
+    <span class="ref-author">Mathys H, Davila-Velderrain J, Peng Z, et al.</span>
+    <span class="ref-title"> Single-cell transcriptomic analysis of Alzheimer's disease. </span>
+    <em>Nature</em> 570, 332–337 (2019).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41586-019-1195-2" target="_blank" rel="noopener">10.1038/s41586-019-1195-2</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41586-019-1195-2" target="_blank" rel="noopener">10.1038/s41586-019-1195-2</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · ROSMAP 多體學</span>
+    <span class="ref-author">Bennett DA, Buchman AS, Boyle PA, Barnes LL, Wilson RS, Schneider JA.</span>
+    <span class="ref-title"> Religious Orders Study and Rush Memory and Aging Project. </span>
+    <em>Journal of Alzheimer's Disease</em> 64(s1):S161–S189 (2018).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.3233/JAD-179939" target="_blank" rel="noopener">10.3233/JAD-179939</a> · 資料庫 <a href="https://www.synapse.org/" target="_blank" rel="noopener">synapse.org</a> (AMP-AD)</span><span data-lang="en">DOI: <a href="https://doi.org/10.3233/JAD-179939" target="_blank" rel="noopener">10.3233/JAD-179939</a> · data portal <a href="https://www.synapse.org/" target="_blank" rel="noopener">synapse.org</a> (AMP-AD)</span></span>
+  </li>
+  <li>
+    <span class="ref-tag paper">PAPER · AD GWAS</span>
+    <span class="ref-author">Bellenguez C, Küçükali F, Jansen IE, et al.</span>
+    <span class="ref-title"> New insights into the genetic etiology of Alzheimer's disease and related dementias. </span>
+    <em>Nature Genetics</em> 54, 412–436 (2022).
+    <span class="ref-meta"><span data-lang="zh">DOI: <a href="https://doi.org/10.1038/s41588-022-01024-z" target="_blank" rel="noopener">10.1038/s41588-022-01024-z</a></span><span data-lang="en">DOI: <a href="https://doi.org/10.1038/s41588-022-01024-z" target="_blank" rel="noopener">10.1038/s41588-022-01024-z</a></span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Databases ===================== -->
+<section class="section section-anchor" id="databases">
+<div class="section-label" data-zh="資料庫" data-en="DATABASES">資料庫</div>
+<h2>🗄️ <span data-zh="多體學資料庫與資源" data-en="Multi-omics Databases & Resources">多體學資料庫</span></h2>
+<ul class="ref-list">
+  <li>
+    <span class="ref-tag db">DB · TCGA / GDC</span>
+    <span class="ref-title" data-zh="NCI Genomic Data Commons — TCGA, TARGET, CPTAC 等公開資料。" data-en="NCI Genomic Data Commons — public data including TCGA, TARGET, CPTAC.">NCI Genomic Data Commons — TCGA, TARGET, CPTAC 等公開資料。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://portal.gdc.cancer.gov/" target="_blank" rel="noopener">portal.gdc.cancer.gov</a></span><span data-lang="en"><a href="https://portal.gdc.cancer.gov/" target="_blank" rel="noopener">portal.gdc.cancer.gov</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · CPTAC Portal</span>
+    <span class="ref-title" data-zh="CPTAC Proteomic Data Portal — 蛋白組、磷酸化、糖基化等深度資料。" data-en="CPTAC Proteomic Data Portal — deep proteomic, phosphoproteomic, and glycoproteomic datasets.">CPTAC Proteomic Data Portal — 蛋白組、磷酸化、糖基化等深度資料。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://proteomics.cancer.gov/programs/cptac" target="_blank" rel="noopener">proteomics.cancer.gov</a> · PDC <a href="https://pdc.cancer.gov/" target="_blank" rel="noopener">pdc.cancer.gov</a></span><span data-lang="en"><a href="https://proteomics.cancer.gov/programs/cptac" target="_blank" rel="noopener">proteomics.cancer.gov</a> · PDC <a href="https://pdc.cancer.gov/" target="_blank" rel="noopener">pdc.cancer.gov</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · GTEx (eQTL/sQTL)</span>
+    <span class="ref-title" data-zh="Genotype-Tissue Expression — 跨組織 eQTL 與表達圖譜。" data-en="Genotype-Tissue Expression — cross-tissue eQTL and expression atlas.">Genotype-Tissue Expression — 跨組織 eQTL 與表達圖譜。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://gtexportal.org/" target="_blank" rel="noopener">gtexportal.org</a></span><span data-lang="en"><a href="https://gtexportal.org/" target="_blank" rel="noopener">gtexportal.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · UK Biobank</span>
+    <span class="ref-title" data-zh="大規模族群資料：基因組 + 蛋白組 (Olink) + 臨床。" data-en="Large-scale population cohort: genome + proteome (Olink) + clinical data.">大規模族群資料：基因組 + 蛋白組 (Olink) + 臨床。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://www.ukbiobank.ac.uk/" target="_blank" rel="noopener">ukbiobank.ac.uk</a></span><span data-lang="en"><a href="https://www.ukbiobank.ac.uk/" target="_blank" rel="noopener">ukbiobank.ac.uk</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · gnomAD</span>
+    <span class="ref-title" data-zh="Genome Aggregation Database — 族群變異頻率參考。" data-en="Genome Aggregation Database — reference for population variant frequencies.">Genome Aggregation Database — 族群變異頻率參考。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomad.broadinstitute.org</a></span><span data-lang="en"><a href="https://gnomad.broadinstitute.org/" target="_blank" rel="noopener">gnomad.broadinstitute.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · ENCODE</span>
+    <span class="ref-title" data-zh="Encyclopedia of DNA Elements — ChIP-seq、ATAC-seq、Hi-C 等表觀資料。" data-en="Encyclopedia of DNA Elements — epigenomic data including ChIP-seq, ATAC-seq, and Hi-C.">Encyclopedia of DNA Elements — ChIP-seq、ATAC-seq、Hi-C 等表觀資料。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://www.encodeproject.org/" target="_blank" rel="noopener">encodeproject.org</a></span><span data-lang="en"><a href="https://www.encodeproject.org/" target="_blank" rel="noopener">encodeproject.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · KEGG / Reactome</span>
+    <span class="ref-title" data-zh="代謝/訊號通路資料庫 — 富集分析的核心參考。" data-en="Metabolic and signaling pathway databases — core reference for enrichment analysis.">代謝/訊號通路資料庫 — 富集分析的核心參考。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://www.genome.jp/kegg/" target="_blank" rel="noopener">genome.jp/kegg</a> · <a href="https://reactome.org/" target="_blank" rel="noopener">reactome.org</a></span><span data-lang="en"><a href="https://www.genome.jp/kegg/" target="_blank" rel="noopener">genome.jp/kegg</a> · <a href="https://reactome.org/" target="_blank" rel="noopener">reactome.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · HMDB</span>
+    <span class="ref-title" data-zh="Human Metabolome Database — 代謝物參考譜庫。" data-en="Human Metabolome Database — reference spectral library for metabolites.">Human Metabolome Database — 代謝物參考譜庫。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://hmdb.ca/" target="_blank" rel="noopener">hmdb.ca</a></span><span data-lang="en"><a href="https://hmdb.ca/" target="_blank" rel="noopener">hmdb.ca</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · GNPS / MoNA</span>
+    <span class="ref-title" data-zh="MS₂ 譜庫 — 代謝物特徵比對。" data-en="MS₂ spectral libraries — metabolite feature matching.">MS₂ 譜庫 — 代謝物特徵比對。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://gnps.ucsd.edu/" target="_blank" rel="noopener">gnps.ucsd.edu</a> · <a href="https://mona.fiehnlab.ucdavis.edu/" target="_blank" rel="noopener">mona.fiehnlab.ucdavis.edu</a></span><span data-lang="en"><a href="https://gnps.ucsd.edu/" target="_blank" rel="noopener">gnps.ucsd.edu</a> · <a href="https://mona.fiehnlab.ucdavis.edu/" target="_blank" rel="noopener">mona.fiehnlab.ucdavis.edu</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · PRIDE</span>
+    <span class="ref-title" data-zh="Proteomics Identifications Database — 公開蛋白組原始檔。" data-en="Proteomics Identifications Database — public raw proteomics files.">Proteomics Identifications Database — 公開蛋白組原始檔。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://www.ebi.ac.uk/pride/" target="_blank" rel="noopener">ebi.ac.uk/pride</a></span><span data-lang="en"><a href="https://www.ebi.ac.uk/pride/" target="_blank" rel="noopener">ebi.ac.uk/pride</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · MGnify / Qiita</span>
+    <span class="ref-title" data-zh="微生物體公開資料平台。" data-en="Public data platforms for microbiome research.">微生物體公開資料平台。</span>
+    <span class="ref-meta"><span data-lang="zh">MGnify <a href="https://www.ebi.ac.uk/metagenomics/" target="_blank" rel="noopener">ebi.ac.uk/metagenomics</a> · Qiita <a href="https://qiita.ucsd.edu/" target="_blank" rel="noopener">qiita.ucsd.edu</a></span><span data-lang="en">MGnify <a href="https://www.ebi.ac.uk/metagenomics/" target="_blank" rel="noopener">ebi.ac.uk/metagenomics</a> · Qiita <a href="https://qiita.ucsd.edu/" target="_blank" rel="noopener">qiita.ucsd.edu</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · CZ CELLxGENE Discover</span>
+    <span class="ref-title" data-zh="CZI 推出的單細胞探索平台 — 含多 omics 模態。" data-en="CZI's single-cell discovery platform — includes multiple omics modalities.">CZI 推出的單細胞探索平台 — 含多 omics 模態。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://cellxgene.cziscience.com/" target="_blank" rel="noopener">cellxgene.cziscience.com</a></span><span data-lang="en"><a href="https://cellxgene.cziscience.com/" target="_blank" rel="noopener">cellxgene.cziscience.com</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · Human Cell Atlas</span>
+    <span class="ref-title" data-zh="HCA Data Portal — 全人類細胞圖譜。" data-en="HCA Data Portal — human cell atlas.">HCA Data Portal — 全人類細胞圖譜。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://data.humancellatlas.org/" target="_blank" rel="noopener">data.humancellatlas.org</a></span><span data-lang="en"><a href="https://data.humancellatlas.org/" target="_blank" rel="noopener">data.humancellatlas.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · IBDMDB</span>
+    <span class="ref-title" data-zh="IBD Multi'omics Database — HMP2 微生物-宿主縱貫資料。" data-en="IBD Multi'omics Database — HMP2 longitudinal microbiome-host data.">IBD Multi'omics Database — HMP2 微生物-宿主縱貫資料。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://ibdmdb.org/" target="_blank" rel="noopener">ibdmdb.org</a></span><span data-lang="en"><a href="https://ibdmdb.org/" target="_blank" rel="noopener">ibdmdb.org</a></span></span>
+  </li>
+  <li>
+    <span class="ref-tag db">DB · AMP-AD / Synapse</span>
+    <span class="ref-title" data-zh="阿茲海默症大型聯盟資料（ROSMAP、MSBB 等）。" data-en="Large Alzheimer's disease consortia data (ROSMAP, MSBB, etc.).">阿茲海默症大型聯盟資料（ROSMAP、MSBB 等）。</span>
+    <span class="ref-meta"><span data-lang="zh"><a href="https://www.synapse.org/" target="_blank" rel="noopener">synapse.org</a></span><span data-lang="en"><a href="https://www.synapse.org/" target="_blank" rel="noopener">synapse.org</a></span></span>
+  </li>
+</ul>
+</section>
+
+<!-- ===================== Errata ===================== -->
+<section class="section section-anchor" id="errata">
+<div class="section-label" data-zh="教學註記" data-en="TUTORIAL NOTES">教學註記</div>
+<h2 data-zh="📌 教學註記與細節" data-en="📌 Tutorial Notes & Details">📌 教學註記與細節</h2>
+<div data-lang="zh"><p>下方為教學頁面與本參考頁比對後可能不夠完整、易誤解或值得加強之處。<strong>不修改原教學檔，僅在此說明以利參照。</strong></p></div>
+<div data-lang="en"><p>Below are points where the tutorial pages may be incomplete, easily misread, or worth expanding. <strong>The original tutorial files are not modified; clarifications are provided here for cross-reference.</strong></p></div>
+
+<div class="errata">
+  
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="Overview：RNA-Protein 相關性數值" data-en="Overview: RNA-protein correlation values">Overview：RNA-Protein 相關性數值</h4>
+  <p data-lang="zh">教學中提到 RNA 與蛋白相關性 r≈0.4–0.6。Liu, Beyer &amp; Aebersold 2016 <em>Cell</em> 系統綜述指出此值<strong>強烈依賴於樣本類型</strong>：穩態培養細胞 r 可達 0.6–0.7，而動態樣本（如刺激後早期）相關性會更低。建議讀者引用時注明條件。</p>
+  <p data-lang="en">The tutorial cites r ≈ 0.4–0.6. The systematic review by Liu, Beyer &amp; Aebersold 2016 <em>Cell</em> notes this value is <strong>strongly sample-dependent</strong>: steady-state cultured cells can reach r ≈ 0.6–0.7, while dynamic samples (early post-stimulation) show even lower correlation. Cite with context.</p>
+  <p data-lang="zh">來源：<a href="https://doi.org/10.1016/j.cell.2016.03.014" target="_blank" rel="noopener">Liu et al. 2016</a>。</p>
+  <p data-lang="en">Source: <a href="https://doi.org/10.1016/j.cell.2016.03.014" target="_blank" rel="noopener">Liu et al. 2016</a>.</p>
+</div>
+
+<div class="errata">
+  
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="Genomics：BWA 與 BWA-MEM2" data-en="Genomics: BWA vs BWA-MEM2">Genomics：BWA 與 BWA-MEM2</h4>
+  <p data-lang="zh">教學以 <code>bwa mem</code> 為示範。實務上 BWA-MEM2（2019 發表，2024+ 版本逐步取代原版 BWA）速度快約 1.5–2× 且結果幾近相同，建議新建立的流程直接使用 BWA-MEM2。對於 GATK Best Practices，BWA-MEM2 已被官方支援。</p>
+  <p data-lang="en">The tutorial uses <code>bwa mem</code>. In practice, BWA-MEM2 (released 2019, gradually replacing BWA) is ~1.5–2× faster with near-identical output. For new pipelines, BWA-MEM2 is preferred and officially supported in GATK Best Practices.</p>
+  <p data-lang="zh">來源：<a href="https://github.com/bwa-mem2/bwa-mem2" target="_blank" rel="noopener">GitHub: bwa-mem2</a>。</p>
+  <p data-lang="en">Source: <a href="https://github.com/bwa-mem2/bwa-mem2" target="_blank" rel="noopener">GitHub: bwa-mem2</a>.</p>
+</div>
+
+<div class="errata">
+  
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="Transcriptomics：DESeq2 / edgeR 的 fold-change 起點" data-en="Transcriptomics: log2FC starting threshold">Transcriptomics：log2FC 起點建議</h4>
+  <p data-lang="zh">教學建議從 |log2FC| &gt; 0.585（即 1.5×）開始。社群更常見的「起跑線」是 |log2FC| &gt; 1（即 2×），但這是<strong>歷史慣例而非統計合理</strong>。Love 等 DESeq2 作者建議使用 <code>lfcShrink()</code> 後對 shrunken log2FC 取絕對值排序，而非硬切閾值。</p>
+  <p data-lang="en">The tutorial suggests starting from |log2FC| &gt; 0.585 (1.5×). The more common community starting point is |log2FC| &gt; 1 (2×), but this is <strong>historical, not statistically grounded</strong>. DESeq2 authors recommend ranking by shrunken log2FC (<code>lfcShrink()</code>) rather than fixed cutoffs.</p>
+  <p data-lang="zh">來源：<a href="https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html" target="_blank" rel="noopener">DESeq2 vignette</a>；<a href="https://doi.org/10.1093/bioinformatics/bty895" target="_blank" rel="noopener">Zhu, Ibrahim &amp; Love 2019 (apeglm)</a>。</p>
+  <p data-lang="en">Sources: <a href="https://bioconductor.org/packages/devel/bioc/vignettes/DESeq2/inst/doc/DESeq2.html" target="_blank" rel="noopener">DESeq2 vignette</a>; <a href="https://doi.org/10.1093/bioinformatics/bty895" target="_blank" rel="noopener">Zhu, Ibrahim &amp; Love 2019 (apeglm)</a>.</p>
+</div>
+
+<div class="errata">
+  
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="Epigenomics：ATAC-seq 的 OMNI-ATAC 改良版" data-en="Epigenomics: OMNI-ATAC improvement">Epigenomics：OMNI-ATAC 改良版</h4>
+  <p data-lang="zh">教學介紹經典 ATAC-seq (Buenrostro 2013)。實務上 Corces 等 2017 <em>Nat Methods</em> 提出的 <strong>OMNI-ATAC</strong> 顯著降低粒線體污染（從 30–80% 降到 &lt; 5%），是當前臨床/冷凍樣本的推薦方案，原版 ATAC 較少使用。</p>
+  <p data-lang="en">The tutorial cites classic ATAC-seq (Buenrostro 2013). In practice, <strong>OMNI-ATAC</strong> (Corces et al. 2017 <em>Nat Methods</em>) drastically reduces mitochondrial contamination (from 30–80% to &lt; 5%) and is now the recommended protocol for clinical / frozen samples.</p>
+  <p data-lang="zh">來源：<a href="https://doi.org/10.1038/nmeth.4396" target="_blank" rel="noopener">Corces et al. 2017</a>。</p>
+  <p data-lang="en">Source: <a href="https://doi.org/10.1038/nmeth.4396" target="_blank" rel="noopener">Corces et al. 2017</a>.</p>
+</div>
+
+<div class="errata">
+  
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="Proteomics：DDA vs DIA 的當前趨勢" data-en="Proteomics: DDA vs DIA shift">Proteomics：DDA vs DIA 趨勢</h4>
+  <p data-lang="zh">教學中 MaxQuant (DDA, Label-free / TMT) 是經典工具。但 2020 年起，<strong>DIA + DIA-NN / Spectronaut</strong> 已逐漸成為大樣本臨床蛋白組的主流，因其 missing value 比例顯著低於 DDA。建議讀者對新專案考慮 DIA。</p>
+  <p data-lang="en">The tutorial centers on MaxQuant (DDA, label-free / TMT). Since ~2020, <strong>DIA + DIA-NN / Spectronaut</strong> has become the mainstream for large-scale clinical proteomics due to far lower missing-value rates than DDA. Consider DIA for new projects.</p>
+  <p data-lang="zh">來源：<a href="https://doi.org/10.1038/s41592-019-0638-x" target="_blank" rel="noopener">Demichev et al. 2020 (DIA-NN)</a>。</p>
+  <p data-lang="en">Source: <a href="https://doi.org/10.1038/s41592-019-0638-x" target="_blank" rel="noopener">Demichev et al. 2020 (DIA-NN)</a>.</p>
+</div>
+
+<div class="errata">
+  
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="Metabolomics：鑑定信心等級 (Schymanski levels)" data-en="Metabolomics: Schymanski identification levels">Metabolomics：鑑定信心等級</h4>
+  <p data-lang="zh">教學提到「Level 1–2」鑑定。詳細定義來自 Schymanski et al. 2014 <em>ES&amp;T</em>：Level 1 = 標準品比對；Level 2 = 譜庫比對（結構暗示）；Level 3 = 同類化合物；Level 4 = 僅得分子式；Level 5 = 純 m/z。報告代謝體結果時建議明確標示等級。</p>
+  <p data-lang="en">The tutorial mentions "Level 1–2" identifications. Detailed definitions come from Schymanski et al. 2014 <em>ES&amp;T</em>: Level 1 = standard match; Level 2 = library match; Level 3 = compound class; Level 4 = molecular formula only; Level 5 = m/z only. Always report explicit levels.</p>
+  <p data-lang="zh">來源：<a href="https://doi.org/10.1021/es5002105" target="_blank" rel="noopener">Schymanski et al. 2014</a>。</p>
+  <p data-lang="en">Source: <a href="https://doi.org/10.1021/es5002105" target="_blank" rel="noopener">Schymanski et al. 2014</a>.</p>
+</div>
+
+<div class="errata">
+  
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="Microbiome：DADA2 ASV vs OTU 的取捨" data-en="Microbiome: DADA2 ASV vs OTU trade-offs">Microbiome：ASV vs OTU</h4>
+  <p data-lang="zh">教學中以 DADA2 ASV 為主。ASV 解析度高於傳統 97% OTU，但<strong>跨研究比較較困難</strong>（不同 V 區、不同序列無法直接合併）。若目的為跨資料庫整合，仍可使用 97% OTU；若目的為單一研究內精細解析，ASV 較佳。</p>
+  <p data-lang="en">The tutorial uses DADA2 ASVs. ASVs are more granular than traditional 97% OTUs but are <strong>harder to compare across studies</strong> (different V regions or sequences can't be merged directly). For cross-database integration, 97% OTUs still apply; for fine-grained within-study analysis, ASVs are better.</p>
+  <p data-lang="zh">來源：<a href="https://doi.org/10.1038/ismej.2017.119" target="_blank" rel="noopener">Callahan et al. 2017 ISME J</a>。</p>
+  <p data-lang="en">Source: <a href="https://doi.org/10.1038/ismej.2017.119" target="_blank" rel="noopener">Callahan et al. 2017 ISME J</a>.</p>
+</div>
+
+<div class="errata">
+  
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="Spatial：Visium HD 與 Stereo-seq 解析度標示" data-en="Spatial: Visium HD vs Stereo-seq resolution">Spatial：解析度數字補充</h4>
+  <p data-lang="zh">教學列 Visium HD「2 μm bin」、Stereo-seq「0.22 μm」。需注意：實際下游分析時，Visium HD 通常以 <strong>8 μm bin</strong> 為主，2 μm 為原始記錄解析度；Stereo-seq 也常 bin 至 5–10 μm 才有足夠 reads/bin。「次細胞解析」是理論能力，實際分析需依 read depth 調整。</p>
+  <p data-lang="en">The tutorial lists Visium HD "2 μm bin" and Stereo-seq "0.22 μm". In practice, downstream analysis typically uses <strong>8 μm bins</strong> for Visium HD (2 μm is the native record); Stereo-seq is also commonly binned to 5–10 μm for sufficient reads/bin. "Subcellular" is the theoretical capability; actual analysis depends on read depth.</p>
+  <p data-lang="zh">來源：<a href="https://www.10xgenomics.com/products/visium-hd-spatial-gene-expression" target="_blank" rel="noopener">10X Visium HD 官方</a>；<a href="https://doi.org/10.1016/j.cell.2022.04.003" target="_blank" rel="noopener">Chen et al. 2022 Stereo-seq</a>。</p>
+  <p data-lang="en">Sources: <a href="https://www.10xgenomics.com/products/visium-hd-spatial-gene-expression" target="_blank" rel="noopener">10X Visium HD official page</a>; <a href="https://doi.org/10.1016/j.cell.2022.04.003" target="_blank" rel="noopener">Chen et al. 2022 Stereo-seq</a>.</p>
+</div>
+
+<div class="errata">
+  
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="SC Multi-omics：WNN 適用模態數" data-en="SC Multi-omics: WNN modality count">SC Multi-omics：WNN 的模態數限制</h4>
+  <p data-lang="zh">教學說明 WNN 支援 2–3 模態。實務上 Seurat WNN 演算法本身可推廣至 3+ 模態，但<strong>每多一個模態，需要的細胞數呈倍數成長</strong>以維持權重估計穩定性。若有 ≥3 模態，可考慮 MOFA+ 或 totalVI / MultiVI 的延伸版本。</p>
+  <p data-lang="en">The tutorial notes WNN supports 2–3 modalities. The Seurat WNN algorithm can extend to 3+ modalities, but <strong>cell count requirements grow multiplicatively per added modality</strong> to keep weight estimates stable. For ≥ 3 modalities, MOFA+ or extended totalVI / MultiVI variants are typically preferred.</p>
+  <p data-lang="zh">來源：<a href="https://doi.org/10.1016/j.cell.2021.04.048" target="_blank" rel="noopener">Hao et al. 2021</a>。</p>
+  <p data-lang="en">Source: <a href="https://doi.org/10.1016/j.cell.2021.04.048" target="_blank" rel="noopener">Hao et al. 2021</a>.</p>
+</div>
+
+<div class="errata">
+  
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="Integration：MOFA+ 與單細胞稀疏資料" data-en="Integration: MOFA+ on sparse single-cell data">Integration：MOFA+ 在稀疏 sc 資料上的限制</h4>
+  <p data-lang="zh">教學在「五大工具比較」中列 MOFA+ 適用「bulk + scRNA」。需補充：MOFA+ 對極稀疏的單細胞資料（如 scATAC）需先做 binarize 或 latent feature 萃取再餵入，直接用 raw count 容易讓 factor 被技術雜訊主導。建議搭配 chromVAR / Signac latent feature。</p>
+  <p data-lang="en">The tutorial lists MOFA+ as suitable for "bulk + scRNA". Caveat: for very sparse single-cell data (e.g., scATAC), MOFA+ benefits from prior binarization or latent feature extraction; raw counts let factors be dominated by technical noise. Pair with chromVAR / Signac latent features.</p>
+  <p data-lang="zh">來源：<a href="https://doi.org/10.1186/s13059-020-02015-1" target="_blank" rel="noopener">Argelaguet et al. 2020 (MOFA+ method paper §Methods)</a>。</p>
+  <p data-lang="en">Source: <a href="https://doi.org/10.1186/s13059-020-02015-1" target="_blank" rel="noopener">Argelaguet et al. 2020 (MOFA+ method paper §Methods)</a>.</p>
+</div>
+
+<div class="errata">
+
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="MOFA：因子非唯一性 (factor non-uniqueness)" data-en="MOFA: factor non-uniqueness">MOFA：因子非唯一性</h4>
+  <p data-lang="zh">教學以 MOFA / MOFA+ 為主力多組學降維方法。需補充重要警告：MOFA 解出來的<strong>因子方向、順序與符號並非唯一</strong>，不同 random seed 或不同樣本子集會產生外觀不同但等價的解（rotational ambiguity，與 PCA 後再 rotation 類似）。Argelaguet 等 2018 <em>Mol Syst Biol</em> 原文 §Discussion 即明確說明 — 因此用「Factor 1 是 immune-related」這種口語陳述時，跨資料集務必<strong>用 loading 重新檢驗</strong>，而非依賴因子編號。</p>
+  <p data-lang="en">The tutorial centers on MOFA / MOFA+ as the multi-omics dimensionality reduction workhorse. Important caveat: MOFA factors are <strong>not unique in direction, ordering, or sign</strong> — different random seeds or sample subsets yield visually different but equivalent solutions (rotational ambiguity, analogous to post-PCA rotation). Argelaguet et al. 2018 <em>Mol Syst Biol</em> §Discussion explicitly notes this. When making cross-dataset statements like "Factor 1 = immune-related," always <strong>re-verify by inspecting loadings</strong>, not by factor index.</p>
+  <p data-lang="zh">來源：<a href="https://doi.org/10.15252/msb.20178124" target="_blank" rel="noopener">Argelaguet et al. 2018 Mol Syst Biol</a>。</p>
+  <p data-lang="en">Source: <a href="https://doi.org/10.15252/msb.20178124" target="_blank" rel="noopener">Argelaguet et al. 2018 Mol Syst Biol</a>.</p>
+</div>
+
+<div class="errata">
+
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="SC Multi-omics：scVI ZINB 與 totalVI NB-mixture 的差異" data-en="SC Multi-omics: scVI ZINB vs totalVI NB-mixture">SC Multi-omics：scVI ZINB vs totalVI NB-mixture</h4>
+  <p data-lang="zh">教學中列 scVI / totalVI / MultiVI 為單細胞多模態整合方法，但<strong>未明確標示其噪聲模型差異</strong>，這在實務上會影響結果解讀：</p>
+  <p data-lang="zh">• <strong>scVI</strong> (Lopez et al. 2018 <em>Nat Methods</em>)：使用 <strong>ZINB (zero-inflated negative binomial)</strong> 建模 scRNA counts，dropout 由額外 Bernoulli 參數捕捉。<br>• <strong>totalVI</strong> (Gayoso et al. 2021 <em>Nat Methods</em>)：對 RNA 用 NB，但對 <strong>CITE-seq ADT (蛋白)</strong> 改用 <strong>NB-mixture (negative binomial mixture)</strong>，明確分離「真實訊號」與「背景結合 / 非特異性 IgG」兩個分量；這正是它在抗體資料上勝出 scVI 的關鍵。<br>• <strong>MultiVI</strong> (Ashuach et al. 2023 <em>Nat Methods</em>)：對 ATAC 部分採 Bernoulli (binarized peaks)。</p>
+  <p data-lang="zh">引用時應一併說明所用噪聲模型，避免「scVI/totalVI 是同一個東西」的誤解。</p>
+  <p data-lang="en">The tutorial lists scVI / totalVI / MultiVI as single-cell multimodal integration methods but <strong>does not flag the differing noise models</strong>, which materially affect interpretation:</p>
+  <p data-lang="en">• <strong>scVI</strong> (Lopez et al. 2018 <em>Nat Methods</em>): models scRNA counts with <strong>ZINB (zero-inflated negative binomial)</strong>; dropout captured by an extra Bernoulli term.<br>• <strong>totalVI</strong> (Gayoso et al. 2021 <em>Nat Methods</em>): RNA uses NB, but <strong>CITE-seq ADT (protein)</strong> uses an <strong>NB-mixture</strong> that explicitly separates "true signal" from "background / non-specific IgG binding" — this is precisely why it outperforms scVI on antibody data.<br>• <strong>MultiVI</strong> (Ashuach et al. 2023 <em>Nat Methods</em>): uses Bernoulli for binarized ATAC peaks.</p>
+  <p data-lang="en">Always cite the noise model alongside the method to avoid the misconception that "scVI/totalVI are interchangeable."</p>
+  <p data-lang="zh">來源：<a href="https://doi.org/10.1038/s41592-018-0229-2" target="_blank" rel="noopener">Lopez et al. 2018 (scVI)</a>；<a href="https://doi.org/10.1038/s41587-021-00889-5" target="_blank" rel="noopener">Gayoso et al. 2021 (totalVI)</a>。</p>
+  <p data-lang="en">Sources: <a href="https://doi.org/10.1038/s41592-018-0229-2" target="_blank" rel="noopener">Lopez et al. 2018 (scVI)</a>; <a href="https://doi.org/10.1038/s41587-021-00889-5" target="_blank" rel="noopener">Gayoso et al. 2021 (totalVI)</a>.</p>
+</div>
+
+<div class="errata">
+
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="Integration：SNF 屬「中期整合」非「晚期整合」" data-en="Integration: SNF is intermediate, not late integration">Integration：SNF 是 intermediate 不是 late integration</h4>
+  <p data-lang="zh">部分教學把 SNF (Similarity Network Fusion, Wang et al. 2014 <em>Nat Methods</em>) 歸為「late integration / 後期整合」，這是常見但<strong>不正確</strong>的分類。Picard 等 2021 <em>Comput Struct Biotechnol J</em> 在多組學整合策略綜述中明確定義：</p>
+  <p data-lang="zh">• <strong>Early integration</strong>：直接 concatenate 各模態原始矩陣後一起建模（如 iCluster）。<br>• <strong>Intermediate / mid-level integration</strong>：先將各模態轉成 patient-similarity / latent space 等中介表徵，再融合（SNF、MOFA、PARADIGM 都屬此類）。<br>• <strong>Late integration</strong>：各模態獨立訓練模型，最後再對預測結果作 ensemble / majority vote。</p>
+  <p data-lang="zh">SNF 對每個組學算 patient similarity network、再用 cross-diffusion 融合 — 這發生在「建模」過程中，所以是 intermediate。這點影響統計推論：late integration 各模型獨立，比較像 meta-analysis；intermediate 則需考慮跨模態相依性。</p>
+  <p data-lang="en">Some tutorials classify SNF (Similarity Network Fusion, Wang et al. 2014 <em>Nat Methods</em>) as "late integration." This is a common but <strong>incorrect</strong> categorization. Picard et al. 2021 <em>Comput Struct Biotechnol J</em> defines the canonical taxonomy:</p>
+  <p data-lang="en">• <strong>Early integration</strong>: concatenate raw matrices and model jointly (e.g., iCluster).<br>• <strong>Intermediate / mid-level integration</strong>: transform each modality into a patient-similarity / latent representation first, then fuse (SNF, MOFA, PARADIGM all belong here).<br>• <strong>Late integration</strong>: train independent models per modality, ensemble / majority-vote on predictions.</p>
+  <p data-lang="en">SNF builds per-omic patient similarity networks and fuses via cross-diffusion <em>during</em> modeling, so it is intermediate. This matters for inference: late integration is meta-analysis-like (independent models); intermediate must account for cross-modal dependence.</p>
+  <p data-lang="zh">來源：<a href="https://doi.org/10.1038/nmeth.2810" target="_blank" rel="noopener">Wang et al. 2014 SNF</a>；<a href="https://doi.org/10.1016/j.csbj.2021.06.030" target="_blank" rel="noopener">Picard et al. 2021 CSBJ</a>。</p>
+  <p data-lang="en">Sources: <a href="https://doi.org/10.1038/nmeth.2810" target="_blank" rel="noopener">Wang et al. 2014 SNF</a>; <a href="https://doi.org/10.1016/j.csbj.2021.06.030" target="_blank" rel="noopener">Picard et al. 2021 CSBJ</a>.</p>
+</div>
+
+<div class="errata">
+
+  <span class="errata-label" data-zh="補充說明" data-en="Notes" style="display:inline-block;background:#e0e7ff;color:#3730a3;padding:2px 10px;border-radius:4px;font-size:.72rem;font-weight:700;letter-spacing:.5px;margin-bottom:8px">補充說明 · Notes</span><h4 data-zh="CITE-seq：抗體背景訊號需 DSB 正規化" data-en="CITE-seq: antibody background needs DSB normalization">CITE-seq：抗體背景與 DSB 正規化</h4>
+  <p data-lang="zh">教學介紹 CITE-seq 時通常只提到「ADT counts 用 CLR (centered log-ratio) 正規化」。實務上這已被證明<strong>不足</strong>：CITE-seq ADT 訊號中混雜大量「空 droplet 中也有讀數」的<strong>非特異性背景</strong>（IgG 殘留、ambient antibody），尤其在低表現的 marker 上會嚴重扭曲下游聚類與 marker scoring。</p>
+  <p data-lang="zh">Mulè et al. 2022 <em>Nat Commun</em> 提出 <strong>DSB (Denoised and Scaled by Background)</strong> 正規化：用空 droplet 估計背景分布，並對每個 cell 做兩階段修正（背景扣除 + 細胞內技術變異移除），結果在 CITE-seq benchmark 上顯著優於 CLR。totalVI 也內建類似的 background-aware NB-mixture（見上方 errata）。新做 CITE-seq 專案建議直接使用 DSB 或 totalVI，CLR 僅作 sanity check。</p>
+  <p data-lang="en">Tutorials commonly recommend only "CLR (centered log-ratio) normalization for ADT counts" in CITE-seq. This has been shown to be <strong>insufficient</strong>: CITE-seq ADTs carry substantial <strong>non-specific background</strong> from empty droplets (residual IgG, ambient antibody) that especially distorts low-expression markers in downstream clustering and marker scoring.</p>
+  <p data-lang="en">Mulè et al. 2022 <em>Nat Commun</em> introduced <strong>DSB (Denoised and Scaled by Background)</strong>: it estimates the background from empty droplets and applies a two-step correction (background subtraction + per-cell technical noise removal), outperforming CLR on CITE-seq benchmarks. totalVI implements a similar background-aware NB-mixture (see errata above). For new CITE-seq projects, prefer DSB or totalVI; treat CLR as a sanity check.</p>
+  <p data-lang="zh">來源：<a href="https://doi.org/10.1038/s41467-022-29356-8" target="_blank" rel="noopener">Mulè, Martins &amp; Tsang 2022 Nat Commun</a>。</p>
+  <p data-lang="en">Source: <a href="https://doi.org/10.1038/s41467-022-29356-8" target="_blank" rel="noopener">Mulè, Martins &amp; Tsang 2022 Nat Commun</a>.</p>
+</div>
+</section>
+<nav class="page-nav">
+  <a href="../index.html"><span class="nav-dir" data-zh="← 教學首頁" data-en="← Tutorial home">← 教學首頁</span><span class="nav-title" data-zh="回到主教學頁" data-en="Back to tutorial hub">回到主教學頁</span></a>
+  <a href="../multiomics-quiz/index.html" target="_blank" rel="noopener"><span class="nav-dir" data-zh="互動考題 →" data-en="Interactive quiz →">互動考題 →</span><span class="nav-title" data-zh="互動式考題" data-en="Interactive Quiz">互動式考題</span></a>
+</nav>
+
+</main>
+<script src="../i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 10: Integration Methods — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html" class="active">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 10 / 12</div>
+<h1 data-zh="整合方法 (Integration Methods)" data-en="Integration Methods">整合方法 (Integration Methods)</h1>
+<p class="subtitle" data-lang="zh">多體學的心臟 — Early、Intermediate、Late integration 與 MOFA+、WNN、totalVI、scGLUE 的選擇邏輯。</p>
+<p class="subtitle" data-lang="en">The heart of multi-omics — Early, Intermediate, Late integration and how to choose between MOFA+, WNN, totalVI, scGLUE.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="三大框架" data-en="THREE FRAMEWORKS">三大框架</div>
+<h2 data-zh="一、整合的三大策略" data-en="I. Three Integration Strategies">一、Early / Intermediate / Late Integration</h2>
+<div data-lang="zh">
+<p>多體學整合方法可依「何時融合資訊」分為三類。每種策略對應不同的<strong>建模假設與下游解釋性</strong>。</p>
+</div>
+<div data-lang="en">
+<p>Integration methods can be classified by "when information is fused". Each implies different <strong>modeling assumptions and downstream interpretability</strong>.</p>
+</div>
+<div class="card-grid cols-3">
+<div class="card"><div class="card-icon">🥪</div><h4>Early (Feature concatenation)</h4>
+<div data-lang="zh"><p>把所有 omics features 拼成一個大矩陣 → 一起做 PCA / clustering。最簡單但對<strong>不同尺度與雜訊不對等</strong>非常敏感，通常被資料量多的層主導。</p>
+<p><strong>適用：</strong>初步探索；不適合正式分析。</p></div>
+<div data-lang="en"><p>Concatenate all omics features into one large matrix → joint PCA / clustering. Simplest, but very sensitive to <strong>scale and noise asymmetry</strong>; usually dominated by the layer with most features.</p>
+<p><strong>Use:</strong> quick exploration; not for formal analysis.</p></div>
+</div>
+<div class="card"><div class="card-icon">🌐</div><h4>Intermediate (Joint embedding)</h4>
+<div data-lang="zh"><p>各 omics 分別降維 / 變換到「共享潛在空間 (latent space)」再融合。可以建模每層的特性而又共享資訊。<br><strong>代表方法：</strong>MOFA+ (factor analysis)、totalVI / MultiVI (VAE)、scGLUE (GNN)、JIVE、iNMF。</p></div>
+<div data-lang="en"><p>Each omics is dimension-reduced / transformed into a "shared latent space" before fusion. Models layer-specific characteristics while sharing info.<br><strong>Methods:</strong> MOFA+ (factor analysis), totalVI / MultiVI (VAE), scGLUE (GNN), JIVE, iNMF.</p></div>
+</div>
+<div class="card"><div class="card-icon">🗳️</div><h4>Late (Ensemble / consensus)</h4>
+<div data-lang="zh"><p>每層獨立做完分析（如分群）後，<strong>整合結果</strong>。例如：先各組學做 clustering，再用 SNF (Similarity Network Fusion) 或多數決投票合併。<br><strong>適用：</strong>每層分析已有定論、想做最終分群整合。</p></div>
+<div data-lang="en"><p>Each layer is independently analyzed (e.g., clustered), then <strong>results are combined</strong>. Example: cluster each omics, then combine via SNF (Similarity Network Fusion) or majority voting.<br><strong>Use:</strong> when per-layer analysis is settled and only final consensus is needed.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="核心工具" data-en="KEY TOOLS">核心工具</div>
+<h2 data-zh="二、五大主流整合工具深度比較" data-en="II. Five Major Tools Compared">二、五大工具比較</h2>
+<table class="comp-table">
+<thead><tr>
+<th data-zh="工具" data-en="Tool">工具</th>
+<th data-zh="原理" data-en="Principle">原理</th>
+<th data-zh="模態" data-en="Modalities">模態</th>
+<th data-zh="paired/unpaired" data-en="Paired/Unpaired">配對</th>
+<th data-zh="輸出與優勢" data-en="Output / Strengths">輸出與優勢</th>
+</tr></thead>
+<tbody>
+<tr><td><strong>MOFA+</strong></td><td data-lang="zh">變分貝氏因子分析 (sparse PCA 泛化)</td><td data-lang="zh">任意 (bulk + scRNA)</td><td data-lang="zh">paired（共享樣本）</td><td data-lang="zh">latent factors + 每層 weights + variance decomposition</td><td data-lang="en">Variational Bayesian factor analysis</td><td data-lang="en">Any (bulk + scRNA)</td><td data-lang="en">Paired (shared samples)</td><td data-lang="en">Latent factors + per-layer weights + variance decomposition</td></tr>
+<tr><td><strong>Seurat WNN</strong></td><td data-lang="zh">每細胞自適應模態權重 → 加權 KNN</td><td>2~3 模態 (sc)</td><td data-lang="zh">paired (same cell)</td><td data-lang="zh">UMAP / clustering，R 生態完整</td><td data-lang="en">Per-cell adaptive modality weights → weighted KNN</td><td data-lang="en">2–3 modalities (sc)</td><td data-lang="en">Paired (same cell)</td><td data-lang="en">UMAP / clustering, mature R ecosystem</td></tr>
+<tr><td><strong>totalVI / MultiVI</strong></td><td data-lang="zh">深度生成模型 (VAE)</td><td>RNA+ADT (totalVI), RNA+ATAC (MultiVI)</td><td data-lang="zh">paired 或半 unpaired</td><td data-lang="zh">同時處理批次、稀疏、背景</td><td data-lang="en">Deep generative (VAE)</td><td data-lang="en">RNA+ADT (totalVI), RNA+ATAC (MultiVI)</td><td data-lang="en">Paired or semi-unpaired</td><td data-lang="en">Handles batch / sparsity / background</td></tr>
+<tr><td><strong>scGLUE</strong></td><td data-lang="zh">圖神經網路 + encoder-decoder</td><td>RNA+ATAC+Methyl</td><td data-lang="zh">unpaired</td><td data-lang="zh">推論 regulatory graph、可擴展到百萬細胞</td><td data-lang="en">Graph neural network + encoder-decoder</td><td data-lang="en">RNA+ATAC+Methyl</td><td data-lang="en">Unpaired</td><td data-lang="en">Regulatory graph inference, scales to millions of cells</td></tr>
+<tr><td><strong>DIABLO (mixOmics)</strong></td><td data-lang="zh">監督式多 block sPLS-DA</td><td data-lang="zh">任意 (bulk)</td><td data-lang="zh">paired</td><td data-lang="zh">最佳分類預測 + 跨組學標記發現</td><td data-lang="en">Supervised multi-block sPLS-DA</td><td data-lang="en">Any (bulk)</td><td data-lang="en">Paired</td><td data-lang="en">Best for classification + cross-omics marker discovery</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="MOFA+ 互動" data-en="MOFA+ INTERACTIVE">MOFA+ 互動</div>
+<h2 data-zh="三、MOFA+ 因子分解模擬器" data-en="III. MOFA+ Factor Decomposition Simulator">三、MOFA+ Latent Factor 模擬</h2>
+<div data-lang="zh"><p>MOFA+ 的核心是把多體學變異拆解成幾個「latent factors」，每個 factor 可能由<strong>一層獨有</strong>或<strong>多層共享</strong>。下方模擬不同 factor 的 variance explained 在各層的分佈。</p></div>
+<div data-lang="en"><p>MOFA+'s core idea is to decompose multi-omics variance into a few "latent factors", each potentially <strong>layer-specific</strong> or <strong>shared across layers</strong>. The simulator shows variance explained per factor per layer.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="跨層共享比例" data-en="Cross-layer sharing">Shared</span> <span id="valShr">0.5</span></label><input type="range" id="sliderShr" min="0" max="100" value="50" step="1"></div>
+<div class="slider-group"><label><span data-zh="雜訊強度" data-en="Noise level">Noise</span> <span id="valNz">0.3</span></label><input type="range" id="sliderNz" min="0" max="50" value="15" step="1"></div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="statShared">—</span>
+  <span class="sim-stat pass" id="statSpecific">—</span>
+</div>
+<div class="chart-container"><canvas id="mofaChart"></canvas></div>
+<p style="font-size:.82rem;color:var(--c-ink-muted);text-align:center;" data-lang="zh">綠：RNA　紫：Protein　橙：Methylation　每組高度 = 該 factor 在該層解釋的變異</p>
+<p style="font-size:.82rem;color:var(--c-ink-muted);text-align:center;" data-lang="en">Green: RNA · Purple: Protein · Orange: Methylation · Bar height = variance explained per factor per layer</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>解讀：</strong>Factor 1~2 通常是<strong>跨層共享</strong>（如「疾病 vs 控制」），這是多體學整合最有價值的訊號；Factor 3+ 常常是<strong>單層獨有</strong>（如批次效應、技術變異），需要謹慎解讀。</span>
+<span data-lang="en"><strong>Interpretation:</strong> Factors 1–2 are typically <strong>cross-layer shared</strong> (e.g., disease vs control) — the most valuable multi-omics signal. Factors 3+ are often <strong>layer-specific</strong> (batch effects, technical variation) — interpret with caution.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION GUIDE">決策樹</div>
+<h2 data-zh="四、整合方法選擇決策" data-en="IV. Choosing an Integration Method">四、選擇決策樹</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="整合方法決策流程" data-en="Integration Method Decision Tree">整合方法決策流程</span></h4>
+<div data-lang="zh">
+<div class="dt-node"><span class="dt-q">Q1:</span><div>是<strong>單細胞</strong>還是 bulk？<span class="dt-arrow">→ 單細胞 →</span> 跳 Q2。 <span class="dt-arrow">→ Bulk →</span> 跳 Q4。</div></div>
+<div class="dt-node"><span class="dt-q">Q2:</span><div>單細胞且 paired (same cell)？<span class="dt-arrow">→ 是 →</span> <strong>Seurat WNN</strong>（簡單）或 <strong>totalVI / MultiVI</strong>（深度生成）。</div></div>
+<div class="dt-node"><span class="dt-q">Q3:</span><div>單細胞但 unpaired？<span class="dt-arrow">→ 是 →</span> <strong>scGLUE</strong> 或 <strong>Harmony / Scanorama + anchor</strong>。</div></div>
+<div class="dt-node"><span class="dt-q">Q4:</span><div>Bulk 整合 — 有明確分類標籤 (e.g., subtype)？<span class="dt-arrow">→ 是 →</span> <strong>DIABLO (mixOmics)</strong>。 <span class="dt-arrow">→ 否（探索）→</span> <strong>MOFA+</strong>。</div></div>
+<div class="dt-node"><span class="dt-q">Q5:</span><div>大規模 cancer subtype 分群？<span class="dt-arrow">→</span> <strong>iCluster+ / iClusterBayes</strong> 或 <strong>SNF</strong> 仍是經典選擇。</div></div>
+</div>
+<div data-lang="en">
+<div class="dt-node"><span class="dt-q">Q1:</span><div><strong>Single-cell</strong> or bulk? <span class="dt-arrow">→ Single-cell →</span> Q2. <span class="dt-arrow">→ Bulk →</span> Q4.</div></div>
+<div class="dt-node"><span class="dt-q">Q2:</span><div>SC paired (same cell)? <span class="dt-arrow">→ Yes →</span> <strong>Seurat WNN</strong> (simple) or <strong>totalVI / MultiVI</strong> (deep generative).</div></div>
+<div class="dt-node"><span class="dt-q">Q3:</span><div>SC unpaired? <span class="dt-arrow">→ Yes →</span> <strong>scGLUE</strong> or <strong>Harmony / Scanorama + anchors</strong>.</div></div>
+<div class="dt-node"><span class="dt-q">Q4:</span><div>Bulk — labels available? <span class="dt-arrow">→ Yes →</span> <strong>DIABLO (mixOmics)</strong>. <span class="dt-arrow">→ No (exploration) →</span> <strong>MOFA+</strong>.</div></div>
+<div class="dt-node"><span class="dt-q">Q5:</span><div>Large-scale cancer subtype clustering? <span class="dt-arrow">→</span> <strong>iCluster+ / iClusterBayes</strong> or <strong>SNF</strong> are classic options.</div></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="MOFA+ 整合範例" data-en="MOFA+ Integration Example">MOFA+ 範例</h2>
+<div class="code-tabs"><div class="code-tab-btns"><button class="code-tab-btn active" onclick="switchTab(this,'r1')">R / MOFA2</button><button class="code-tab-btn" onclick="switchTab(this,'py1')">Python / mofapy2</button></div>
+<div class="code-tab-content active" id="r1"><pre><span class="func">library</span>(MOFA2); <span class="func">library</span>(MultiAssayExperiment)
+
+<span class="comment"># 準備 input：list of matrices, sample as columns</span>
+data &lt;- <span class="func">list</span>(
+  RNA         = rna_mat,         <span class="comment"># gene × sample</span>
+  Methylation = methy_mat,
+  Protein     = prot_mat
+)
+
+<span class="comment"># 建立 MOFA object</span>
+mofa &lt;- <span class="func">create_mofa</span>(data)
+
+<span class="comment"># 參數設定</span>
+opts &lt;- <span class="func">get_default_model_options</span>(mofa)
+opts$num_factors &lt;- <span class="num">15</span>
+mofa &lt;- <span class="func">prepare_mofa</span>(mofa, model_options=opts)
+
+<span class="comment"># 訓練</span>
+mofa &lt;- <span class="func">run_mofa</span>(mofa, outfile=<span class="str">"mofa_model.hdf5"</span>)
+
+<span class="comment"># 解析 — variance decomposition</span>
+<span class="func">plot_variance_explained</span>(mofa, x=<span class="str">"view"</span>, y=<span class="str">"factor"</span>)
+
+<span class="comment"># 每個 factor 的 top weights</span>
+<span class="func">plot_top_weights</span>(mofa, view=<span class="str">"RNA"</span>, factor=<span class="num">1</span>, nfeatures=<span class="num">20</span>)
+
+<span class="comment"># Downstream — Factor association with clinical metadata</span>
+<span class="func">correlate_factors_with_covariates</span>(mofa, covariates=<span class="func">c</span>(<span class="str">"age"</span>,<span class="str">"sex"</span>,<span class="str">"stage"</span>))</pre></div>
+<div class="code-tab-content" id="py1"><pre><span class="kw">import</span> mofapy2 <span class="kw">as</span> mofa
+<span class="kw">from</span> mofapy2.run.entry_point <span class="kw">import</span> entry_point
+
+ent = entry_point()
+
+<span class="comment"># Data: list of arrays per view, shared sample axis</span>
+ent.set_data_matrix([[rna], [methy], [prot]],
+                    views_names=[<span class="str">"RNA"</span>,<span class="str">"Methylation"</span>,<span class="str">"Protein"</span>])
+
+ent.set_model_options(factors=<span class="num">15</span>, spikeslab_weights=<span class="kw">True</span>, ard_factors=<span class="kw">True</span>)
+ent.set_train_options(iter=<span class="num">1000</span>, convergence_mode=<span class="str">"medium"</span>)
+ent.build()
+ent.run()
+ent.save(<span class="str">"mofa_model.hdf5"</span>)
+
+<span class="comment"># 解析</span>
+<span class="kw">import</span> mofax <span class="kw">as</span> mfx
+m = mfx.mofa_model(<span class="str">"mofa_model.hdf5"</span>)
+mfx.plot_r2(m)
+mfx.plot_weights(m, view=<span class="str">"RNA"</span>, factor=<span class="num">0</span>, n_features=<span class="num">20</span>)</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3>📝 <span data-zh="自我檢測" data-en="Self-Check">自我檢測</span></h3>
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">1. 為何 Early integration（直接拼接特徵）通常不是首選？</p>
+<p data-lang="en">1. Why is Early integration (feature concatenation) usually NOT preferred?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 計算太慢</span><span data-lang="en">A. Too slow</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 對應軟體不存在</span><span data-lang="en">B. No software exists</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 對不同尺度、雜訊不對等敏感，常被特徵多的層主導</span><span data-lang="en">C. Sensitive to scale/noise; dominated by feature-rich layer</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 不支援 R</span><span data-lang="en">D. Not supported in R</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">2. 多 bulk omics 樣本、無預設標籤，想做無監督探索，最適合？</p>
+<p data-lang="en">2. Multi-bulk omics samples, no labels, unsupervised exploration — best tool?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. DIABLO</span><span data-lang="en">A. DIABLO</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. MOFA+</span><span data-lang="en">B. MOFA+</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. Seurat WNN</span><span data-lang="en">C. Seurat WNN</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. CellChat</span><span data-lang="en">D. CellChat</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="3">
+<p data-lang="zh">3. MOFA+ 的「factor variance decomposition」最大價值是？</p>
+<p data-lang="en">3. The biggest value of MOFA+ factor variance decomposition?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 速度快</span><span data-lang="en">A. Speed</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 圖好看</span><span data-lang="en">B. Pretty plots</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 自動 doublet 偵測</span><span data-lang="en">C. Doublet detection</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 看出哪個 factor 是跨層共享 vs 單層特異</span><span data-lang="en">D. Identifies shared vs layer-specific factors</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<nav class="page-nav">
+<a href="sc-multiomics.html"><span class="nav-dir" data-zh="← 上一步" data-en="← Prev">← 上一步</span><span class="nav-title" data-zh="Step 9: 單細胞多體學 (Single-cell Multi-omics)" data-en="Step 9: Single-cell Multi-omics">Step 9: 單細胞多體學 (Single-cell Multi-omics)</span></a>
+<a href="downstream.html"><span class="nav-dir" data-zh="下一步 →" data-en="Next →">下一步 →</span><span class="nav-title" data-zh="Step 11: 下游分析與視覺化" data-en="Step 11: Downstream Analysis &amp; Visualization">Step 11: 下游分析與視覺化</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+function switchTab(b,id){const p=b.closest('.code-tabs');p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+
+const factors=['F1','F2','F3','F4','F5','F6'];
+const mofaChart=new Chart(document.getElementById('mofaChart'),{type:'bar',data:{labels:factors,datasets:[
+  {label:'RNA',data:[],backgroundColor:'rgba(26,107,90,0.7)'},
+  {label:'Protein',data:[],backgroundColor:'rgba(142,68,173,0.7)'},
+  {label:'Methylation',data:[],backgroundColor:'rgba(230,126,34,0.7)'}
+]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{position:'top'}},scales:{x:{stacked:false},y:{title:{display:true,text:'Variance explained (%)'},min:0,max:35}}}});
+
+function updateMOFA(){
+  const shr=+document.getElementById('sliderShr').value/100;
+  const nz=+document.getElementById('sliderNz').value/100;
+  document.getElementById('valShr').textContent=shr.toFixed(2);
+  document.getElementById('valNz').textContent=nz.toFixed(2);
+  // 6 factors: first two shared, next layer-specific
+  const rna=[20*shr+10*(1-nz),15*shr+5,2,12*(1-shr),3,1];
+  const prot=[18*shr+8*(1-nz),12*shr+4,15*(1-shr),2,1,3];
+  const me=[14*shr+10*(1-nz),10*shr+3,1,2,14*(1-shr),2];
+  mofaChart.data.datasets[0].data=rna.map(x=>Math.max(0,x*(1-nz*0.6)+Math.random()*2));
+  mofaChart.data.datasets[1].data=prot.map(x=>Math.max(0,x*(1-nz*0.6)+Math.random()*2));
+  mofaChart.data.datasets[2].data=me.map(x=>Math.max(0,x*(1-nz*0.6)+Math.random()*2));
+  const L=I18n.get();
+  document.getElementById('statShared').textContent=(L==='zh'?'共享 factor (F1-F2)：':'Shared (F1-F2): ')+ (shr*100).toFixed(0)+'%';
+  document.getElementById('statSpecific').textContent=(L==='zh'?'層特異 (F3-F6)：':'Layer-specific (F3-F6): ')+((1-shr)*100).toFixed(0)+'%';
+  mofaChart.update('none');
+}
+['sliderShr','sliderNz'].forEach(id=>document.getElementById(id).addEventListener('input',updateMOFA));
+document.addEventListener('langchange',updateMOFA);
+updateMOFA();
+
+const QF={
+  zh:{q1_y:'Early integration 對尺度與雜訊不對等很敏感，常被特徵數多的層主導。',q1_n:'正確答案已標示。',q2_y:'MOFA+ 是 bulk 無監督整合的首選。',q2_n:'正確答案已標示。',q3_y:'MOFA+ 能告訴你哪個 factor 是跨層共享、哪個是某一層獨有。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'Early integration is dominated by feature-rich layers and sensitive to scale/noise.',q1_n:'Correct answer is highlighted.',q2_y:'MOFA+ is the go-to unsupervised bulk integration tool.',q2_n:'Correct answer is highlighted.',q3_y:"MOFA+ tells you which factors are shared vs layer-specific.",q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi+1)+'_'+(ok?'y':'n')]||'');});});});
+</script>
+</body></html>

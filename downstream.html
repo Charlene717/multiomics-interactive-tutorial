@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 11: Downstream Analysis — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html" class="active">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 11 / 12</div>
+<h1 data-zh="下游分析與視覺化" data-en="Downstream Analysis & Visualization">下游分析與視覺化</h1>
+<p class="subtitle" data-lang="zh">整合後的 latent factors / clusters → 生物學意義、調控網路、預測模型與多體學圖形。</p>
+<p class="subtitle" data-lang="en">From integrated factors / clusters → biological meaning, regulatory networks, prediction, and multi-omics visualization.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="任務地圖" data-en="TASK MAP">任務地圖</div>
+<h2 data-zh="一、整合後的五大下游任務" data-en="I. Five Downstream Tasks After Integration">一、五大下游任務</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🧷</div><h4 data-zh="A. 跨組學模組偵測" data-en="A. Cross-omics module detection">跨組學模組偵測</h4>
+<div data-lang="zh"><p>找出「在多層同時共變」的 features 集合 → 構成一個生物模組。<br><strong>方法：</strong>MOFA+ factors、WGCNA + 多體擴展、iCluster cluster、SNF 共識模組。</p></div>
+<div data-lang="en"><p>Find feature sets "co-varying across layers" → constituting a biological module.<br><strong>Methods:</strong> MOFA+ factors, WGCNA + multi-omics extensions, iCluster clusters, SNF consensus modules.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧬</div><h4 data-zh="B. 跨組學功能富集" data-en="B. Cross-omics functional enrichment">跨組學功能富集</h4>
+<div data-lang="zh"><p>對整合 latent factor 或 module 做<strong>多層級富集</strong>：基因 → GO/KEGG/Reactome；CpG → genomic regions；代謝物 → KEGG metabolic maps。整合一致性是關鍵。<br><strong>工具：</strong>OmicsAnalyst、IMPaLA、Joint Pathway Analysis。</p></div>
+<div data-lang="en"><p>Enrich each integrated factor / module across layers: genes → GO/KEGG/Reactome; CpGs → genomic regions; metabolites → KEGG maps. Cross-layer consistency is key.<br><strong>Tools:</strong> OmicsAnalyst, IMPaLA, Joint Pathway Analysis.</p></div>
+</div>
+<div class="card"><div class="card-icon">🕸️</div><h4 data-zh="C. 調控網路推論" data-en="C. Regulatory network inference">調控網路推論</h4>
+<div data-lang="zh"><p>整合 RNA + ATAC + ChIP/CUT&amp;RUN 推 TF → enhancer → target gene → protein → metabolite 的因果鏈。<br><strong>工具：</strong>SCENIC+、Pando、GRNBoost2、CellOracle、MEGENA。</p></div>
+<div data-lang="en"><p>Combine RNA + ATAC + ChIP / CUT&amp;RUN to infer TF → enhancer → target gene → protein → metabolite chains.<br><strong>Tools:</strong> SCENIC+, Pando, GRNBoost2, CellOracle, MEGENA.</p></div>
+</div>
+<div class="card"><div class="card-icon">🎯</div><h4 data-zh="D. 預測 / 分類模型" data-en="D. Predictive / classification model">預測模型</h4>
+<div data-lang="zh"><p>將多體學 latent representation 當作輸入特徵，預測疾病亞型、藥物反應、預後。<br><strong>工具：</strong>DIABLO、Multi-omics autoencoder、PathME、scikit-learn / PyTorch + MOFA factors。</p></div>
+<div data-lang="en"><p>Use integrated representation as inputs for predicting subtype / response / outcome.<br><strong>Tools:</strong> DIABLO, multi-omics autoencoders, PathME, scikit-learn / PyTorch + MOFA factors.</p></div>
+</div>
+<div class="card" style="grid-column:1/-1;"><div class="card-icon">🔬</div><h4 data-zh="E. 因果推論 (Mendelian Randomization)" data-en="E. Causal inference (Mendelian Randomization)">E. 因果推論</h4>
+<div data-lang="zh"><p>結合 GWAS (SNP)、eQTL、pQTL、mQTL、metabolite QTL，推論「分子 A → 表型 B」是否有因果關係（而非僅相關）。<br><strong>工具：</strong>TwoSampleMR、SMR-HEIDI、MR-Egger、Mediation analysis。</p></div>
+<div data-lang="en"><p>Combine GWAS (SNPs), eQTL, pQTL, mQTL, metabolite QTL to infer whether "molecule A → phenotype B" is causal (not just correlated).<br><strong>Tools:</strong> TwoSampleMR, SMR-HEIDI, MR-Egger, mediation analysis.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動模擬" data-en="INTERACTIVE">互動模擬</div>
+<h2 data-zh="二、多體學模組富集模擬器" data-en="II. Multi-omics Module Enrichment Simulator">二、富集模擬</h2>
+<div data-lang="zh"><p>調整 factor weight，觀察哪些 GO / KEGG 通路在 RNA、Protein、Methylation 三層中同時顯著。<strong>跨層一致富集</strong>是判斷模組可信度的最強證據。</p></div>
+<div data-lang="en"><p>Adjust factor weights to see which GO / KEGG pathways are simultaneously significant across RNA, protein, methylation. <strong>Cross-layer concordant enrichment</strong> is the strongest evidence of module robustness.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="Factor strength" data-en="Factor strength">Strength</span> <span id="valStr">0.7</span></label><input type="range" id="sliderStr" min="0" max="100" value="70" step="1"></div>
+<div class="slider-group"><label><span data-zh="跨層一致性" data-en="Cross-layer concordance">Concordance</span> <span id="valCon">0.6</span></label><input type="range" id="sliderCon" min="0" max="100" value="60" step="1"></div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="statSig">—</span>
+  <span class="sim-stat fail" id="statDis">—</span>
+</div>
+<div class="chart-container"><canvas id="enrichChart"></canvas></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="視覺化" data-en="VISUALIZATION">視覺化</div>
+<h2 data-zh="三、多體學專屬視覺化" data-en="III. Multi-omics-specific Visualizations">三、視覺化</h2>
+<div class="card-grid cols-3">
+<div class="card"><h4>🌀 <span data-zh="Circos Plot" data-en="Circos Plot">Circos Plot</span></h4>
+<div data-lang="zh"><p>環狀圖整合基因組位置 + 多層資料。經典用於 TCGA 的 cancer genomics，現也用於多體學 module 視覺化。<br><strong>工具：</strong>circlize (R)、pyCircos。</p></div>
+<div data-lang="en"><p>Circular plot integrating genomic positions + multi-layer data. Classic in TCGA cancer genomics, now in multi-omics module display.<br><strong>Tools:</strong> circlize (R), pyCircos.</p></div>
+</div>
+<div class="card"><h4>🔥 <span data-zh="Multi-omics heatmap" data-en="Multi-omics heatmap">多層熱圖</span></h4>
+<div data-lang="zh"><p>樣本 × 多體 feature 的整合熱圖，分層標記每行屬於哪個 omics。<br><strong>工具：</strong>ComplexHeatmap、Multipanel layouts。</p></div>
+<div data-lang="en"><p>Sample × multi-layer feature heatmaps with per-omics annotation rows.<br><strong>Tools:</strong> ComplexHeatmap, multi-panel layouts.</p></div>
+</div>
+<div class="card"><h4>🌐 <span data-zh="網路圖 (Cytoscape)" data-en="Network plot (Cytoscape)">調控網路圖</span></h4>
+<div data-lang="zh"><p>節點為基因 / TF / 蛋白 / 代謝物（依層著色），邊為推論的調控/相關關係。<br><strong>工具：</strong>Cytoscape、igraph、Gephi、Holoviews。</p></div>
+<div data-lang="en"><p>Nodes = genes / TFs / proteins / metabolites (colored by layer); edges = inferred regulation / correlation.<br><strong>Tools:</strong> Cytoscape, igraph, Gephi, Holoviews.</p></div>
+</div>
+<div class="card"><h4>📊 <span data-zh="Variance decomposition plot" data-en="Variance decomposition plot">變異分解圖</span></h4>
+<div data-lang="zh"><p>MOFA+ 標誌性圖：每個 factor 在每層解釋多少變異。立刻看出 factor 是「共享」還是「層特異」。</p></div>
+<div data-lang="en"><p>Iconic MOFA+ plot: variance explained per factor per layer. Immediately reveals whether a factor is "shared" or "layer-specific".</p></div>
+</div>
+<div class="card"><h4>🧷 <span data-zh="Sankey diagram" data-en="Sankey diagram">Sankey 流向圖</span></h4>
+<div data-lang="zh"><p>視覺化「基因組 → 轉錄組 → 蛋白組 → 代謝」的訊號流向。常用於展示驅動突變的下游效應。</p></div>
+<div data-lang="en"><p>Visualizes "genome → transcriptome → proteome → metabolome" signal flow. Often used for driver-mutation downstream effects.</p></div>
+</div>
+<div class="card"><h4>📉 <span data-zh="UMAP / Joint embedding" data-en="UMAP / Joint embedding">聯合 UMAP</span></h4>
+<div data-lang="zh"><p>從 latent embedding 投影到 2D，著色細胞類型 / 樣本群組 / 模態。WNN 與 totalVI 預設輸出。</p></div>
+<div data-lang="en"><p>Project latent embedding to 2D, color by cell type / sample group / modality. Default for WNN and totalVI.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="跨組學模組視覺化" data-en="Cross-omics Module Visualization">視覺化範例</h2>
+<div class="code-tabs"><div class="code-tab-btns"><button class="code-tab-btn active" onclick="switchTab(this,'r1')">R / ComplexHeatmap</button><button class="code-tab-btn" onclick="switchTab(this,'py1')">Python / matplotlib</button></div>
+<div class="code-tab-content active" id="r1"><pre><span class="func">library</span>(ComplexHeatmap); <span class="func">library</span>(circlize)
+
+<span class="comment"># 三個 omics matrix (sample 為共同欄)</span>
+ht1 &lt;- <span class="func">Heatmap</span>(rna_mat,   name=<span class="str">"RNA"</span>,
+              col=<span class="func">colorRamp2</span>(<span class="func">c</span>(-<span class="num">2</span>,<span class="num">0</span>,<span class="num">2</span>), <span class="func">c</span>(<span class="str">"navy"</span>,<span class="str">"white"</span>,<span class="str">"firebrick"</span>)),
+              show_column_names=<span class="kw">FALSE</span>)
+ht2 &lt;- <span class="func">Heatmap</span>(prot_mat,  name=<span class="str">"Protein"</span>,
+              col=<span class="func">colorRamp2</span>(<span class="func">c</span>(-<span class="num">2</span>,<span class="num">0</span>,<span class="num">2</span>), <span class="func">c</span>(<span class="str">"purple"</span>,<span class="str">"white"</span>,<span class="str">"orange"</span>)),
+              show_column_names=<span class="kw">FALSE</span>)
+ht3 &lt;- <span class="func">Heatmap</span>(methy_mat, name=<span class="str">"Methylation"</span>,
+              col=<span class="func">colorRamp2</span>(<span class="func">c</span>(<span class="num">0</span>,<span class="num">0.5</span>,<span class="num">1</span>), <span class="func">c</span>(<span class="str">"yellow"</span>,<span class="str">"white"</span>,<span class="str">"blue"</span>)))
+
+<span class="comment"># Vertically stack — 共用 sample axis</span>
+ht_list &lt;- ht1 %v% ht2 %v% ht3
+<span class="func">draw</span>(ht_list, annotation_legend_side=<span class="str">"right"</span>)
+
+<span class="comment"># Circos 跨層連結（基因組位置 → 多層）</span>
+<span class="func">circos.initializeWithIdeogram</span>()
+<span class="func">circos.genomicTrack</span>(rna_bed, ylim=<span class="func">c</span>(-<span class="num">2</span>,<span class="num">2</span>), panel.fun=<span class="kw">function</span>(...) <span class="func">circos.genomicLines</span>(...))</pre></div>
+<div class="code-tab-content" id="py1"><pre><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">from</span> matplotlib.gridspec <span class="kw">import</span> GridSpec
+
+fig = plt.figure(figsize=(<span class="num">12</span>,<span class="num">10</span>))
+gs  = GridSpec(<span class="num">3</span>,<span class="num">1</span>, height_ratios=[<span class="num">3</span>,<span class="num">2</span>,<span class="num">2</span>])
+
+<span class="comment"># Vertical multi-omics heatmap stack</span>
+<span class="kw">for</span> i,(mat, ttl, cmap) <span class="kw">in</span> <span class="func">enumerate</span>(zip(
+    [rna_z, prot_z, methy_beta],
+    [<span class="str">"RNA z"</span>, <span class="str">"Protein z"</span>, <span class="str">"Methylation β"</span>],
+    [<span class="str">"RdBu_r"</span>, <span class="str">"PuOr"</span>, <span class="str">"YlGnBu"</span>])):
+    ax = fig.add_subplot(gs[i])
+    sns.heatmap(mat, cmap=cmap, ax=ax, cbar_kws=<span class="kw">dict</span>(label=ttl))
+    ax.set_title(ttl)
+plt.tight_layout()
+plt.savefig(<span class="str">"multi_omics_heatmap.pdf"</span>)</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3>📝 <span data-zh="自我檢測" data-en="Self-Check">自我檢測</span></h3>
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">1. 為什麼「跨層一致富集」是模組可信度的最強證據？</p>
+<p data-lang="en">1. Why is "cross-layer concordant enrichment" the strongest evidence of module robustness?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 它跑得最快</span><span data-lang="en">A. Fastest to compute</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 它需要最少樣本</span><span data-lang="en">B. Needs fewest samples</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 多層同時顯著難以由單層技術偽影或機率產生</span><span data-lang="en">C. Concordance across layers is unlikely from per-layer artifacts or chance</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 軟體預設就會顯示</span><span data-lang="en">D. Default in software</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">2. Mendelian Randomization 整合 SNP + eQTL 的最大價值是？</p>
+<p data-lang="en">2. The biggest value of MR with SNPs + eQTLs?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 增加樣本數</span><span data-lang="en">A. Increases sample size</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 從相關推論到因果方向</span><span data-lang="en">B. Moves from correlation to causality</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 速度更快</span><span data-lang="en">C. Faster</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 取代差異表達</span><span data-lang="en">D. Replaces DE analysis</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="0">
+<p data-lang="zh">3. 想視覺化基因組位置 × 多層資料，最經典選擇？</p>
+<p data-lang="en">3. Best classic visualization for genomic positions × multi-layer data?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. Circos plot</span><span data-lang="en">A. Circos plot</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. Pie chart</span><span data-lang="en">B. Pie chart</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. Box plot</span><span data-lang="en">C. Box plot</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. Bar chart</span><span data-lang="en">D. Bar chart</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<nav class="page-nav">
+<a href="integration.html"><span class="nav-dir" data-zh="← 上一步" data-en="← Prev">← 上一步</span><span class="nav-title" data-zh="Step 10: 整合方法 (Integration Methods)" data-en="Step 10: Integration Methods">Step 10: 整合方法 (Integration Methods)</span></a>
+<a href="case-studies.html"><span class="nav-dir" data-zh="下一步 →" data-en="Next →">下一步 →</span><span class="nav-title" data-zh="Step 12: 實戰案例 (Case Studies)" data-en="Step 12: Case Studies">Step 12: 實戰案例 (Case Studies)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+function switchTab(b,id){const p=b.closest('.code-tabs');p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.remove('active'));p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(id).classList.add('active');}
+
+const pathways=['Cell cycle','TGF-β','PI3K/AKT','Apoptosis','Glycolysis','Inflammation','Lipid metabolism','OXPHOS'];
+const enrichChart=new Chart(document.getElementById('enrichChart'),{type:'bar',data:{labels:pathways,datasets:[
+  {label:'RNA',data:[],backgroundColor:'rgba(26,107,90,0.7)'},
+  {label:'Protein',data:[],backgroundColor:'rgba(142,68,173,0.7)'},
+  {label:'Methylation',data:[],backgroundColor:'rgba(230,126,34,0.7)'}
+]},options:{responsive:true,maintainAspectRatio:false,animation:false,plugins:{legend:{position:'top'}},scales:{y:{title:{display:true,text:'-log10(p)'},min:0,max:10}}}});
+
+function updateEnrich(){
+  const s=+document.getElementById('sliderStr').value/100;
+  const c=+document.getElementById('sliderCon').value/100;
+  document.getElementById('valStr').textContent=s.toFixed(2);
+  document.getElementById('valCon').textContent=c.toFixed(2);
+  const rna=pathways.map((_,i)=>Math.max(0.3,s*8 - i*0.3 + Math.random()*1.5));
+  const prot=rna.map(v=>c*v+(1-c)*(Math.random()*2));
+  const me=rna.map(v=>c*v*0.85+(1-c)*(Math.random()*2));
+  enrichChart.data.datasets[0].data=rna;
+  enrichChart.data.datasets[1].data=prot;
+  enrichChart.data.datasets[2].data=me;
+  // count sig (-log10 p > 1.3) in all three
+  let sig=0,dis=0;
+  rna.forEach((_,i)=>{
+    const a=rna[i]>1.3, b=prot[i]>1.3, m=me[i]>1.3;
+    if(a&&b&&m) sig++;
+    else if(a||b||m) dis++;
+  });
+  const L=I18n.get();
+  document.getElementById('statSig').textContent=(L==='zh'?'三層一致顯著：':'Concordant: ')+sig;
+  document.getElementById('statDis').textContent=(L==='zh'?'僅單層顯著：':'Discordant: ')+dis;
+  enrichChart.update('none');
+}
+['sliderStr','sliderCon'].forEach(id=>document.getElementById(id).addEventListener('input',updateEnrich));
+document.addEventListener('langchange',updateEnrich);
+updateEnrich();
+
+const QF={
+  zh:{q1_y:'跨層同時顯著難以由單層技術假象造成。',q1_n:'正確答案已標示。',q2_y:'用 SNP 當工具變數推論因果方向，是 MR 的核心。',q2_n:'正確答案已標示。',q3_y:'Circos plot 是基因組位置 × 多層的經典視覺化。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'Concordance across layers is unlikely from per-layer artifacts.',q1_n:'Correct answer is highlighted.',q2_y:'Using SNPs as instruments to infer causality is MR core.',q2_n:'Correct answer is highlighted.',q3_y:'Circos plot is the classic genomic-position × multi-layer visualization.',q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi+1)+'_'+(ok?'y':'n')]||'');});});});
+</script>
+</body></html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Multi-Omics Interactive Tutorial</title>
+<meta name="description" content="Comprehensive bilingual multi-omics integration interactive tutorial — from each omics layer to MOFA+/WNN/totalVI/GLUE integration methods.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<header class="hub-hero"><div style="position:relative;z-index:1;">
+<h1 data-zh="多體學 (Multi-Omics) 互動式教學" data-en="Multi-Omics Interactive Tutorial">多體學 (Multi-Omics) 互動式教學</h1>
+<p data-lang="zh">從單一組學到跨組學整合 — 12 個章節帶你掌握 Genome、Transcriptome、Epigenome、Proteome、Metabolome、Microbiome、Spatial 與單細胞多體學，並學習 MOFA+、Seurat WNN、totalVI、scGLUE 等先進整合方法。</p>
+<p data-lang="en">From single-layer omics to cross-omics integration — 12 chapters covering Genome, Transcriptome, Epigenome, Proteome, Metabolome, Microbiome, Spatial, and single-cell multi-omics, plus MOFA+, Seurat WNN, totalVI, scGLUE and other integration methods.</p>
+</div></header>
+
+<h2 class="hub-section-title"><span>01</span> <span data-zh="基礎篇：七大組學層" data-en="Foundations: Seven Omics Layers">基礎篇：七大組學層</span></h2>
+<div class="hub-steps-grid">
+  <a href="overview.html" class="hub-card"><div class="hub-emoji">🌐</div><span class="step-num">Step 1</span><h3 data-zh="總覽 (Overview)" data-en="Overview">總覽</h3><p data-lang="zh">什麼是多體學？為何要整合？The Central Dogma 與 omics 層級關係。</p><p data-lang="en">What is multi-omics? Why integrate? The central dogma and omics hierarchy.</p></a>
+  <a href="genomics.html" class="hub-card"><div class="hub-emoji">🧬</div><span class="step-num">Step 2</span><h3 data-zh="基因體學 (Genomics)" data-en="Genomics">基因體學</h3><p data-lang="zh">WGS / WES、SNP、CNV、結構變異與變異註釋流程。</p><p data-lang="en">WGS / WES, SNPs, CNVs, structural variants, and variant annotation.</p></a>
+  <a href="transcriptomics.html" class="hub-card"><div class="hub-emoji">📜</div><span class="step-num">Step 3</span><h3 data-zh="轉錄體學 (Transcriptomics)" data-en="Transcriptomics">轉錄體學</h3><p data-lang="zh">Bulk RNA-seq、scRNA-seq、長讀長定序與 isoform 分析。</p><p data-lang="en">Bulk RNA-seq, scRNA-seq, long-read sequencing, and isoform analysis.</p></a>
+  <a href="epigenomics.html" class="hub-card"><div class="hub-emoji">🎚️</div><span class="step-num">Step 4</span><h3 data-zh="表觀基因體學 (Epigenomics)" data-en="Epigenomics">表觀基因體學</h3><p data-lang="zh">DNA 甲基化、ATAC-seq 染色質可及性、ChIP-seq 與 Hi-C。</p><p data-lang="en">DNA methylation, ATAC-seq chromatin accessibility, ChIP-seq, and Hi-C.</p></a>
+  <a href="proteomics.html" class="hub-card"><div class="hub-emoji">🧪</div><span class="step-num">Step 5</span><h3 data-zh="蛋白質體學 (Proteomics)" data-en="Proteomics">蛋白質體學</h3><p data-lang="zh">LC-MS/MS 質譜、TMT/iTRAQ、抗體陣列與 PTM 分析。</p><p data-lang="en">LC-MS/MS, TMT/iTRAQ, antibody arrays, and PTM analysis.</p></a>
+  <a href="metabolomics.html" class="hub-card"><div class="hub-emoji">⚗️</div><span class="step-num">Step 6</span><h3 data-zh="代謝體學 (Metabolomics)" data-en="Metabolomics">代謝體學</h3><p data-lang="zh">標靶/非標靶代謝體、GC-MS、NMR 與通路分析。</p><p data-lang="en">Targeted / untargeted metabolomics, GC-MS, NMR, and pathway analysis.</p></a>
+  <a href="microbiome.html" class="hub-card"><div class="hub-emoji">🦠</div><span class="step-num">Step 7</span><h3 data-zh="微生物體學 (Microbiome)" data-en="Microbiome">微生物體學</h3><p data-lang="zh">16S rRNA、Shotgun metagenomics、功能基因與宿主整合。</p><p data-lang="en">16S rRNA, shotgun metagenomics, functional genes, and host integration.</p></a>
+</div>
+
+<h2 class="hub-section-title"><span>02</span> <span data-zh="進階篇：整合與應用" data-en="Advanced: Integration & Applications">進階篇：整合與應用</span></h2>
+<div class="hub-steps-grid">
+  <a href="spatial.html" class="hub-card"><div class="hub-emoji">🗺️</div><span class="step-num">Advanced</span><h3 data-zh="空間多體學 (Spatial Omics)" data-en="Spatial Omics">空間多體學</h3><p data-lang="zh">Visium、Visium HD、Stereo-seq、Xenium、MERFISH 與 CosMx 平台比較。</p><p data-lang="en">Visium, Visium HD, Stereo-seq, Xenium, MERFISH, and CosMx platform comparison.</p></a>
+  <a href="sc-multiomics.html" class="hub-card"><div class="hub-emoji">🔬</div><span class="step-num">Advanced</span><h3 data-zh="單細胞多體學 (SC Multi-omics)" data-en="Single-cell Multi-omics">單細胞多體學</h3><p data-lang="zh">CITE-seq (RNA+蛋白)、10X Multiome (RNA+ATAC)、scNMT-seq 三組學。</p><p data-lang="en">CITE-seq (RNA + protein), 10X Multiome (RNA + ATAC), scNMT-seq tri-omics.</p></a>
+  <a href="integration.html" class="hub-card"><div class="hub-emoji">🔗</div><span class="step-num">Advanced</span><h3 data-zh="整合方法 (Integration Methods)" data-en="Integration Methods">整合方法</h3><p data-lang="zh">MOFA+、Seurat WNN、totalVI、MultiVI、scGLUE、DIABLO 等核心工具。</p><p data-lang="en">MOFA+, Seurat WNN, totalVI, MultiVI, scGLUE, DIABLO and key tools.</p></a>
+  <a href="downstream.html" class="hub-card"><div class="hub-emoji">📈</div><span class="step-num">Advanced</span><h3 data-zh="下游分析與視覺化" data-en="Downstream Analysis & Visualization">下游分析與視覺化</h3><p data-lang="zh">跨組學模組偵測、功能富集、迴歸網路與多體學圖形展示。</p><p data-lang="en">Cross-omics module detection, functional enrichment, regulatory networks, and multi-omics visualization.</p></a>
+  <a href="case-studies.html" class="hub-card"><div class="hub-emoji">📚</div><span class="step-num">Advanced</span><h3 data-zh="實戰案例 (Case Studies)" data-en="Case Studies">實戰案例</h3><p data-lang="zh">TCGA pan-cancer、人類細胞圖譜 (HCA)、阿茲海默症等代表案例。</p><p data-lang="en">TCGA pan-cancer, Human Cell Atlas, Alzheimer's, and other landmark studies.</p></a>
+</div>
+
+<h2 class="hub-section-title"><span>03</span> <span data-zh="延伸學習" data-en="Further Learning">延伸學習</span></h2>
+<div class="hub-steps-grid">
+  <a href="references/index.html" class="hub-card"><div class="hub-emoji">📚</div><span class="step-num">References</span><h3 data-zh="參考文獻與資料庫" data-en="References & Databases">參考文獻與資料庫</h3><p data-lang="zh">12 章節對應的學術論文、Best Practices、benchmarks 與公開資料庫整理，附 DOI 連結與疑義注記。</p><p data-lang="en">Papers, best-practice reviews, benchmarks, and public databases for all 12 chapters — with DOI links and errata.</p></a>
+  <a href="multiomics-quiz/index.html" class="hub-card" target="_blank" rel="noopener"><div class="hub-emoji">📝</div><span class="step-num">Quiz</span><h3 data-zh="互動式考題" data-en="Interactive Quiz">互動式考題</h3><p data-lang="zh">涵蓋 12 章節的單選、多選、是非題，內建錯題複習、隨機練習、考試模式與多使用者進度。</p><p data-lang="en">Single-choice, multi-select, and true/false questions across all 12 chapters — wrong-answer review, random practice, exam mode, and multi-user progress tracking.</p></a>
+</div>
+
+<h2 class="hub-section-title"><span>04</span> <span data-zh="學習地圖" data-en="Learning Map">學習地圖</span></h2>
+<div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+<div class="omics-stack">
+  <div class="layer" style="border-color:var(--c-omics-genome);"><span class="emoji">🧬</span><span class="lname">Genome (DNA)</span><span class="desc" data-lang="zh">遺傳藍圖 — 哪些變異存在？</span><span class="desc" data-lang="en">Genetic blueprint — what variants exist?</span></div>
+  <div class="layer" style="border-color:var(--c-omics-epigenome);"><span class="emoji">🎚️</span><span class="lname">Epigenome</span><span class="desc" data-lang="zh">調控層 — 哪些基因可以被表達？</span><span class="desc" data-lang="en">Regulatory layer — which genes can be expressed?</span></div>
+  <div class="layer" style="border-color:var(--c-omics-transcriptome);"><span class="emoji">📜</span><span class="lname">Transcriptome (RNA)</span><span class="desc" data-lang="zh">表達層 — 哪些基因正在被表達？</span><span class="desc" data-lang="en">Expression layer — which genes are being expressed?</span></div>
+  <div class="layer" style="border-color:var(--c-omics-proteome);"><span class="emoji">🧪</span><span class="lname">Proteome</span><span class="desc" data-lang="zh">功能執行者 — 細胞實際在做什麼？</span><span class="desc" data-lang="en">Functional executor — what is the cell actually doing?</span></div>
+  <div class="layer" style="border-color:var(--c-omics-metabolome);"><span class="emoji">⚗️</span><span class="lname">Metabolome</span><span class="desc" data-lang="zh">表型最接近層 — 結果如何呈現？</span><span class="desc" data-lang="en">Closest to phenotype — what is the outcome?</span></div>
+  <div class="layer" style="border-color:var(--c-omics-microbiome);"><span class="emoji">🦠</span><span class="lname">Microbiome</span><span class="desc" data-lang="zh">外源組學 — 共生微生物如何影響宿主？</span><span class="desc" data-lang="en">External omics — how do commensal microbes influence the host?</span></div>
+  <div class="layer" style="border-color:var(--c-omics-spatial);"><span class="emoji">🗺️</span><span class="lname">Spatial</span><span class="desc" data-lang="zh">空間維度 — 細胞在組織中的位置與鄰里。</span><span class="desc" data-lang="en">Spatial dimension — cell location and neighborhood in tissue.</span></div>
+</div>
+</div>
+
+<div style="height:60px"></div>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial · <span data-zh="多體學互動式教學" data-en="Multi-Omics Interactive Tutorial">多體學互動式教學</span></footer>
+<script src="i18n.js"></script>
+</body></html>

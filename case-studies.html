@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Step 12: Case Studies — Multi-Omics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="多體學教學" data-en="Multi-Omics Tutorial">多體學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="overview.html">Overview</a></li>
+    <li><a href="genomics.html">Genome</a></li>
+    <li><a href="transcriptomics.html">Transcriptome</a></li>
+    <li><a href="epigenomics.html">Epigenome</a></li>
+    <li><a href="proteomics.html">Proteome</a></li>
+    <li><a href="metabolomics.html">Metabolome</a></li>
+    <li><a href="microbiome.html">Microbiome</a></li>
+    <li><a href="spatial.html">Spatial</a></li>
+    <li><a href="sc-multiomics.html">SC-Multi</a></li>
+    <li><a href="integration.html">Integration</a></li>
+    <li><a href="downstream.html">Downstream</a></li>
+    <li><a href="case-studies.html" class="active">Cases</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">STEP 12 / 12</div>
+<h1 data-zh="實戰案例 (Case Studies)" data-en="Case Studies">實戰案例 (Case Studies)</h1>
+<p class="subtitle" data-lang="zh">從 TCGA pan-cancer 到 IBDMDB、HCA、CPTAC、CCLE — 用代表性研究串起多體學的實作思維。</p>
+<p class="subtitle" data-lang="en">From TCGA pan-cancer to IBDMDB, HCA, CPTAC, CCLE — landmark studies that illustrate how multi-omics is done in practice.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="案例 1" data-en="CASE 1">案例 1</div>
+<h2 data-zh="一、TCGA Pan-Cancer Atlas — 大規模癌症多體學" data-en="I. TCGA Pan-Cancer Atlas — Large-scale Cancer Multi-omics">一、TCGA Pan-Cancer Atlas</h2>
+<div data-lang="zh">
+<p><strong>The Cancer Genome Atlas (TCGA)</strong> 是多體學整合的奠基性資源。涵蓋 33 種癌症、超過 11,000 名患者，每個樣本同時測量：</p>
+<ul>
+<li><strong>Genomics：</strong>WES + SNP array → somatic SNV / CNV / SV</li>
+<li><strong>Transcriptomics：</strong>RNA-seq (mRNA + miRNA)</li>
+<li><strong>Epigenomics：</strong>Illumina 450K / EPIC methylation array</li>
+<li><strong>Proteomics：</strong>RPPA (~300 蛋白) — CPTAC 後續補上深度 MS</li>
+<li><strong>Clinical：</strong>存活、分期、治療反應</li>
+</ul>
+<p><strong>關鍵發現：</strong>2014 年 Pan-Cancer 文章用 iCluster 整合 33 種癌症，發現了「<strong>跨組織但分子相似的腫瘤群</strong>」（如 squamous-like 跨肺、頭頸、子宮頸），重塑了腫瘤分類。</p>
+</div>
+<div data-lang="en">
+<p><strong>The Cancer Genome Atlas (TCGA)</strong> is the foundational multi-omics resource. Covers 33 cancer types, &gt; 11,000 patients, with each sample measured for:</p>
+<ul>
+<li><strong>Genomics:</strong> WES + SNP array → somatic SNV / CNV / SV</li>
+<li><strong>Transcriptomics:</strong> RNA-seq (mRNA + miRNA)</li>
+<li><strong>Epigenomics:</strong> Illumina 450K / EPIC methylation array</li>
+<li><strong>Proteomics:</strong> RPPA (~300 proteins) — CPTAC later added deep MS</li>
+<li><strong>Clinical:</strong> survival, stage, response</li>
+</ul>
+<p><strong>Key finding:</strong> The 2014 Pan-Cancer paper used iCluster on 33 cancer types and discovered "<strong>molecularly similar tumor clusters across tissues</strong>" (e.g., squamous-like across lung, head-neck, cervix), reshaping cancer taxonomy.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>對你的啟發：</strong>TCGA 證明大樣本 + 多體整合可重新定義疾病分類。但成功的前提是<strong>樣本配對嚴格、品質一致、計算流程透明</strong>。可至 <code>portal.gdc.cancer.gov</code> 下載免費資料。</span>
+<span data-lang="en"><strong>Takeaway:</strong> TCGA proves large-N + multi-omics can redefine disease taxonomy — but only with strict sample pairing, consistent quality, and transparent pipelines. Free data: <code>portal.gdc.cancer.gov</code>.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="案例 2" data-en="CASE 2">案例 2</div>
+<h2 data-zh="二、CPTAC — 深度蛋白組整合的範本" data-en="II. CPTAC — A Template for Deep Proteomics Integration">二、CPTAC</h2>
+<div data-lang="zh">
+<p><strong>Clinical Proteomic Tumor Analysis Consortium (CPTAC)</strong>為 TCGA 樣本補上 <strong>深度 LC-MS/MS 蛋白組與磷酸化蛋白組</strong>。</p>
+<p><strong>關鍵見解：</strong></p>
+<ul>
+<li>許多 mRNA 高表現的基因蛋白卻不上調 → 揭示翻譯後調控的重要性</li>
+<li>磷酸化資料找到 kinase 通路的「可標靶 cluster」，提供治療線索</li>
+<li>蛋白+RNA 整合的存活預測 AUC 高於單組學 5~10%</li>
+</ul>
+<p><strong>結果：</strong>確立了「<strong>蛋白組是癌症分型不可或缺的一層</strong>」，影響了 NCI Precision Medicine Initiative 與多家藥廠的標靶開發。</p>
+</div>
+<div data-lang="en">
+<p><strong>Clinical Proteomic Tumor Analysis Consortium (CPTAC)</strong> added <strong>deep LC-MS/MS proteomics and phosphoproteomics</strong> to TCGA samples.</p>
+<p><strong>Key insights:</strong></p>
+<ul>
+<li>Many high-mRNA genes did not show high protein → highlighting post-translational control</li>
+<li>Phospho data identified "targetable clusters" of kinase pathways → therapeutic clues</li>
+<li>Protein + RNA integration improved survival prediction AUC by 5–10% over single-omics</li>
+</ul>
+<p><strong>Outcome:</strong> Established proteomics as an <strong>indispensable layer for cancer classification</strong>; influenced NCI's Precision Medicine Initiative and pharma drug pipelines.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="案例 3" data-en="CASE 3">案例 3</div>
+<h2 data-zh="三、IBDMDB / HMP2 — 微生物-宿主多體學金標準" data-en="III. IBDMDB / HMP2 — Gold Standard Microbiome-Host Multi-omics">三、IBDMDB / HMP2</h2>
+<div data-lang="zh">
+<p><strong>Inflammatory Bowel Disease Multi'omics Database (IBDMDB)</strong>追蹤 132 位 IBD 患者超過 1 年，每 2 週收集：</p>
+<ul>
+<li>糞便：16S + shotgun metagenomics + meta-transcriptomics + 代謝體</li>
+<li>血液：cytokine、抗體、serology</li>
+<li>切片：宿主 RNA-seq、組織病理</li>
+</ul>
+<p><strong>關鍵發現：</strong>IBD 患者腸道微生物多樣性下降、特定菌群 (如 <em>Faecalibacterium prausnitzii</em>) 減少；同時宿主 IFN 反應上升、SCFA 代謝物下降。<strong>微生物 + 代謝 + 免疫</strong>三層共變模式可預測「疾病活化」的早期信號。</p>
+</div>
+<div data-lang="en">
+<p><strong>IBDMDB</strong> followed 132 IBD patients over a year with biweekly sampling:</p>
+<ul>
+<li>Stool: 16S + shotgun metagenomics + meta-transcriptomics + metabolomics</li>
+<li>Blood: cytokines, antibodies, serology</li>
+<li>Biopsy: host RNA-seq, histopathology</li>
+</ul>
+<p><strong>Findings:</strong> IBD patients show reduced gut diversity, depletion of taxa like <em>Faecalibacterium prausnitzii</em>; concurrent host IFN response increase and SCFA metabolite drop. The <strong>microbiome + metabolite + immune</strong> tri-layer co-variation predicts early flare signals.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="案例 4" data-en="CASE 4">案例 4</div>
+<h2 data-zh="四、Human Cell Atlas (HCA) — 單細胞跨組織多體學" data-en="IV. Human Cell Atlas (HCA) — Cross-tissue Single-cell Multi-omics">四、Human Cell Atlas</h2>
+<div data-lang="zh">
+<p><strong>HCA</strong> 旨在繪製人體所有細胞類型的單細胞分子圖譜。已涵蓋 30+ 組織、超過 5000 萬細胞，整合：</p>
+<ul>
+<li>scRNA-seq（主軸）</li>
+<li>10X Multiome（RNA + ATAC）— 提供 regulatory landscape</li>
+<li>CITE-seq（RNA + 蛋白）— 確認表面 marker</li>
+<li>Spatial Visium / Xenium — 保留組織位置</li>
+</ul>
+<p><strong>工具突破：</strong>scGLUE 在 HCA 大規模 unpaired 整合中表現最佳，能處理百萬細胞而不犧牲解析度。整合結果發現了多個原本未被認識的細胞亞型（如肺部 RAS 細胞、心臟纖維母細胞分群）。</p>
+</div>
+<div data-lang="en">
+<p><strong>HCA</strong> maps every human cell type at single-cell resolution. &gt; 30 tissues, &gt; 50 million cells, integrating:</p>
+<ul>
+<li>scRNA-seq (main)</li>
+<li>10X Multiome (RNA + ATAC) — regulatory landscape</li>
+<li>CITE-seq (RNA + protein) — surface marker confirmation</li>
+<li>Spatial Visium / Xenium — tissue position</li>
+</ul>
+<p><strong>Tool breakthrough:</strong> scGLUE excels at HCA-scale unpaired integration — millions of cells without losing resolution. Revealed previously unrecognized subtypes (e.g., pulmonary RAS cells, cardiac fibroblast subpopulations).</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="案例 5" data-en="CASE 5">案例 5</div>
+<h2 data-zh="五、阿茲海默症多體學 — 神經退化的整合視角" data-en="V. Alzheimer's Multi-omics — Integrative View of Neurodegeneration">五、阿茲海默症 (AD) 多體學</h2>
+<div data-lang="zh">
+<p><strong>ROSMAP、Mount Sinai Brain Bank、AMP-AD</strong>等聯盟合作，對數千例 AD 大腦切片進行整合：</p>
+<ul>
+<li>WGS + GWAS：APOE-ε4 是最強遺傳風險</li>
+<li>Bulk + scRNA-seq：神經元、星形膠質細胞、microglia 的細胞特異性失調</li>
+<li>Methylation array + ATAC：揭示 microglia enhancer landscape 重塑</li>
+<li>Proteomics + metabolomics：神經發炎與脂質代謝改變</li>
+</ul>
+<p><strong>整合發現：</strong>用 MOFA+ 在多層整合後，<strong>Factor 3</strong>同時關聯 microglia 活化、補體系統蛋白上調與 cholesterol 代謝下降 → 構成新的「免疫-脂質-神經退化」軸，為新藥研發提供候選通路。</p>
+</div>
+<div data-lang="en">
+<p><strong>ROSMAP, Mount Sinai Brain Bank, AMP-AD</strong> consortia integrated thousands of AD brain samples:</p>
+<ul>
+<li>WGS + GWAS: APOE-ε4 the strongest genetic risk</li>
+<li>Bulk + scRNA-seq: cell-type-specific dysregulation in neurons, astrocytes, microglia</li>
+<li>Methylation array + ATAC: microglia enhancer landscape remodeling</li>
+<li>Proteomics + metabolomics: neuroinflammation and altered lipid metabolism</li>
+</ul>
+<p><strong>Integrative finding:</strong> MOFA+ on multi-layer data revealed <strong>Factor 3</strong> co-associating microglia activation, complement protein upregulation, and cholesterol metabolism decline → defining a new "immune-lipid-neurodegeneration" axis for drug targeting.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="共通教訓" data-en="LESSONS">共通教訓</div>
+<h2 data-zh="六、五個案例的共通教訓" data-en="VI. Five Cross-Case Lessons">六、五個案例的共通教訓</h2>
+<table class="comp-table">
+<thead><tr>
+<th data-zh="教訓" data-en="Lesson">教訓</th>
+<th data-zh="說明" data-en="Description">說明</th>
+</tr></thead>
+<tbody>
+<tr><td data-lang="zh"><strong>① 大樣本是基礎</strong></td><td data-lang="zh">所有有影響力的多體學研究都基於 100+ 樣本／百萬細胞。小樣本要當 pilot 不要當結論。</td><td data-lang="en"><strong>① Large N is foundational</strong></td><td data-lang="en">All impactful studies use 100+ samples or millions of cells. Treat small N as pilot, not conclusion.</td></tr>
+<tr><td data-lang="zh"><strong>② 配對品質決定一切</strong></td><td data-lang="zh">"Same patient, same time-point" 的 paired 設計遠強於 unpaired。如果非要 unpaired，務必選 anchor-based 方法 (scGLUE、Harmony)。</td><td data-lang="en"><strong>② Pairing quality is everything</strong></td><td data-lang="en">"Same patient, same time" paired designs beat unpaired. If unpaired is unavoidable, use anchor-based methods (scGLUE, Harmony).</td></tr>
+<tr><td data-lang="zh"><strong>③ 整合是手段，不是目的</strong></td><td data-lang="zh">每個成功案例都回答了一個明確的生物學問題（分型、預後、機制）。不要「為了 MOFA 而 MOFA」。</td><td data-lang="en"><strong>③ Integration is means, not goal</strong></td><td data-lang="en">Every successful case answers a specific biological question (subtyping, prognosis, mechanism). Don't "MOFA for MOFA's sake".</td></tr>
+<tr><td data-lang="zh"><strong>④ 跨層共識最有說服力</strong></td><td data-lang="zh">當基因組變異 + 表觀失調 + RNA 上升 + 蛋白上升 + 代謝物異常都指向同個基因，這才是真訊號。</td><td data-lang="en"><strong>④ Cross-layer consensus is most convincing</strong></td><td data-lang="en">When genomic variant + epigenetic dysregulation + RNA up + protein up + metabolite anomaly all point to the same gene, that's signal.</td></tr>
+<tr><td data-lang="zh"><strong>⑤ 開放資料 + 開源工具</strong></td><td data-lang="zh">TCGA、CPTAC、HMP2、HCA、AMP-AD 都是公開可下載的；MOFA+、Seurat、scGLUE 都是 open source。多體學的發展高度依賴開放生態。</td><td data-lang="en"><strong>⑤ Open data + open-source tools</strong></td><td data-lang="en">TCGA, CPTAC, HMP2, HCA, AMP-AD are all open; MOFA+, Seurat, scGLUE are open source. Multi-omics depends on the open ecosystem.</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="資源" data-en="RESOURCES">資源</div>
+<h2 data-zh="七、延伸資源 (公開資料 + 工具)" data-en="VII. Further Resources (Open Data + Tools)">七、延伸資源</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4 data-zh="📊 公開資料集" data-en="📊 Public datasets">公開資料集</h4>
+<div data-lang="zh"><ul>
+<li><strong>TCGA / Pan-Cancer：</strong>portal.gdc.cancer.gov</li>
+<li><strong>CPTAC：</strong>proteomics.cancer.gov</li>
+<li><strong>HMP2 / IBDMDB：</strong>ibdmdb.org</li>
+<li><strong>HCA：</strong>data.humancellatlas.org</li>
+<li><strong>AMP-AD / Synapse：</strong>synapse.org</li>
+<li><strong>GTEx (eQTL/sQTL)：</strong>gtexportal.org</li>
+<li><strong>UK Biobank：</strong>ukbiobank.ac.uk (含 pQTL)</li>
+</ul></div>
+<div data-lang="en"><ul>
+<li><strong>TCGA / Pan-Cancer:</strong> portal.gdc.cancer.gov</li>
+<li><strong>CPTAC:</strong> proteomics.cancer.gov</li>
+<li><strong>HMP2 / IBDMDB:</strong> ibdmdb.org</li>
+<li><strong>HCA:</strong> data.humancellatlas.org</li>
+<li><strong>AMP-AD / Synapse:</strong> synapse.org</li>
+<li><strong>GTEx (eQTL / sQTL):</strong> gtexportal.org</li>
+<li><strong>UK Biobank:</strong> ukbiobank.ac.uk (incl. pQTL)</li>
+</ul></div>
+</div>
+<div class="card"><h4 data-zh="🛠️ 整合工具" data-en="🛠️ Integration tools">整合工具</h4>
+<div data-lang="zh"><ul>
+<li><strong>MOFA+：</strong>biofam.github.io/MOFA2</li>
+<li><strong>Seurat：</strong>satijalab.org/seurat</li>
+<li><strong>scvi-tools (totalVI/MultiVI)：</strong>scvi-tools.org</li>
+<li><strong>scGLUE：</strong>scglue.readthedocs.io</li>
+<li><strong>mixOmics (DIABLO)：</strong>mixomics.org</li>
+<li><strong>Squidpy / Spateo：</strong>squidpy.readthedocs.io</li>
+<li><strong>iClusterPlus：</strong>Bioconductor</li>
+</ul></div>
+<div data-lang="en"><ul>
+<li><strong>MOFA+:</strong> biofam.github.io/MOFA2</li>
+<li><strong>Seurat:</strong> satijalab.org/seurat</li>
+<li><strong>scvi-tools (totalVI / MultiVI):</strong> scvi-tools.org</li>
+<li><strong>scGLUE:</strong> scglue.readthedocs.io</li>
+<li><strong>mixOmics (DIABLO):</strong> mixomics.org</li>
+<li><strong>Squidpy / Spateo:</strong> squidpy.readthedocs.io</li>
+<li><strong>iClusterPlus:</strong> Bioconductor</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3>📝 <span data-zh="最終測驗" data-en="Final Quiz">最終測驗</span></h3>
+<div class="quiz-q" data-answer="2">
+<p data-lang="zh">1. TCGA Pan-Cancer 整合最重要的發現？</p>
+<p data-lang="en">1. The most important finding from TCGA Pan-Cancer integration?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 每種癌症都各不相同</span><span data-lang="en">A. Every cancer is unique</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. RNA = 蛋白</span><span data-lang="en">B. RNA = protein</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 跨組織但分子相似的腫瘤群 → 重塑分類</span><span data-lang="en">C. Molecularly similar tumors across tissues → new taxonomy</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 多體學無法分群</span><span data-lang="en">D. Multi-omics can't cluster</span></div>
+</div><div class="quiz-feedback" id="fb1"></div></div>
+
+<div class="quiz-q" data-answer="3">
+<p data-lang="zh">2. IBDMDB 的設計最特別之處？</p>
+<p data-lang="en">2. Most distinctive feature of IBDMDB design?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 只用 16S</span><span data-lang="en">A. 16S only</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 只測一次</span><span data-lang="en">B. Single time-point</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 只看血液</span><span data-lang="en">C. Blood only</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. 縱貫式 + 微生物 + 代謝 + 宿主免疫整合</span><span data-lang="en">D. Longitudinal + microbiome + metabolome + host immunity</span></div>
+</div><div class="quiz-feedback" id="fb2"></div></div>
+
+<div class="quiz-q" data-answer="1">
+<p data-lang="zh">3. 阿茲海默症多體學發現的「免疫-脂質-神經退化」軸啟示我們？</p>
+<p data-lang="en">3. The AD multi-omics "immune-lipid-neurodegeneration" axis teaches us?</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-idx="0"><span data-lang="zh">A. 神經元才是重點</span><span data-lang="en">A. Neurons are the only focus</span></div>
+<div class="quiz-opt" data-idx="1"><span data-lang="zh">B. 跨層整合可發現單組學看不見的新治療軸</span><span data-lang="en">B. Cross-layer integration reveals novel therapeutic axes invisible to single omics</span></div>
+<div class="quiz-opt" data-idx="2"><span data-lang="zh">C. 蛋白組不重要</span><span data-lang="en">C. Proteomics is unimportant</span></div>
+<div class="quiz-opt" data-idx="3"><span data-lang="zh">D. APOE 已過時</span><span data-lang="en">D. APOE is outdated</span></div>
+</div><div class="quiz-feedback" id="fb3"></div></div>
+</section>
+
+<div class="callout tip"><span class="callout-icon">🎓</span><div>
+<span data-lang="zh"><strong>恭喜完成 12 個章節！</strong>多體學的核心不是「擁有更多資料」，而是「跨層級的關係能解釋單層看不到的現象」。回到 <a href="index.html">首頁</a> 繼續探索，或點下方回到 Overview 複習。</span>
+<span data-lang="en"><strong>Congrats on completing all 12 chapters!</strong> The core of multi-omics isn't "more data" but "cross-layer relationships that explain what single layers cannot". Return to <a href="index.html">home</a> to explore further, or click below to review the Overview.</span>
+</div></div>
+
+<nav class="page-nav">
+<a href="downstream.html"><span class="nav-dir" data-zh="← 上一步" data-en="← Prev">← 上一步</span><span class="nav-title" data-zh="Step 11: 下游分析與視覺化" data-en="Step 11: Downstream Analysis &amp; Visualization">Step 11: 下游分析與視覺化</span></a>
+<a href="overview.html"><span class="nav-dir" data-zh="重新開始 ↺" data-en="Start over ↺">重新開始 ↺</span><span class="nav-title" data-zh="Step 1: 多體學總覽 (Multi-Omics Overview)" data-en="Step 1: Multi-Omics Overview">Step 1: 多體學總覽 (Multi-Omics Overview)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Multi-Omics Interactive Tutorial</footer>
+<script src="i18n.js"></script>
+<script>
+window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progressBar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';});
+const QF={
+  zh:{q1_y:'TCGA 發現跨組織但分子相似的腫瘤群，是多體學整合最具影響的成果之一。',q1_n:'正確答案已標示。',q2_y:'IBDMDB 的縱貫四層整合是微生物-宿主多體學金標準。',q2_n:'正確答案已標示。',q3_y:'AD 多體學示範了單組學看不見的治療軸。',q3_n:'正確答案已標示。'},
+  en:{q1_y:'TCGA found molecularly similar tumors across tissues — one of multi-omics' most impactful results.',q1_n:'Correct answer is highlighted.',q2_y:"IBDMDB's longitudinal four-layer integration is the gold standard.",q2_n:'Correct answer is highlighted.',q3_y:'AD multi-omics demonstrates therapeutic axes invisible to single omics.',q3_n:'Correct answer is highlighted.'}
+};
+document.querySelectorAll('.quiz-q').forEach((q,qi)=>{const ans=+q.dataset.answer;q.querySelectorAll('.quiz-opt').forEach(o=>{o.addEventListener('click',()=>{if(q.classList.contains('answered'))return;q.classList.add('answered');const fb=document.getElementById('fb'+(qi+1));const ok=+o.dataset.idx===ans;o.classList.add(ok?'correct':'wrong');if(!ok)q.querySelectorAll('.quiz-opt')[ans].classList.add('correct');const L=I18n.get();fb.className='quiz-feedback show '+(ok?'correct-fb':'wrong-fb');fb.textContent=(ok?'✅ ':'❌ ')+(QF[L]['q'+(qi
